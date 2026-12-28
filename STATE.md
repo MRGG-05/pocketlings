@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-7f3k`
 
-**Last Successful Commit:** `fcc63e164df6e85728f857f49524736c7446d8c3`
+**Last Successful Commit:** `3ba5d527c07526191302a2089631bf5400ccd5fb`
 
 **Remote:** `origin`
 
@@ -37,8 +37,8 @@ Part of the Skill: arena-wa-state
    - [x] *3A: Pocketlings, Kaempfe, Fangen, NPCs, Arenen, UI, Einstellungen, Speichern, Audio*
 4. [x] *Part 4: Qualitaetssicherung*
    - [x] *4A: Browser-Tests (WebGPU + WebGL2), Screenshots, Fehlerbehebung*
-5. [ ] *Part 5: Dokumentation*
-   - [ ] *5A: HANDOFF, README, CLAUDE, DESIGN, TODO*
+5. [x] *Part 5: Dokumentation*
+   - [x] *5A: HANDOFF, README, CLAUDE, DESIGN, TODO*
 
 ## DETAILS
 
@@ -46,13 +46,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 5A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FINAL_REVIEW`
 
-Fuenf Dokumente geschrieben. Zu pruefen: Build auf gepushtem Commit.
+tsc und Build bestanden; Dokumentation vollstaendig
 
 ### NEXT STEP
 
-tsc und Build ausfuehren.
+Nutzer-Review; offene Punkte in TODO.md.
 
 ### LAST CHANGES
 
@@ -72,12 +72,13 @@ tsc und Build ausfuehren.
 - 2A: verifiziert (siehe CHECKS).
 - 3A: verifiziert (siehe CHECKS).
 - 4A: verifiziert (siehe CHECKS).
+- 5A: verifiziert (siehe CHECKS).
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T05:13Z | 5A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T05:13Z | 5A | `3ba5d527c07526191302a2089631bf5400ccd5fb` | npm run build + Schritt-Pruefung | PASS | tsc und Build bestanden; Dokumentation vollstaendig |
 | 2026-12-28T05:08Z | 4A | `fcc63e164df6e85728f857f49524736c7446d8c3` | npm run build + Schritt-Pruefung | PASS | tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra ohne Konsolenfehler |
 | 2026-12-28T04:54Z | 4A | `ff0a40c2b5038f62f9ea6815af3f014c6199c380` | npm run build + Schritt-Pruefung | SKIP | Durch Folge-Commit mit weiteren Fixes ersetzt |
 | 2026-12-28T04:33Z | 3A | `846dc5b67de3818b93e73ec5b73296be4ab21107` | npm run build + Schritt-Pruefung | PASS | Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS |
@@ -92,7 +93,8 @@ tsc und Build ausfuehren.
 
 ## COMMITS
 
-- **`THIS`:** 5A: Dokumentation
+- **`THIS`:** 5A: Verifikationsbeleg
+- **`3ba5d527c07526191302a2089631bf5400ccd5fb`:** 5A: Dokumentation
 - **`33d894df361a73c16d109654585685e4a3371c16`:** 4A: Verifikationsbeleg
 - **`fcc63e164df6e85728f857f49524736c7446d8c3`:** 4A: Kamera-Kollision, Durchblick, Kampfplatzierung, LOD
 - **`ff0a40c2b5038f62f9ea6815af3f014c6199c380`:** 4A: Fehler aus Lauftest behoben (Westbruecke, Oase), Kachelung, Herbst

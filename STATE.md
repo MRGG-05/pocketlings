@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A10`
 
-**Last Successful Commit:** `5c801db`
+**Last Successful Commit:** `6f88910`
 
 **Remote:** `origin`
 
@@ -36,8 +36,8 @@ Part of the Skill: arena-wa-state
    - [x] *2B: Pocketlings, Kampf, Fangen, UI, Speichern*
 3. [x] *Part 3: Qualität*
    - [x] *3A: Visuelle Tests und Grafik-Fixes*
-4. [ ] *Part 4: Abschluss*
-   - [ ] *4A: Dokumentation und Schlussprüfung*
+4. [x] *Part 4: Abschluss*
+   - [x] *4A: Dokumentation und Schlussprüfung*
 
 ## DETAILS
 
@@ -45,13 +45,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FINAL_REVIEW`
 
 Dokumentation, Handy-HUD, Screenshots entfernt
 
 ### NEXT STEP
 
-Checks für diesen Commit ausführen.
+Nutzer prüft WebGPU auf echter Hardware; PR nach arena_dev nur auf Wunsch.
 
 ### LAST CHANGES
 
@@ -66,12 +66,13 @@ Checks für diesen Commit ausführen.
 - 2A: Checks bestanden.
 - 2B: Checks bestanden.
 - 3A: Checks bestanden.
+- 4A: Checks bestanden.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:52Z | 4A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
+| 2026-12-28T19:52Z | 4A | `6f88910` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:47Z | 3A | `5c801db` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2B | `ea8e484` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2A | `e5a9e1f` | typegen, tsc, tests, build | PASS | alle grün |
@@ -85,7 +86,8 @@ Checks für diesen Commit ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 4A: Dokumentation, Handy-HUD, Screenshots entfernt
+- **`THIS`:** 4A: Prüfbeleg (PASS)
+- **`6f88910`:** 4A: Dokumentation, Handy-HUD, Screenshots entfernt
 - **`cb5ca05`:** 3A: Prüfbeleg (PASS)
 - **`5c801db`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
 - **`ecc8d6d`:** 2B: Prüfbeleg (PASS)

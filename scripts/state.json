@@ -1,20 +1,21 @@
 {
  "base": "25259570d56b018b007057fef2f1cb4a278e106c",
- "green": "5c801db",
+ "green": "6f88910",
  "done": [
   "1A",
   "2A",
   "2B",
-  "3A"
+  "3A",
+  "4A"
  ],
  "checks": [
   [
    "2026-12-28T19:52Z",
    "4A",
-   "`THIS`",
+   "`6f88910`",
    "typegen, tsc, tests, build",
-   "PENDING",
-   "Nach Push."
+   "PASS",
+   "alle grün"
   ],
   [
    "2026-12-28T19:47Z",
@@ -50,7 +51,8 @@
   ]
  ],
  "commits": [
-  "- **`THIS`:** 4A: Dokumentation, Handy-HUD, Screenshots entfernt",
+  "- **`THIS`:** 4A: Prüfbeleg (PASS)",
+  "- **`6f88910`:** 4A: Dokumentation, Handy-HUD, Screenshots entfernt",
   "- **`cb5ca05`:** 3A: Prüfbeleg (PASS)",
   "- **`5c801db`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben",
   "- **`ecc8d6d`:** 2B: Prüfbeleg (PASS)",

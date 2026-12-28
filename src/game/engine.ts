@@ -3,7 +3,8 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 import { buildTerrainMesh, buildWater, createDetailTexture } from "./terrain";
 import { buildProps, type PropHandles } from "./props";
 import { Environment, SKY_RADIUS } from "./environment";
-import { HALF_WORLD, dominantBiome, nearestLandmark, sampleTerrain } from "./world";
+import { buildGrass, buildTrainer, isGrassZone } from "./field";
+import { HALF_WORLD, LANDMARKS, dominantBiome, nearestLandmark, sampleTerrain } from "./world";
 import type { GraphicsSettings, Season, Weather } from "./settings";
 
 export interface EngineHud {
@@ -14,6 +15,14 @@ export interface EngineHud {
   timeLabel: string;
   season: Season;
   weather: Weather;
+  /** True when the trainer stands in a village or city (free healing). */
+  nearHeal: boolean;
+}
+
+export interface EncounterEvent {
+  biome: string;
+  x: number;
+  z: number;
 }
 
 const BIOME_LABELS: Record<string, string> = {
@@ -27,6 +36,9 @@ const BIOME_LABELS: Record<string, string> = {
   mud: "Riverbank",
   sea: "Open sea",
 };
+
+/** Player start: the centre of Brightmeadow. */
+export const SPAWN = { x: 6, z: 24 } as const;
 
 /** True when the browser exposes the WebGPU entry point. */
 function hasWebGPU(): boolean {
@@ -52,7 +64,8 @@ function buildSky(): THREE.Mesh {
 
 /**
  * Owns the Three.js WebGPU renderer (automatic WebGL 2 fallback), the scene,
- * the camera rig, the environment (time, weather, seasons) and the frame loop.
+ * the trainer avatar, the orbit camera, the environment and the frame loop.
+ * Random encounters in tall grass are reported through `onEncounter`.
  */
 export class PocketlingsEngine {
   readonly scene = new THREE.Scene();
@@ -60,6 +73,7 @@ export class PocketlingsEngine {
   readonly sun = new THREE.DirectionalLight("#fff1d6", 2.8);
   readonly hemi = new THREE.HemisphereLight("#cfe9ff", "#4d7a33", 1.1);
   onHud: ((hud: EngineHud) => void) | null = null;
+  onEncounter: ((e: EncounterEvent) => void) | null = null;
   backend = "";
 
   private renderer: THREE.WebGPURenderer | null = null;
@@ -69,12 +83,19 @@ export class PocketlingsEngine {
   private terrainMaterial: THREE.MeshStandardMaterial | null = null;
   private terrainTex: THREE.CanvasTexture | null = null;
   private sky: THREE.Mesh | null = null;
+  private trainer: THREE.Group | null = null;
   private clock = new THREE.Clock();
   private keys = new Set<string>();
   private yaw = 0.7;
   private pitch = 0.5;
-  private dist = 46;
-  private focus = new THREE.Vector3(10, 4, 30);
+  private dist = 40;
+  /** Player position on the ground (x, z). */
+  private player = new THREE.Vector2(SPAWN.x, SPAWN.z);
+  private playerYaw = 0;
+  private focus = new THREE.Vector3(SPAWN.x, 4, SPAWN.z);
+  private paused = false;
+  private encounterMeter = 0;
+  private encounterGoal = 10;
   private dragging = false;
   private lastX = 0;
   private lastY = 0;
@@ -161,6 +182,10 @@ export class PocketlingsEngine {
     this.scene.add(buildWater());
     this.props = buildProps();
     this.scene.add(this.props.group);
+    this.scene.add(buildGrass());
+
+    this.trainer = buildTrainer();
+    this.scene.add(this.trainer);
 
     this.environment = new Environment(
       {
@@ -235,26 +260,58 @@ export class PocketlingsEngine {
     // Camera-relative movement on the ground plane (WASD / arrows).
     let mx = 0;
     let mz = 0;
-    if (this.keys.has("w") || this.keys.has("arrowup")) mz -= 1;
-    if (this.keys.has("s") || this.keys.has("arrowdown")) mz += 1;
-    if (this.keys.has("a") || this.keys.has("arrowleft")) mx -= 1;
-    if (this.keys.has("d") || this.keys.has("arrowright")) mx += 1;
+    if (!this.paused) {
+      if (this.keys.has("w") || this.keys.has("arrowup")) mz -= 1;
+      if (this.keys.has("s") || this.keys.has("arrowdown")) mz += 1;
+      if (this.keys.has("a") || this.keys.has("arrowleft")) mx -= 1;
+      if (this.keys.has("d") || this.keys.has("arrowright")) mx += 1;
+    }
+    let moved = 0;
     if (mx !== 0 || mz !== 0) {
       const len = Math.hypot(mx, mz);
       mx /= len;
       mz /= len;
-      const speed = 34 * (this.dist / 46) * dt;
+      const speed = 16 * dt;
       const fx = -Math.sin(this.yaw);
       const fz = -Math.cos(this.yaw);
       const rx = Math.cos(this.yaw);
       const rz = -Math.sin(this.yaw);
-      this.focus.x += (rx * mx + fx * -mz) * speed;
-      this.focus.z += (rz * mx + fz * -mz) * speed;
+      const dx = (rx * mx + fx * -mz) * speed;
+      const dz = (rz * mx + fz * -mz) * speed;
+      this.player.x += dx;
+      this.player.y += dz;
+      moved = Math.hypot(dx, dz);
+      this.playerYaw = Math.atan2(dx, dz);
     }
-    this.focus.x = clamp(this.focus.x, -HALF_WORLD + 8, HALF_WORLD - 8);
-    this.focus.z = clamp(this.focus.z, -HALF_WORLD + 8, HALF_WORLD - 8);
-    const ground = sampleTerrain(this.focus.x, this.focus.z).h;
-    this.focus.y += (Math.max(ground, 0.6) + 2 - this.focus.y) * Math.min(1, dt * 5);
+    this.player.x = clamp(this.player.x, -HALF_WORLD + 8, HALF_WORLD - 8);
+    this.player.y = clamp(this.player.y, -HALF_WORLD + 8, HALF_WORLD - 8);
+
+    const px = this.player.x;
+    const pz = this.player.y;
+    const ground = sampleTerrain(px, pz);
+    if (this.trainer) {
+      this.trainer.position.set(px, Math.max(ground.h, 0.6), pz);
+      let dy = this.playerYaw - this.trainer.rotation.y;
+      dy = Math.atan2(Math.sin(dy), Math.cos(dy));
+      this.trainer.rotation.y += dy * Math.min(1, dt * 12);
+    }
+
+    // Random encounters: walking through tall grass accumulates distance.
+    if (moved > 0 && isGrassZone(px, pz, ground)) {
+      this.encounterMeter += moved;
+      if (this.encounterMeter >= this.encounterGoal) {
+        this.encounterMeter = 0;
+        this.encounterGoal = 8 + Math.random() * 8;
+        this.paused = true;
+        this.keys.clear();
+        this.onEncounter?.({ biome: dominantBiome(ground), x: px, z: pz });
+      }
+    }
+
+    // Camera target follows the trainer.
+    this.focus.x = px;
+    this.focus.z = pz;
+    this.focus.y += (Math.max(ground.h, 0.6) + 2 - this.focus.y) * Math.min(1, dt * 5);
 
     // Time, weather, sun, sky and particles.
     this.environment?.update(dt, this.focus);
@@ -271,9 +328,8 @@ export class PocketlingsEngine {
     this.hudTimer -= dt;
     if (this.hudTimer <= 0 && this.onHud && this.environment) {
       this.hudTimer = 0.25;
-      const s = sampleTerrain(this.focus.x, this.focus.z);
-      const { landmark, distance } = nearestLandmark(this.focus.x, this.focus.z);
-      const biome = dominantBiome(s);
+      const { landmark, distance } = nearestLandmark(px, pz);
+      const biome = dominantBiome(ground);
       const d = this.environment.describe();
       this.onHud({
         backend: this.backend,
@@ -283,8 +339,28 @@ export class PocketlingsEngine {
         timeLabel: d.timeLabel,
         season: d.season,
         weather: d.weather,
+        nearHeal:
+          distance < landmark.radius &&
+          (landmark.kind === "village" || landmark.kind === "city") &&
+          LANDMARKS.some((l) => l.id === landmark.id),
       });
     }
+  }
+
+  /** Pauses movement and encounters (used while the battle screen is open). */
+  setPaused(p: boolean): void {
+    this.paused = p;
+    if (p) this.keys.clear();
+  }
+
+  /** Moves the trainer to a position (used when loading a save or after a defeat). */
+  teleport(x: number, z: number): void {
+    this.player.set(x, z);
+    this.encounterMeter = 0;
+  }
+
+  getPlayerPosition(): { x: number; z: number } {
+    return { x: this.player.x, z: this.player.y };
   }
 
   /** Manual weather override (the environment changes it again later on its own). */

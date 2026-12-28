@@ -13,7 +13,7 @@ Part of the Skill: arena-wa-state
 
 **Remote:** `origin`
 
-**Pull Request:** Not opened. Target `arena_dev`. Stop for review unless merging is authorized.
+**Pull Request:** Not opened (no PR tooling or merge authorization in this session). Branch `arena_dev_claude-A9` is pushed; open a PR against `arena_dev` for review.
 
 ## TASK DESCRIPTION
 
@@ -46,22 +46,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3B
+**Step:** 4A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-3B verified on f05abb0b3c08f0c301c8539c91b43d8be6b26166.
+Final documentation review (HANDOFF, README, CLAUDE, DESIGN, TODO present). High-preset smoke test with the full post stack pending on a clean worktree.
 
 ### NEXT STEP
 
-4A: final documentation review, high-preset smoke test, FINAL_REVIEW state.
+Run clean-worktree build and high-preset smoke test, then record FINAL_REVIEW.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`tools/e2e.js`** (3B): Fix test script: close the dialog after choosing the starter.
-- **`STATE.md`** (3B): Track the task, recovery point and checks.
+- **`HANDOFF.md`** (4A): Final handoff note including the high-preset verification.
+- **`STATE.md`** (4A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -76,6 +76,7 @@ Part of the Skill: arena-wa-state
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28 20:20Z | 4A | `THIS` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PENDING | Run after remote SHA verification. |
 | 2026-12-28 20:19Z | 3A | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
 | 2026-12-28 20:19Z | 2C | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
 | 2026-12-28 20:16Z | 3B | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
@@ -92,7 +93,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** 3B: verification receipt for 2C+3A+3B
+- **`THIS`:** 4A: final documentation and handoff
+- **`e14f913e099cb35e9b1573f01fd5cd9ca06b8f48`:** 3B: verification receipt for 2C+3A+3B
 - **`f05abb0b3c08f0c301c8539c91b43d8be6b26166`:** 3B: fix e2e test script (close starter dialog)
 - **`affa9fad3f7ce3e1a6857de62037da0669f77c5c`:** 2C+3A+3B: props, gameplay, battle system, UI, docs and test tools
 - **`b185204f501557d339cb327d0be28f0157395485`:** 2B: verification receipt for 1B+2A+2B

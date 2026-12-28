@@ -12,6 +12,8 @@ Grafik: three.js `WebGPURenderer` (WebGPU, automatischer WebGL2-Fallback), TSL-M
 - Headless Chromium (WebGL2/SwiftShader): Laden ohne Konsolenfehler, Welt sichtbar, `high`-Preset baut alle Effekte ohne Shaderfehler.
 - Skriptgesteuerter End-to-End-Test (`tools/e2e.js`): Dialog, Starterwahl, Heilen, Shop, Kampf, Fangen, Dex, Trainerkampf, Orden, Entwicklung, Speichern, Menü, Flucht.
 
+- `high`-Preset (alle Post-Effekte: gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) auf sauberem Worktree: Weltstart ohne Konsolenfehler, Screenshot gerendert.
+
 ## NICHT verifiziert
 - **WebGPU-Backend** (Sandbox hat keine GPU). Der Code nutzt dieselben TSL-Nodes; erwartete Unterschiede: Partikelgröße (`PointsNodeMaterial`), SSR/GTAO-Parameter.
 - Echte Framerate auf GPU-Hardware (im Sandbox-Renderer 10–50 FPS bei 320–960 px).

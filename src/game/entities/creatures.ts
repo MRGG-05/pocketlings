@@ -3,6 +3,9 @@ import * as THREE from "three/webgpu";
 import { speciesById } from "../data/species";
 import { capsule, cone, cylinder, eyes, part, sphere, toon } from "./toon";
 
+const rockGeo = new THREE.DodecahedronGeometry(1, 0);
+const domeGeo = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+
 export interface CreatureModel {
   root: THREE.Group;
   update(t: number, moving: boolean): void;
@@ -148,7 +151,6 @@ export function createCreature(id: string): CreatureModel {
       break;
     }
     case "rock": {
-      const rockGeo = new THREE.DodecahedronGeometry(1, 0);
       part(body, rockGeo, M, [0, 0.62, 0], [0.55, 0.5, 0.5]);
       part(body, rockGeo, B, [0.3, 1.05, -0.15], [0.24, 0.22, 0.22], [0.5, 0.4, 0]);
       part(body, rockGeo, M, [-0.33, 1.02, -0.1], [0.19, 0.18, 0.18], [0.2, 1, 0.4]);
@@ -186,9 +188,8 @@ export function createCreature(id: string): CreatureModel {
       break;
     }
     case "shell": {
-      const half = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
-      part(body, half, M, [0, 0.65, -0.05], [0.56, 0.4, 0.52], [-0.45, 0, 0]);
-      part(body, half, M, [0, 0.33, -0.05], [0.56, 0.28, 0.52], [Math.PI, 0, 0]);
+      part(body, domeGeo, M, [0, 0.65, -0.05], [0.56, 0.4, 0.52], [-0.45, 0, 0]);
+      part(body, domeGeo, M, [0, 0.33, -0.05], [0.56, 0.28, 0.52], [Math.PI, 0, 0]);
       for (let i = -2; i <= 2; i++) ball([i * 0.2, 0.98 - Math.abs(i) * 0.07, -0.25], [0.07, 0.07, 0.16], B);
       ball([0, 0.52, 0.02], [0.36, 0.3, 0.36], B);
       eyes(body, [0, 0.54, 0.02], 0.36, 0.34, 0.095, "#1f9fb8");

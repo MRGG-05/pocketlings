@@ -160,7 +160,7 @@ function SettingsView({ game, ui, settings, onSettings, onReload }: Props) {
       </select>
     </label>
   );
-  const toggle = (label: string, k: "ao" | "bloom" | "godrays" | "ssr" | "reflections" | "antialias" | "parallax" | "showStats" | "forceWebGL") => (
+  const toggle = (label: string, k: "ao" | "bloom" | "godrays" | "ssr" | "ssgi" | "reflections" | "antialias" | "parallax" | "showStats" | "forceWebGL") => (
     <label className="flex items-center gap-2 text-sm font-bold">
       <input type="checkbox" className="h-4 w-4" checked={settings[k]} onChange={(e) => set(k, e.target.checked)} />
       {label}
@@ -190,6 +190,7 @@ function SettingsView({ game, ui, settings, onSettings, onReload }: Props) {
         {toggle("Bloom (HDR-Leuchten)", "bloom")}
         {toggle("God Rays / Lichtschächte", "godrays")}
         {toggle("Screen Space Reflections (Pfützen)", "ssr")}
+        {toggle("Globale Beleuchtung (SSGI)", "ssgi")}
         {toggle("Wasserspiegelungen", "reflections")}
         {toggle("Kantenglättung (SMAA)", "antialias")}
         {toggle("Parallax-Mapping", "parallax")}

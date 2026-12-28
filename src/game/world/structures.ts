@@ -29,7 +29,6 @@ function surface(kind: TextureKind | null, texSize: number, aniso: number, rough
     m.colorNode = vc.mul(texture(set.map, coord).rgb).mul(1.15);
     m.normalMap = set.normal;
     m.roughnessNode = float(rough).sub(env.wet.mul(0.35));
-    void uv;
   } else {
     m.colorNode = vc;
     m.roughness = rough;
@@ -92,8 +91,6 @@ export function buildStructures(texSize: number, aniso: number): Structures {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) add("wood", box(0.24, h, 0.24), "#8a4f32", (sx * w) / 2, 0.55 + h / 2, (sz * d) / 2);
     for (let f = 1; f <= floors; f++) add("wood", box(w + 0.15, 0.2, d + 0.15), "#8a4f32", 0, 0.55 + f * 2.7, 0);
     // Giebel
-    const gable = new THREE.CylinderGeometry(0.01, 1, 1, 4, 1);
-    void gable;
     const tri = new THREE.Shape([new THREE.Vector2(-d / 2, 0), new THREE.Vector2(d / 2, 0), new THREE.Vector2(0, d * 0.36)]);
     const prism = new THREE.ExtrudeGeometry(tri, { depth: w - 0.02, bevelEnabled: false });
     prism.translate(0, 0, -(w - 0.02) / 2);
@@ -334,5 +331,3 @@ export function deckAt(decks: Deck[], x: number, z: number): number | null {
   }
   return null;
 }
-
-export { mix };

@@ -69,6 +69,8 @@ export function createCharacter(o: Outfit) {
 
 /** Weicher Kontaktschatten unter Figuren. */
 let blobTex: THREE.CanvasTexture | null = null;
+const blobGeo = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2);
+let blobMat: THREE.MeshBasicNodeMaterial | null = null;
 export function contactShadow(radius: number): THREE.Mesh {
   if (!blobTex) {
     const cv = document.createElement("canvas");
@@ -81,10 +83,10 @@ export function contactShadow(radius: number): THREE.Mesh {
     c.fillRect(0, 0, 64, 64);
     blobTex = new THREE.CanvasTexture(cv);
   }
-  const m = new THREE.Mesh(
-    new THREE.PlaneGeometry(radius * 2, radius * 2).rotateX(-Math.PI / 2),
-    new THREE.MeshBasicNodeMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }),
-  );
+  // Geometrie und Material teilen: wilde Pocketlings spawnen ständig neu
+  blobMat ??= new THREE.MeshBasicNodeMaterial({ map: blobTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const m = new THREE.Mesh(blobGeo, blobMat);
+  m.scale.setScalar(radius);
   m.position.y = 0.06;
   return m;
 }

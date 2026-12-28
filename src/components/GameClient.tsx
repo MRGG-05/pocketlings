@@ -1,10 +1,11 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Game, UiState } from "@/game/Game";
-import type { SaveData } from "@/game/save";
+import { isSaveData, type SaveData } from "@/game/save";
 import { loadSettings, storeSettings, type Settings } from "@/game/settings";
-import { PRICES } from "@/game/data/npcs";
-import { speciesById, STARTERS } from "@/game/data/species";
+import { NPCS, PRICES } from "@/game/data/npcs";
+import { SPECIES, speciesById, STARTERS } from "@/game/data/species";
+import { PLACES } from "@/game/world/map";
 import { SEASON_NAMES, WEATHER_NAMES } from "@/game/world/weather";
 import Battle from "./Battle";
 import Menus, { paintMap, type MenuName } from "./Menus";
@@ -23,12 +24,19 @@ function slotId() {
 async function loadSave(): Promise<SaveData | null> {
   try {
     const res = await fetch(`/api/save?slot=${slotId()}`, { cache: "no-store" });
-    if (res.ok) return (await res.json()).data;
+    if (res.ok) {
+      const { data } = await res.json();
+      if (isSaveData(data)) return data;
+    }
   } catch {
     /* offline: lokale Kopie nutzen */
   }
-  const local = localStorage.getItem("pocketlings.save");
-  return local ? JSON.parse(local) : null;
+  try {
+    const local = JSON.parse(localStorage.getItem("pocketlings.save") ?? "null");
+    return isSaveData(local) ? local : null;
+  } catch {
+    return null;
+  }
 }
 
 function storeSave(data: SaveData) {
@@ -89,7 +97,7 @@ export default function GameClient() {
 
   const openMenu = useCallback((m: MenuName | null) => {
     setMenu(m);
-    if (game) game.paused = m !== null;
+    game?.setPaused(m !== null);
   }, [game]);
 
   useEffect(() => {
@@ -127,9 +135,10 @@ export default function GameClient() {
   const stick = (e: React.PointerEvent<HTMLDivElement>) => {
     if (!game || !e.buttons) return;
     const r = e.currentTarget.getBoundingClientRect();
-    game.joystick = { x: Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1)), y: Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1)) };
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v * 2 - 1));
+    game.setJoystick(clamp((e.clientX - r.left) / r.width), clamp((e.clientY - r.top) / r.height));
   };
-  const release = () => game && (game.joystick = { x: 0, y: 0 });
+  const release = () => game?.setJoystick(0, 0);
 
   const loading = !game || !ui || ui.phase === "loading";
 
@@ -210,6 +219,11 @@ export default function GameClient() {
                 </div>
               </div>
             ))}
+            <div className="mt-1 rounded-xl bg-black/45 px-2 py-1 text-[11px] font-bold leading-5 text-white">
+              <div>Pocket-Dex {ui.caught.length}/{SPECIES.length}</div>
+              <div>Trainer {ui.beaten.length}/{NPCS.filter((n) => n.role === "trainer").length}</div>
+              <div>Orte {ui.visited.length}/{PLACES.length}</div>
+            </div>
           </div>
           <div className="absolute right-3 top-3 flex flex-col items-end gap-2">
             <button aria-label="Karte öffnen" className="cursor-pointer overflow-hidden rounded-full border-[4px] border-[#1d1422] shadow-lg" onClick={() => openMenu("map")}>

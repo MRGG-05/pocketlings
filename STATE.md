@@ -42,15 +42,15 @@
 
 ### CURRENT PART/STEP
 
-**Step:** 2B
+**Step:** 3A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Spiel läuft. Headless-E2E: Starter, Kampf, Fangen, DB-Speichern ohne Konsolenfehler; WebGL2 und WebGPU (SwiftShader) rendern.
+SSGI, Zielanzeige, Champion, Leak- und Eingabefixes, Felstextur, Kampfkamera.
 
 ### NEXT STEP
 
-Schritt 3A: Ultra-Preset prüfen, Grafikpolitur.
+E2E-Skript und Screenshots am gepushten Stand.
 
 ### LAST CHANGES
 
@@ -76,6 +76,7 @@ Schritt 3A: Ultra-Preset prüfen, Grafikpolitur.
 
 ## COMMITS
 
-- **`THIS`:** 2B: VERIFIED
+- **`THIS`:** 3A: PENDING_CHECKS
+- **`926a75a65171b6f2bd323cc055f9679cd9795553`:** 2B: VERIFIED
 - **`01e9a03ffdee72e6a963a2082ad866c4a897ef98`:** 2B: PENDING_CHECKS
 - **`7a75b3690dac3b49c744884ad4d9d809eb2e9192`:** 1A: Plan und Template.

@@ -5,7 +5,7 @@ import {
   positionWorld, sin, smoothstep, texture, transformNormalToView, uv, vec2, vec3, normalLocal,
 } from "three/tsl";
 import { env } from "./env";
-import { Bucket, mat, paint } from "./geo";
+import { Bucket, mat } from "./geo";
 import { HALF, PLACES, biomeAt, heightAt, normalAt, pathDistance, riverDistance } from "./map";
 import { mulberry32, noise2 } from "./noise";
 import { canvasTexture } from "./textures";
@@ -338,5 +338,3 @@ export function buildGrass(heightTexture: THREE.DataTexture, grid: number, side:
   mesh.receiveShadow = true;
   return mesh;
 }
-
-export { paint };

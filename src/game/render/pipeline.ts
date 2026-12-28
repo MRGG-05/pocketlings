@@ -4,6 +4,7 @@ import { float, metalness, mrt, normalView, output, pass, renderOutput, screenUV
 import { ao } from "three/addons/tsl/display/GTAONode.js";
 import { bloom } from "three/addons/tsl/display/BloomNode.js";
 import { godrays } from "three/addons/tsl/display/GodraysNode.js";
+import { ssgi } from "three/addons/tsl/display/SSGINode.js";
 import { ssr } from "three/addons/tsl/display/SSRNode.js";
 import { smaa } from "three/addons/tsl/display/SMAANode.js";
 import { env } from "../world/env";
@@ -14,7 +15,7 @@ export function createPipeline(renderer: THREE.WebGPURenderer, scene: THREE.Scen
   renderer.toneMappingExposure = s.exposure;
 
   const scenePass = pass(scene, camera);
-  if (s.ao || s.ssr) scenePass.setMRT(mrt({ output, normal: normalView, metal: metalness }));
+  if (s.ao || s.ssr || s.ssgi) scenePass.setMRT(mrt({ output, normal: normalView, metal: metalness }));
   const beauty = scenePass.getTextureNode("output");
   const depth = scenePass.getTextureNode("depth");
   let rgb = beauty.rgb;
@@ -25,6 +26,15 @@ export function createPipeline(renderer: THREE.WebGPURenderer, scene: THREE.Scen
     aoPass.thickness.value = 1.5;
     aoPass.resolutionScale = s.quality === "ultra" ? 1 : 0.5;
     rgb = rgb.mul(aoPass.getTextureNode().r.mul(0.8).add(0.2));
+  }
+  if (s.ssgi) {
+    // Screen-Space Global Illumination: farbiges Licht, das von Flächen zurückprallt
+    const gi = ssgi(beauty as never, depth, scenePass.getTextureNode("normal") as never, camera);
+    gi.useTemporalFiltering = false;
+    gi.sliceCount.value = 2;
+    gi.stepCount.value = 8;
+    gi.radius.value = 6;
+    rgb = rgb.add(beauty.rgb.mul(gi.getGINode().rgb).mul(0.12));
   }
   if (s.ssr) {
     const mask = scenePass.getTextureNode("metal").r.mul(50).clamp(0, 1);

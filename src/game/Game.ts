@@ -87,7 +87,7 @@ export class Game {
   pitch = 0.3;
   dist = 9.5;
   private keys = new Set<string>();
-  joystick = { x: 0, y: 0 };
+  private joystick = { x: 0, y: 0 };
   private npcs: { def: Npc; char: ReturnType<typeof createCharacter> }[] = [];
   private wild: Wild[] = [];
   private wildTimer = 0;
@@ -101,7 +101,15 @@ export class Game {
   private disposers: (() => void)[] = [];
   private disposed = false;
   private toastTimer = 0;
-  paused = false;
+  private paused = false;
+
+  setPaused(paused: boolean) {
+    this.paused = paused;
+  }
+
+  setJoystick(x: number, y: number) {
+    this.joystick = { x, y };
+  }
 
   private battleModels: { ally: CreatureModel; enemy: CreatureModel; capsule: THREE.Object3D } | null = null;
   private battleSpots = { ally: new THREE.Vector3(), enemy: new THREE.Vector3(), cam: new THREE.Vector3(), look: new THREE.Vector3() };
@@ -259,9 +267,11 @@ export class Game {
       this.disposers.push(() => el.removeEventListener(type, fn as EventListener, opts));
     };
     on(window, "keydown", (e) => {
-      if (e.code.startsWith("Arrow") || e.code === "Space") e.preventDefault();
+      if (e.code.startsWith("Arrow") && !(e.target instanceof HTMLInputElement)) e.preventDefault();
       this.keys.add(e.code);
-      if (e.code === "KeyE" || e.code === "Space" || e.code === "Enter") this.interact();
+      // Leertaste/Enter auf einem Button gehören dem Button
+      const onButton = e.target instanceof HTMLButtonElement;
+      if (e.code === "KeyE" || (!onButton && (e.code === "Space" || e.code === "Enter"))) this.interact();
     });
     on(window, "keyup", (e) => this.keys.delete(e.code));
     on(window, "blur", () => this.keys.clear());
@@ -703,7 +713,8 @@ export class Game {
           this.state.beaten = [...this.state.beaten, b.trainer];
           this.state.coins += 150;
           this.state.items.capsule += 3;
-          this.toast("Trainer besiegt! +150 Münzen, +3 Kapseln");
+          const champion = NPCS.filter((n) => n.role === "trainer").every((n) => this.state.beaten.includes(n.id));
+          this.toast(champion ? "🏆 Du bist Champion der Kirschblüteninsel!" : "Trainer besiegt! +150 Münzen, +3 Kapseln");
         }
         return this.endBattle();
       }

@@ -43,22 +43,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 1A
+**Step:** 2A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Setup, Scaffold und Planung
+Welt und Spielcode (enthält auch den 2B-Code)
 
 ### NEXT STEP
 
-Welt-Module unter src/game/world anlegen.
+Checks für diesen Commit ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/`** (1A): Spielcode.
-- **`STATE.md`** (1A): Track the task, recovery point and checks.
+- **`src/`** (2A): Spielcode.
+- **`STATE.md`** (2A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -68,6 +68,7 @@ Welt-Module unter src/game/world anlegen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T19:21Z | 2A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
 | 2026-12-28T19:11Z | 1A | `ecc77f3` | typegen, tsc, tests, build | PASS | alle grün |
 
 ## PROBLEMS/LIMITS
@@ -77,5 +78,6 @@ Welt-Module unter src/game/world anlegen.
 
 ## COMMITS
 
-- **`THIS`:** 1A: Prüfbeleg (PASS)
+- **`THIS`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)
+- **`9602f0d`:** 1A: Prüfbeleg (PASS)
 - **`ecc77f3`:** 1A: Setup, Scaffold und Planung

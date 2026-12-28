@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A9`
 
-**Last Successful Commit:** `d5682fd1fbc8eb978a5a5eeb21f932efc577279a`
+**Last Successful Commit:** `f84f1b010dffe4a0553a57debf250d6a76142191`
 
 **Remote:** `origin`
 
@@ -39,8 +39,8 @@ Part of the Skill: arena-wa-state
 3. [x] *Part 3: Gameplay*
    - [x] *3A: Player, camera, creatures, wild roaming*
    - [x] *3B: Battle, catching, party, HUD and menus*
-4. [ ] *Part 4: Docs and release*
-   - [ ] *4A: Documentation, final build, PR*
+4. [x] *Part 4: Docs and release*
+   - [x] *4A: Documentation, final build, PR*
 
 ## DETAILS
 
@@ -48,13 +48,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FINAL_REVIEW`
 
-Release fix: grass and tree sway used positionLocal (already instance-transformed in r188) causing huge white blades in medium+ presets; now uses positionGeometry. Also softened godrays and SSR. Clean-worktree build and high-preset smoke test pending.
+All steps verified; final code revision is the grass-fix commit. Remaining release action: pull request.
 
 ### NEXT STEP
 
-Run clean-worktree build and high-preset smoke test, then FINAL_REVIEW.
+Open a pull request from arena_dev_claude-A9 into arena_dev for review (not authorized in this session).
 
 ### LAST CHANGES
 
@@ -66,6 +66,7 @@ Run clean-worktree build and high-preset smoke test, then FINAL_REVIEW.
 
 #### COMPLETED STEPS
 
+- **4A**: Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix (f84f1b010d)
 - **4A**: Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete (d5682fd1fb)
 - **1A**: Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete (d5682fd1fb)
 - **3B**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
@@ -79,7 +80,7 @@ Run clean-worktree build and high-preset smoke test, then FINAL_REVIEW.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28 20:24Z | 4A | `THIS` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PENDING | Run after remote SHA verification. |
+| 2026-12-28 20:24Z | 4A | `f84f1b010dffe4a0553a57debf250d6a76142191` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix |
 | 2026-12-28 20:20Z | 1A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:20Z | 4A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:19Z | 3A | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
@@ -98,7 +99,8 @@ Run clean-worktree build and high-preset smoke test, then FINAL_REVIEW.
 
 ## COMMITS
 
-- **`THIS`:** 4A: fix grass/tree shader (positionGeometry), soften godrays and SSR
+- **`THIS`:** 4A: final review receipt after grass fix (FINAL_REVIEW)
+- **`f84f1b010dffe4a0553a57debf250d6a76142191`:** 4A: fix grass/tree shader (positionGeometry), soften godrays and SSR
 - **`fea08c544d8eeb9fc2de5bc9c0c83bac7ec5707e`:** 4A: final review receipt (all steps passed)
 - **`d5682fd1fbc8eb978a5a5eeb21f932efc577279a`:** 4A: final documentation and handoff
 - **`e14f913e099cb35e9b1573f01fd5cd9ca06b8f48`:** 3B: verification receipt for 2C+3A+3B

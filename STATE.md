@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-7f3k`
 
-**Last Successful Commit:** `846dc5b67de3818b93e73ec5b73296be4ab21107`
+**Last Successful Commit:** `fcc63e164df6e85728f857f49524736c7446d8c3`
 
 **Remote:** `origin`
 
@@ -35,8 +35,8 @@ Part of the Skill: arena-wa-state
    - [x] *2A: Terrain, Wasser, Vegetation, Bauten, Himmel, Wetter, Post-Processing (WebGPU/WebGL2)*
 3. [x] *Part 3: Spielinhalt*
    - [x] *3A: Pocketlings, Kaempfe, Fangen, NPCs, Arenen, UI, Einstellungen, Speichern, Audio*
-4. [ ] *Part 4: Qualitaetssicherung*
-   - [ ] *4A: Browser-Tests (WebGPU + WebGL2), Screenshots, Fehlerbehebung*
+4. [x] *Part 4: Qualitaetssicherung*
+   - [x] *4A: Browser-Tests (WebGPU + WebGL2), Screenshots, Fehlerbehebung*
 5. [ ] *Part 5: Dokumentation*
    - [ ] *5A: HANDOFF, README, CLAUDE, DESIGN, TODO*
 
@@ -46,13 +46,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Visuelle Fehler behoben. Zu pruefen: Build, smoke und flows auf dem gepushten Commit.
+tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra ohne Konsolenfehler
 
 ### NEXT STEP
 
-smoke.mjs und flows.mjs ausfuehren.
+5A: HANDOFF, README, CLAUDE, DESIGN, TODO schreiben.
 
 ### LAST CHANGES
 
@@ -70,12 +70,13 @@ smoke.mjs und flows.mjs ausfuehren.
 - 1A: verifiziert (siehe CHECKS).
 - 2A: verifiziert (siehe CHECKS).
 - 3A: verifiziert (siehe CHECKS).
+- 4A: verifiziert (siehe CHECKS).
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T05:08Z | 4A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T05:08Z | 4A | `fcc63e164df6e85728f857f49524736c7446d8c3` | npm run build + Schritt-Pruefung | PASS | tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra ohne Konsolenfehler |
 | 2026-12-28T04:54Z | 4A | `ff0a40c2b5038f62f9ea6815af3f014c6199c380` | npm run build + Schritt-Pruefung | SKIP | Durch Folge-Commit mit weiteren Fixes ersetzt |
 | 2026-12-28T04:33Z | 3A | `846dc5b67de3818b93e73ec5b73296be4ab21107` | npm run build + Schritt-Pruefung | PASS | Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS |
 | 2026-12-28T04:33Z | 2A | `a9fb8d7bdfb18c78056f0bf776aeea378503d422` | npm run build + Schritt-Pruefung | PASS | tsc, Build und WebGL2-Smoketest bestanden |
@@ -88,7 +89,8 @@ smoke.mjs und flows.mjs ausfuehren.
 
 ## COMMITS
 
-- **`THIS`:** 4A: Kamera-Kollision, Durchblick, Kampfplatzierung, LOD
+- **`THIS`:** 4A: Verifikationsbeleg
+- **`fcc63e164df6e85728f857f49524736c7446d8c3`:** 4A: Kamera-Kollision, Durchblick, Kampfplatzierung, LOD
 - **`ff0a40c2b5038f62f9ea6815af3f014c6199c380`:** 4A: Fehler aus Lauftest behoben (Westbruecke, Oase), Kachelung, Herbst
 - **`71a1af8c4b080268cff4959f01bf6d0be2a60080`:** 3A: Verifikationsbeleg
 - **`846dc5b67de3818b93e73ec5b73296be4ab21107`:** 3A: Spielinhalt

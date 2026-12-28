@@ -44,15 +44,15 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2A
+**Step:** 3A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-tsc, Build und WebGL2-Smoketest bestanden
+Gameplay und UI implementiert. Zu pruefen: Starter, Kampf, Speichern im Browser.
 
 ### NEXT STEP
 
-3A pruefen: Starter, Kampf, Speichern.
+QUICK=1 node scripts/smoke.mjs webgl
 
 ### LAST CHANGES
 
@@ -63,7 +63,7 @@ tsc, Build und WebGL2-Smoketest bestanden
 - **`src/game/*.ts`** (3A): Engine, Kampf, Regeln, Modelle, Audio
 - **`src/ui/*, src/App.tsx`** (3A): Oberflaeche
 - **`scripts/smoke.mjs`** (4A): Headless-Smoketest
-- **`STATE.md`** (2A): Track the task, recovery point and checks.
+- **`STATE.md`** (3A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -74,6 +74,7 @@ tsc, Build und WebGL2-Smoketest bestanden
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T04:33Z | 3A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
 | 2026-12-28T04:33Z | 2A | `a9fb8d7bdfb18c78056f0bf776aeea378503d422` | npm run build + Schritt-Pruefung | PASS | tsc, Build und WebGL2-Smoketest bestanden |
 | 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
 
@@ -84,7 +85,8 @@ tsc, Build und WebGL2-Smoketest bestanden
 
 ## COMMITS
 
-- **`THIS`:** 2A: Verifikationsbeleg
+- **`THIS`:** 3A: Spielinhalt
+- **`3764925bc209ff4e365976e50a9c79285d219476`:** 2A: Verifikationsbeleg
 - **`a9fb8d7bdfb18c78056f0bf776aeea378503d422`:** 2A: 3D-Welt und Grafikpipeline
 - **`9dd9873147223e70d7a8014e008b426885546a4f`:** 1A: Verifikationsbeleg
 - **`2ddf280a7ba7df9de9ca57d360a44bd5a90e3381`:** 1A: Plan, three 0.188 und STATE.md

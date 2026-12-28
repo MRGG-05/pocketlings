@@ -8,7 +8,7 @@
 
 **Session Branch:** `arena_dev_claude-A8`
 
-**Last Successful Commit:** `5948580633b574d2b28f8125d1ae61c8fdbf2061`
+**Last Successful Commit:** `871d5794645fd8c2bd9133ab937dffcaf46019da`
 
 **Remote:** `origin`
 
@@ -31,7 +31,7 @@
 1. [x] *Part 1: Repository and planning*
    - [x] *1A: Import scaffold, three.js dependency and planning state*
 2. [ ] *Part 2: 3D world*
-   - [ ] *2A: Renderer, biomes, terrain and landmarks*
+   - [x] *2A: Renderer, biomes, terrain and landmarks*
    - [ ] *2B: Weather, seasons, day/night and graphics settings*
 3. [ ] *Part 3: Gameplay*
    - [ ] *3A: Player movement, encounters and creature data*
@@ -47,49 +47,42 @@
 
 **Step:** 2A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Wrote the WebGPU/WebGL renderer, seeded biome terrain (meadows, forest, mountains, canyon, desert, volcano, beach, lake, river, sea), instanced props (trees, flowers, rocks, cacti), villages, Harbor Bay, the Gull Point lighthouse and the Ember Peak lava glow. Remaining proof: commit pushed, remote SHA equals HEAD, typegen, tsc and build pass on that SHA.
+The 3D world is on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it. Visual browser verification was not performed in the sandbox.
 
 ### NEXT STEP
 
-Push 2A, verify the remote SHA, run the checks, then write a state-only receipt before starting 2B.
+Start 2B: weather (clear, cloudy, rain), seasons, day/night cycle and the graphics settings panel.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/game/noise.ts`** (2A): Seeded hash, value noise, fBm, smoothstep, PRNG.
-- **`src/game/world.ts`** (2A): Biome masks, height function, landmarks, river/canyon paths.
-- **`src/game/terrain.ts`** (2A): Heightfield mesh with per-vertex biome blending, detail/bump texture, water meshes.
-- **`src/game/props.ts`** (2A): Instanced trees, flowers, rocks, cacti; villages, city, lighthouse, lava glow.
-- **`src/game/settings.ts`** (2A): Quality presets (low, medium, high, ultra).
-- **`src/game/engine.ts`** (2A): WebGPU renderer with WebGL 2 fallback, scene, lights, sky, orbit camera, loop.
-- **`src/components/PocketlingsGame.tsx`** (2A): Client shell, HUD, loading and error overlays.
-- **`src/app/page.tsx`** (2A): Renders the game shell.
-- **`tsconfig.json`** (2A): Next build adds generated type includes.
-- **`STATE.md`** (2A): Task, recovery point and checks.
+- **`STATE.md`** (2A receipt): Records the verified checkpoint for 2A.
 
 #### COMPLETED STEPS
 
 - **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state. Evidence: remote ref equals local HEAD; `next typegen` ok; `tsc --noEmit` exit 0; `npm run build` ok.
+- **2A** (`871d5794645fd8c2bd9133ab937dffcaf46019da`): WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse. Evidence: remote ref equals local HEAD; `tsc --noEmit` exit 0; `npm run build` ok with routes `/`, `/_not-found`, `/api/health`.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:01:12Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
-| 2026-12-28T19:01:12Z | 2A | `THIS` | `tsc --noEmit` before commit; remote SHA check; `npx next typegen`; `tsc --noEmit`; `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
+| 2026-12-28T19:01:45Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:01:45Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
 
 ## PROBLEMS/LIMITS
 
 - The push token is passed per command and never written to `.git/config` or to this file.
-- WebGPU cannot be verified in the headless sandbox. The WebGL fallback path is the verified one.
+- WebGPU cannot be verified in the headless sandbox. The WebGL fallback path is the verified one, and only by build and typecheck so far.
 - Terrain grain texture is procedural pixel noise, not a photographic HDRI or PBR texture set yet (see TODO).
 
 ## COMMITS
 
-- **`THIS`:** 2A: WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse
+- **`THIS`:** 2A receipt: state-only record of the verified checks for `871d5794645fd8c2bd9133ab937dffcaf46019da`
+- **`871d5794645fd8c2bd9133ab937dffcaf46019da`:** 2A: WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse
 - **`17a37b0ead0a98a691d1f6b5c185f9a3582be182`:** 1A receipt: state-only record of the verified checks for `5948580633b574d2b28f8125d1ae61c8fdbf2061`
 - **`5948580633b574d2b28f8125d1ae61c8fdbf2061`:** 1A: import scaffold, three.js dependency and planning state
 - **`25259570d56b018b007057fef2f1cb4a278e106c`:** Base `arena_dev` (starting point, not a task commit)

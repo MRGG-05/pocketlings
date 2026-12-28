@@ -50,7 +50,7 @@ Part of the Skill: arena-wa-state
 
 **Status:** `PENDING_CHECKS`
 
-Props (flora, villages, city, lighthouse, lava), gameplay (player, camera, NPCs, wild spawns, battle, catching, trainers, shop, save), React UI and docs implemented. Clean-worktree build, smoke test and scripted end-to-end gameplay test pending for steps 2C, 3A, 3B.
+Fix of tools/e2e.js (close the starter dialog before continuing). Game code unchanged since the previous commit. Clean-worktree build, smoke test and e2e test pending again for steps 2C, 3A, 3B.
 
 ### NEXT STEP
 
@@ -60,10 +60,7 @@ Run clean-worktree build, smoke test and e2e test on the pushed SHA.
 
 #### FILES
 
-- **`src/game/world/props.ts`** (2C): Instanced flora, rocks, grass, buildings, city, lighthouse, lava.
-- **`src/game/game.ts, creatures3d.ts, store.ts`** (3A): Player, camera, NPCs, wild creatures, toon models.
-- **`src/game/data.ts, battle.ts, src/ui/Screens.tsx, src/App.tsx`** (3B): Species, moves, battle logic, UI.
-- **`README.md, CLAUDE.md, DESIGN.md, TODO.md, HANDOFF.md, tools/`** (3B): Documentation and headless test tools.
+- **`tools/e2e.js`** (3B): Fix test script: close the dialog after choosing the starter.
 - **`STATE.md`** (3B): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
@@ -76,19 +73,22 @@ Run clean-worktree build, smoke test and e2e test on the pushed SHA.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28 20:10Z | 3B | `THIS` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | PENDING | Run after remote SHA verification. |
+| 2026-12-28 20:16Z | 3B | `THIS` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | PENDING | Run after remote SHA verification. |
+| 2026-12-28 20:10Z | 3B | `affa9fad3f7ce3e1a6857de62037da0669f77c5c` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | FAIL | Smoke PASS but e2e script defect: dialog left open after chooseStarter so heal step was skipped (test bug, not game bug). Fix in tools/e2e.js. |
 | 2026-12-28 19:41Z | 2A | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | Same tested revision as above | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
 | 2026-12-28 19:41Z | 1B | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | Same tested revision as above | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
 | 2026-12-28 19:38Z | 2B | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | npm run build in clean worktree; headless Chromium smoke test (preset=low, WebGL2): no console errors, canvas rendered | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
 
 ## PROBLEMS/LIMITS
 
+- e2e run on affa9fad3f failed because tools/e2e.js left the starter dialog open; fixed in the following commit.
 - Task heading says "Podracer Rennspiel" but the Auftrag asks for a Pokemon-style game (Pocketlings); Auftrag followed.
 - WebGPU cannot be exercised in the headless sandbox (no GPU); only the WebGL2 fallback path can be smoke-tested here.
 
 ## COMMITS
 
-- **`THIS`:** 2C+3A+3B: props, gameplay, battle system, UI, docs and test tools
+- **`THIS`:** 3B: fix e2e test script (close starter dialog)
+- **`affa9fad3f7ce3e1a6857de62037da0669f77c5c`:** 2C+3A+3B: props, gameplay, battle system, UI, docs and test tools
 - **`b185204f501557d339cb327d0be28f0157395485`:** 2B: verification receipt for 1B+2A+2B
 - **`776ec3b534ca24f2acb298c23ccd091dbec376a3`:** 1B+2A+2B: engine, post stack, terrain, water, sky, seasons, weather
 - **`af4ae9185376788ccdf86b1de02a8227179b623a`:** 1A: planning checkpoint, scaffold and STATE.md

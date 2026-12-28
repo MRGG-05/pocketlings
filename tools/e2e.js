@@ -6,8 +6,8 @@ const act=async(a)=>{ await until(()=>!g.busy,90000); await g.battleAct(a); };
 try{
  await until(()=>g.frame>40,150000);
  g.newGame(); await w(200); while(U.get().dialog) g.advance();
- await tp(-24,26); o.prompt=U.get().hud.prompt; await talk(); await until(()=>U.get().starter,5000); o.starterOpen=U.get().starter; g.chooseStarter('plipp'); o.party=g.party.length;
- g.party[0].hp=3; await tp(-6,-4); await talk(); o.healed=g.party[0].hp;
+ await tp(-24,26); o.prompt=U.get().hud.prompt; await talk(); await until(()=>U.get().starter,5000); o.starterOpen=U.get().starter; g.chooseStarter('plipp'); o.party=g.party.length; while(U.get().dialog) g.advance();
+ g.party[0].hp=3; await w(300); await tp(-6,-4); await talk(); o.healed=g.party[0].hp;
  await tp(17,6); await talk(); o.shop=U.get().shop; g.coins=500; g.buy('great'); o.great=g.items.great; g.closeShop();
  g.items.ball=9; g.debugBattle('zappi',3); await until(()=>g.battle&&!g.busy,120000); o.battleMode=g.mode; g.battle.foe.hp=1; g.battle.rng=()=>0; await act({type:'ball',ball:'great'}); await until(()=>g.mode==='explore',90000); o.caught=g.party.length; o.dexZappi=g.dex.zappi;
  g.party[0].lv=15; g.party[0].xp=3000; g.coins=100;

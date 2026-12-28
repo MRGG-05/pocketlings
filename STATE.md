@@ -44,15 +44,15 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 4A
+**Step:** 5A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra ohne Konsolenfehler
+Fuenf Dokumente geschrieben. Zu pruefen: Build auf gepushtem Commit.
 
 ### NEXT STEP
 
-5A: HANDOFF, README, CLAUDE, DESIGN, TODO schreiben.
+tsc und Build ausfuehren.
 
 ### LAST CHANGES
 
@@ -63,7 +63,8 @@ tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra o
 - **`src/game/*.ts`** (3A): Engine, Kampf, Regeln, Modelle, Audio
 - **`src/ui/*, src/App.tsx`** (3A): Oberflaeche
 - **`scripts/smoke.mjs`** (4A): Headless-Smoketest
-- **`STATE.md`** (4A): Track the task, recovery point and checks.
+- **`README.md, HANDOFF.md, CLAUDE.md, DESIGN.md, TODO.md`** (5A): Dokumentation
+- **`STATE.md`** (5A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -76,6 +77,7 @@ tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra o
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T05:13Z | 5A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
 | 2026-12-28T05:08Z | 4A | `fcc63e164df6e85728f857f49524736c7446d8c3` | npm run build + Schritt-Pruefung | PASS | tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra ohne Konsolenfehler |
 | 2026-12-28T04:54Z | 4A | `ff0a40c2b5038f62f9ea6815af3f014c6199c380` | npm run build + Schritt-Pruefung | SKIP | Durch Folge-Commit mit weiteren Fixes ersetzt |
 | 2026-12-28T04:33Z | 3A | `846dc5b67de3818b93e73ec5b73296be4ab21107` | npm run build + Schritt-Pruefung | PASS | Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS |
@@ -86,10 +88,12 @@ tsc, Build, smoke.mjs (WebGL2) und flows.mjs PASS; WebGPU zuvor mit hoch/ultra o
 
 - Hardware-Tessellation gibt es im Browser nicht; stattdessen LOD-Chunks mit hoher Netzdichte.
 - Kein hardwarebeschleunigtes Raytracing; GI ueber Himmels-Umgebungslicht und GTAO.
+- Nicht geprueft: FPS auf echter GPU, Ton, echtes Touch-Geraet, Firefox/Safari.
 
 ## COMMITS
 
-- **`THIS`:** 4A: Verifikationsbeleg
+- **`THIS`:** 5A: Dokumentation
+- **`33d894df361a73c16d109654585685e4a3371c16`:** 4A: Verifikationsbeleg
 - **`fcc63e164df6e85728f857f49524736c7446d8c3`:** 4A: Kamera-Kollision, Durchblick, Kampfplatzierung, LOD
 - **`ff0a40c2b5038f62f9ea6815af3f014c6199c380`:** 4A: Fehler aus Lauftest behoben (Westbruecke, Oase), Kachelung, Herbst
 - **`71a1af8c4b080268cff4959f01bf6d0be2a60080`:** 3A: Verifikationsbeleg

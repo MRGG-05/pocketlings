@@ -8,7 +8,7 @@
 
 **Session Branch:** `arena_dev_claude-A8`
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `5948580633b574d2b28f8125d1ae61c8fdbf2061`
 
 **Remote:** `origin`
 
@@ -18,9 +18,9 @@
 
 **Session Number:** 1
 
-**Goal:** Build "Pocketlings", a 3D Pokemon-style creature-collecting game in the browser: Next.js App Router, Three.js renderer with WebGPU and automatic WebGL fallback, PostgreSQL persistence via Drizzle ORM.
+**Goal:** Build "Pocketlings", an original 3D creature-collecting game in the browser in a Pokemon-like art style: Next.js App Router, Three.js renderer with WebGPU and automatic WebGL fallback, PostgreSQL persistence via Drizzle ORM. All characters, creatures, names and art are original.
 
-**Scope and exclusions:** In scope: 3D overworld (meadows, canyons, mountains, forests, rivers/lakes/sea, deserts, volcano, villages, lighthouse), dynamic weather and seasons, day/night cycle, graphics settings, creature encounters, turn-based battles, catching, party, DB save/load, documentation set (README, CLAUDE, DESIGN, TODO, HANDOFF). Out of scope: multiplayer, licensed Pokemon assets, real ray tracing (listed in TODO).
+**Scope and exclusions:** In scope: 3D overworld (meadows, canyons, mountains, forests, rivers/lakes/sea, deserts, volcano, villages, lighthouse), dynamic weather and seasons, day/night cycle, graphics settings, creature encounters, turn-based battles, catching, party, DB save/load, documentation set (README, CLAUDE, DESIGN, TODO, HANDOFF). Out of scope: multiplayer, copied third-party characters or assets, real ray tracing (listed in TODO).
 
 **Acceptance criteria:** `/` shows a playable 3D world. WASD moves the trainer. All biomes and landmarks are visible. Encounters open a battle, catching works, progress saves to Postgres and reloads. Docs are updated.
 
@@ -28,8 +28,8 @@
 
 ## TODO PROGRESS LIST
 
-1. [ ] *Part 1: Repository and planning*
-   - [ ] *1A: Import scaffold, three.js dependency and planning state*
+1. [x] *Part 1: Repository and planning*
+   - [x] *1A: Import scaffold, three.js dependency and planning state*
 2. [ ] *Part 2: 3D world*
    - [ ] *2A: Renderer, biomes, terrain and landmarks*
    - [ ] *2B: Weather, seasons, day/night and graphics settings*
@@ -47,32 +47,29 @@
 
 **Step:** 1A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Imported the Next.js PostgreSQL scaffold into the repository root, added three.js and its typings, and wrote this plan. Remaining proof: the commit is pushed, the remote SHA equals local HEAD, and typecheck and build pass on that SHA.
+Scaffold, three.js dependency and planning state are on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it.
 
 ### NEXT STEP
 
-Push 1A, verify the remote SHA, then run `tsc` and `npm run build` on it. Record PASS in a state-only receipt before starting 2A.
+Start 2A: write the WebGPU/WebGL renderer, the biome map and the landmarks. Then commit, push, verify the remote SHA and run the checks.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (1A): Task, recovery point and checks.
-- **`package.json`, `package-lock.json`** (1A): Added `three` and `@types/three`.
-- **`src/`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `postcss.config.mjs`, `drizzle.config.json`** (1A): Next.js PostgreSQL scaffold from the base branch.
-- **`.gitignore`** (1A): Ignore generated `next-env.d.ts`.
+- **`STATE.md`** (1A receipt): Records the verified checkpoint for 1A.
 
 #### COMPLETED STEPS
 
-- None verified yet.
+- **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state. Evidence: remote ref equals local HEAD; `next typegen` ok; `tsc --noEmit` exit 0; `npm run build` ok with routes `/`, `/_not-found`, `/api/health`.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T18:55:05Z | 1A | `THIS` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
+| 2026-12-28T18:55:34Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
 
 ## PROBLEMS/LIMITS
 
@@ -81,5 +78,6 @@ Push 1A, verify the remote SHA, then run `tsc` and `npm run build` on it. Record
 
 ## COMMITS
 
-- **`THIS`:** 1A: Import scaffold, three.js dependency and planning state
+- **`THIS`:** 1A receipt: state-only record of the verified checks for `5948580633b574d2b28f8125d1ae61c8fdbf2061`
+- **`5948580633b574d2b28f8125d1ae61c8fdbf2061`:** 1A: import scaffold, three.js dependency and planning state
 - **`25259570d56b018b007057fef2f1cb4a278e106c`:** Base `arena_dev` (starting point, not a task commit)

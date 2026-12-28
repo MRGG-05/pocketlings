@@ -248,7 +248,7 @@ export class Environment {
     this.cur.fog = lerp(this.cur.fog, tg.fog, k); this.cur.wind = lerp(this.cur.wind, tg.wind, k);
     const arid = biome === Biome.Desert ? 0.12 : biome === Biome.Canyon ? 0.45 : 1;
     this.localRain = this.cur.rain * arid;
-    const cold = sw[3] * 0.9 + (biome === Biome.Mountain ? 0.7 : 0) + clamp((this.playerY - 120) / 160) * 0.8;
+    const cold = sw[3] * 0.5 + (biome === Biome.Mountain ? 0.7 : 0) + clamp((this.playerY - 120) / 160) * 0.8;
     this.snowing = lerp(this.snowing, clamp(cold - 0.35) > 0.2 ? 1 : 0, 1 - Math.exp(-dt / 3));
     // wetness: rises in rain, dries slowly (snow doesn't wet)
     const wetGain = this.localRain * (1 - this.snowing) * 0.045;

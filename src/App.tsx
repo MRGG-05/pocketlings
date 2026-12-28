@@ -1,19 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Game } from "./game/game";
+import { ui, useUI } from "./game/store";
+import { Title, Hud, Dialog, Starter, Shop, BattleUI, Menu } from "./ui/Screens";
 
 export default function App() {
   const ref = useRef<HTMLDivElement>(null);
-  const [prog, setProg] = useState({ p: 0, label: "Start …" });
+  const s = useUI();
   const [err, setErr] = useState<string | null>(null);
 
   useEffect(() => {
     let game: Game | null = null;
     let dead = false;
-    Game.create(ref.current!, (p, label) => setProg({ p, label }))
+    Game.create(ref.current!, (p, label) => ui.set({ loading: { p, label } }))
       .then((g) => {
         if (dead) { g.dispose(); return; }
         game = g;
-        (window as unknown as Record<string, unknown>).__game = g;
+        (window as unknown as Record<string, unknown>).__game = g; (window as unknown as Record<string, unknown>).__ui = ui;
         g.start();
         (window as unknown as Record<string, unknown>).__ready = true;
       })
@@ -22,15 +24,27 @@ export default function App() {
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-slate-900 text-white overflow-hidden">
+    <div className="fixed inset-0 bg-slate-900 text-white overflow-hidden select-none" style={{ fontFamily: "'Trebuchet MS','Segoe UI',system-ui,sans-serif" }}>
       <div ref={ref} className="absolute inset-0" />
-      {prog.p < 1 && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/90">
-          <div className="text-xl mb-3">{prog.label}</div>
-          <div className="w-72 h-2 bg-slate-700 rounded"><div className="h-2 bg-emerald-400 rounded" style={{ width: `${prog.p * 100}%` }} /></div>
+      {s.screen === "title" && <Title />}
+      {s.screen === "play" && (
+        <>
+          <Hud />
+          <Dialog />
+          <BattleUI />
+          <Starter />
+          <Shop />
+          <Menu />
+        </>
+      )}
+      {s.screen === "loading" && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-b from-sky-400 to-emerald-300 z-40">
+          <div className="text-5xl font-black mb-6" style={{ WebkitTextStroke: "3px #1c2b5a", paintOrder: "stroke fill" }}>POCKETLINGS</div>
+          <div className="text-lg font-bold mb-3 text-slate-900">{s.loading.label}</div>
+          <div className="w-80 h-3 bg-white/60 rounded-full border-2 border-slate-800 overflow-hidden"><div className="h-full bg-amber-400 transition-all" style={{ width: `${s.loading.p * 100}%` }} /></div>
         </div>
       )}
-      {err && <pre className="absolute inset-0 p-4 text-red-300 text-xs overflow-auto bg-black/80">{err}</pre>}
+      {err && <pre className="absolute inset-0 p-4 text-red-300 text-xs overflow-auto bg-black/90 z-50">{err}</pre>}
     </div>
   );
 }

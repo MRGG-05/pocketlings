@@ -110,6 +110,7 @@ export class WorldMap {
   heights = new Float32Array(NS * NS);
   biomes = new Uint8Array(NS * NS);
   bed = new Uint8Array(NS * NS); // river bed mask
+  path = new Uint8Array(NS * NS).fill(255); // distance to nearest path (0.1 m units, capped)
   rivers: RiverPt[][] = [];
   lakeMesh: { positions: number[]; indices: number[] } = { positions: [], indices: [] };
 
@@ -144,6 +145,7 @@ export class WorldMap {
       if (j % 64 === 0) { onProgress?.(0.5 * (j / NS)); await tick(); }
     }
     this.buildRivers();
+    this.buildPaths();
     onProgress?.(0.6);
     await tick();
     this.buildBiomes();
@@ -192,6 +194,25 @@ export class WorldMap {
           const target = p.y - 0.9 + (0.9 / (p.w * 0.8) ** 2) * d * d;
           const idx = j * NS + i;
           if (target < this.heights[idx]) { this.heights[idx] = target; if (d < p.w) this.bed[idx] = 1; }
+        }
+      }
+    }
+  }
+
+  private buildPaths() {
+    const R = 8;
+    for (const pth of PATHS) for (let k = 0; k < pth.length - 1; k++) {
+      const [ax, az] = pth[k], [bx, bz] = pth[k + 1];
+      const len = Math.hypot(bx - ax, bz - az), n = Math.ceil(len / 1);
+      for (let s = 0; s <= n; s++) {
+        const px = ax + ((bx - ax) * s) / n, pz = az + ((bz - az) * s) / n;
+        const ci = Math.round((px + HALF) / CELL), cj = Math.round((pz + HALF) / CELL), rr = Math.ceil(R / CELL);
+        for (let j = cj - rr; j <= cj + rr; j++) for (let i = ci - rr; i <= ci + rr; i++) {
+          if (i < 0 || j < 0 || i >= NS || j >= NS) continue;
+          const d = Math.hypot(i * CELL - HALF - px, j * CELL - HALF - pz);
+          if (d > R) continue;
+          const v = Math.round(d * 10), idx = j * NS + i;
+          if (v < this.path[idx]) this.path[idx] = v;
         }
       }
     }
@@ -302,15 +323,9 @@ export class WorldMap {
     return w === null ? 0 : w - this.height(x, z);
   }
   pathDist(x: number, z: number) {
-    let best = 1e9;
-    for (const path of PATHS) for (let k = 0; k < path.length - 1; k++) {
-      const [ax, az] = path[k], [bx, bz] = path[k + 1];
-      const dx = bx - ax, dz = bz - az;
-      const t = clamp(((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz));
-      const d = Math.hypot(x - (ax + dx * t), z - (az + dz * t));
-      if (d < best) best = d;
-    }
-    return best;
+    const i = clamp(Math.round((x + HALF) / CELL), 0, NS - 1), j = clamp(Math.round((z + HALF) / CELL), 0, NS - 1);
+    const v = this.path[j * NS + i];
+    return v === 255 ? 99 : v / 10;
   }
   poiDist(x: number, z: number) {
     let best = 1e9, which: POI | null = null;

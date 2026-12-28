@@ -43,22 +43,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2A
+**Step:** 2B
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Welt und Spielcode (enthält auch den 2B-Code)
+Gameplay, UI, Speichern: Prüflauf
 
 ### NEXT STEP
 
-2B separat prüfen.
+Checks für diesen Commit ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/`** (2A): Spielcode.
-- **`STATE.md`** (2A): Track the task, recovery point and checks.
+- **`src/`** (2B): Spielcode.
+- **`STATE.md`** (2B): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -69,6 +69,7 @@ Welt und Spielcode (enthält auch den 2B-Code)
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T19:21Z | 2B | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
 | 2026-12-28T19:21Z | 2A | `e5a9e1f` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:11Z | 1A | `ecc77f3` | typegen, tsc, tests, build | PASS | alle grün |
 
@@ -79,7 +80,8 @@ Welt und Spielcode (enthält auch den 2B-Code)
 
 ## COMMITS
 
-- **`THIS`:** 2A: Prüfbeleg (PASS)
+- **`THIS`:** 2B: Gameplay, UI, Speichern: Prüflauf
+- **`38fa122`:** 2A: Prüfbeleg (PASS)
 - **`e5a9e1f`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)
 - **`9602f0d`:** 1A: Prüfbeleg (PASS)
 - **`ecc77f3`:** 1A: Setup, Scaffold und Planung

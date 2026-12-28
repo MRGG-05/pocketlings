@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A9`
 
-**Last Successful Commit:** `776ec3b534ca24f2acb298c23ccd091dbec376a3`
+**Last Successful Commit:** `f05abb0b3c08f0c301c8539c91b43d8be6b26166`
 
 **Remote:** `origin`
 
@@ -32,13 +32,13 @@ Part of the Skill: arena-wa-state
 1. [ ] *Part 1: Foundation*
    - [ ] *1A: Repo clone, session branch, deps, planning STATE*
    - [x] *1B: Engine: WebGPU renderer with WebGL fallback, post-processing, settings*
-2. [ ] *Part 2: World*
+2. [x] *Part 2: World*
    - [x] *2A: Procedural PBR textures, terrain, biomes, water*
    - [x] *2B: Sky, day/night, seasons, weather, wetness and puddles*
-   - [ ] *2C: Props: flora, villages, city, lighthouse*
-3. [ ] *Part 3: Gameplay*
-   - [ ] *3A: Player, camera, creatures, wild roaming*
-   - [ ] *3B: Battle, catching, party, HUD and menus*
+   - [x] *2C: Props: flora, villages, city, lighthouse*
+3. [x] *Part 3: Gameplay*
+   - [x] *3A: Player, camera, creatures, wild roaming*
+   - [x] *3B: Battle, catching, party, HUD and menus*
 4. [ ] *Part 4: Docs and release*
    - [ ] *4A: Documentation, final build, PR*
 
@@ -48,13 +48,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Fix of tools/e2e.js (close the starter dialog before continuing). Game code unchanged since the previous commit. Clean-worktree build, smoke test and e2e test pending again for steps 2C, 3A, 3B.
+3B verified on f05abb0b3c08f0c301c8539c91b43d8be6b26166.
 
 ### NEXT STEP
 
-Run clean-worktree build, smoke test and e2e test on the pushed SHA.
+4A: final documentation review, high-preset smoke test, FINAL_REVIEW state.
 
 ### LAST CHANGES
 
@@ -65,6 +65,9 @@ Run clean-worktree build, smoke test and e2e test on the pushed SHA.
 
 #### COMPLETED STEPS
 
+- **3B**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
+- **3A**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
+- **2C**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
 - **2B**: Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors (776ec3b534)
 - **2A**: Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors (776ec3b534)
 - **1B**: Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors (776ec3b534)
@@ -73,7 +76,9 @@ Run clean-worktree build, smoke test and e2e test on the pushed SHA.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28 20:16Z | 3B | `THIS` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | PENDING | Run after remote SHA verification. |
+| 2026-12-28 20:19Z | 3A | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
+| 2026-12-28 20:19Z | 2C | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
+| 2026-12-28 20:16Z | 3B | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
 | 2026-12-28 20:10Z | 3B | `affa9fad3f7ce3e1a6857de62037da0669f77c5c` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | FAIL | Smoke PASS but e2e script defect: dialog left open after chooseStarter so heal step was skipped (test bug, not game bug). Fix in tools/e2e.js. |
 | 2026-12-28 19:41Z | 2A | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | Same tested revision as above | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
 | 2026-12-28 19:41Z | 1B | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | Same tested revision as above | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
@@ -87,7 +92,8 @@ Run clean-worktree build, smoke test and e2e test on the pushed SHA.
 
 ## COMMITS
 
-- **`THIS`:** 3B: fix e2e test script (close starter dialog)
+- **`THIS`:** 3B: verification receipt for 2C+3A+3B
+- **`f05abb0b3c08f0c301c8539c91b43d8be6b26166`:** 3B: fix e2e test script (close starter dialog)
 - **`affa9fad3f7ce3e1a6857de62037da0669f77c5c`:** 2C+3A+3B: props, gameplay, battle system, UI, docs and test tools
 - **`b185204f501557d339cb327d0be28f0157395485`:** 2B: verification receipt for 1B+2A+2B
 - **`776ec3b534ca24f2acb298c23ccd091dbec376a3`:** 1B+2A+2B: engine, post stack, terrain, water, sky, seasons, weather

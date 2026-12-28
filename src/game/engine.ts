@@ -2,13 +2,18 @@ import * as THREE from "three/webgpu";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 import { buildTerrainMesh, buildWater, createDetailTexture } from "./terrain";
 import { buildProps, type PropHandles } from "./props";
+import { Environment, SKY_RADIUS } from "./environment";
 import { HALF_WORLD, dominantBiome, nearestLandmark, sampleTerrain } from "./world";
-import type { GraphicsSettings } from "./settings";
+import type { GraphicsSettings, Season, Weather } from "./settings";
 
 export interface EngineHud {
   backend: string;
   location: string;
   biome: string;
+  hour: number;
+  timeLabel: string;
+  season: Season;
+  weather: Weather;
 }
 
 const BIOME_LABELS: Record<string, string> = {
@@ -33,22 +38,8 @@ function clamp(v: number, lo: number, hi: number): number {
 }
 
 function buildSky(): THREE.Mesh {
-  const radius = 900;
-  const geo = new THREE.SphereGeometry(radius, 32, 16);
-  const pos = geo.attributes.position;
-  const colors = new Float32Array(pos.count * 3);
-  const zenith = new THREE.Color("#2f78d6");
-  const horizon = new THREE.Color("#bfe3fb");
-  const c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) {
-    const y = pos.getY(i) / radius;
-    const t = Math.pow(Math.max(0, y), 0.6);
-    c.copy(horizon).lerp(zenith, t);
-    colors[i * 3] = c.r;
-    colors[i * 3 + 1] = c.g;
-    colors[i * 3 + 2] = c.b;
-  }
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+  const geo = new THREE.SphereGeometry(SKY_RADIUS, 32, 16);
+  geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(geo.attributes.position.count * 3), 3));
   const mesh = new THREE.Mesh(
     geo,
     new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, depthWrite: false, fog: false }),
@@ -61,7 +52,7 @@ function buildSky(): THREE.Mesh {
 
 /**
  * Owns the Three.js WebGPU renderer (automatic WebGL 2 fallback), the scene,
- * the camera rig and the frame loop.
+ * the camera rig, the environment (time, weather, seasons) and the frame loop.
  */
 export class PocketlingsEngine {
   readonly scene = new THREE.Scene();
@@ -72,7 +63,11 @@ export class PocketlingsEngine {
   backend = "";
 
   private renderer: THREE.WebGPURenderer | null = null;
+  private canvas: HTMLCanvasElement | null = null;
   private props: PropHandles | null = null;
+  private environment: Environment | null = null;
+  private terrainMaterial: THREE.MeshStandardMaterial | null = null;
+  private terrainTex: THREE.CanvasTexture | null = null;
   private sky: THREE.Mesh | null = null;
   private clock = new THREE.Clock();
   private keys = new Set<string>();
@@ -80,14 +75,12 @@ export class PocketlingsEngine {
   private pitch = 0.5;
   private dist = 46;
   private focus = new THREE.Vector3(10, 4, 30);
-  private sunDir = new THREE.Vector3(0.5, 0.8, 0.35).normalize();
   private dragging = false;
   private lastX = 0;
   private lastY = 0;
   private hudTimer = 0;
   private disposed = false;
   private tmp = new THREE.Vector3();
-  private canvas: HTMLCanvasElement | null = null;
 
   private onKeyDown = (e: KeyboardEvent) => this.keys.add(e.key.toLowerCase());
   private onKeyUp = (e: KeyboardEvent) => this.keys.delete(e.key.toLowerCase());
@@ -122,13 +115,13 @@ export class PocketlingsEngine {
     const { renderer, backend } = await this.createRenderer();
     if (this.disposed) {
       renderer.dispose();
+      renderer.domElement.remove();
       return;
     }
-    this.renderer = renderer;
-    this.backend = backend;
-    this.canvas = renderer.domElement;
     const r = renderer;
-    const size = this.settings.shadowMapSize;
+    this.renderer = r;
+    this.backend = backend;
+    this.canvas = r.domElement;
 
     r.setPixelRatio(Math.min(window.devicePixelRatio || 1, this.settings.pixelRatioCap));
     r.setSize(Math.max(1, this.container.clientWidth), Math.max(1, this.container.clientHeight), false);
@@ -149,7 +142,7 @@ export class PocketlingsEngine {
     this.scene.add(this.hemi);
 
     this.sun.castShadow = this.settings.shadows;
-    this.sun.shadow.mapSize.set(size, size);
+    this.sun.shadow.mapSize.set(this.settings.shadowMapSize, this.settings.shadowMapSize);
     const sc = this.sun.shadow.camera;
     sc.left = -110;
     sc.right = 110;
@@ -161,11 +154,28 @@ export class PocketlingsEngine {
     this.sun.shadow.normalBias = 0.04;
     this.scene.add(this.sun, this.sun.target);
 
-    const detail = createDetailTexture(this.settings.anisotropy);
-    this.scene.add(buildTerrainMesh(detail, this.settings.bumpScale));
+    this.terrainTex = createDetailTexture(this.settings.anisotropy);
+    const terrain = buildTerrainMesh(this.terrainTex, this.settings.bumpScale);
+    this.terrainMaterial = terrain.material as THREE.MeshStandardMaterial;
+    this.scene.add(terrain);
     this.scene.add(buildWater());
     this.props = buildProps();
     this.scene.add(this.props.group);
+
+    this.environment = new Environment(
+      {
+        scene: this.scene,
+        sun: this.sun,
+        hemi: this.hemi,
+        sky: this.sky,
+        props: this.props,
+        terrainMaterial: this.terrainMaterial,
+      },
+      this.settings.fogDensity,
+      this.settings.particles,
+    );
+    this.environment.setHour(9);
+    this.environment.update(0, this.focus);
 
     this.canvas.addEventListener("pointerdown", this.onPointerDown);
     window.addEventListener("pointerup", this.onPointerUp);
@@ -246,6 +256,9 @@ export class PocketlingsEngine {
     const ground = sampleTerrain(this.focus.x, this.focus.z).h;
     this.focus.y += (Math.max(ground, 0.6) + 2 - this.focus.y) * Math.min(1, dt * 5);
 
+    // Time, weather, sun, sky and particles.
+    this.environment?.update(dt, this.focus);
+
     // Orbit camera, kept above the terrain.
     const cp = Math.cos(this.pitch);
     this.tmp.set(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp).multiplyScalar(this.dist);
@@ -253,23 +266,67 @@ export class PocketlingsEngine {
     const camGround = sampleTerrain(pos.x, pos.z).h;
     if (pos.y < camGround + 1.5) pos.y = camGround + 1.5;
     this.camera.lookAt(this.focus);
-
-    // Sun follows the focus so shadows stay around the player.
-    this.sun.position.copy(this.focus).addScaledVector(this.sunDir, 160);
-    this.sun.target.position.copy(this.focus);
-    this.sun.target.updateMatrixWorld();
     if (this.sky) this.sky.position.copy(this.camera.position);
 
     this.hudTimer -= dt;
-    if (this.hudTimer <= 0 && this.onHud) {
+    if (this.hudTimer <= 0 && this.onHud && this.environment) {
       this.hudTimer = 0.25;
       const s = sampleTerrain(this.focus.x, this.focus.z);
       const { landmark, distance } = nearestLandmark(this.focus.x, this.focus.z);
       const biome = dominantBiome(s);
-      const biomeLabel = BIOME_LABELS[biome] ?? "Wilds";
-      const location = distance < landmark.radius + 6 ? landmark.name : biomeLabel;
-      this.onHud({ backend: this.backend, location, biome: biomeLabel });
+      const d = this.environment.describe();
+      this.onHud({
+        backend: this.backend,
+        location: distance < landmark.radius + 6 ? landmark.name : BIOME_LABELS[biome] ?? "Wilds",
+        biome: BIOME_LABELS[biome] ?? "Wilds",
+        hour: d.hour,
+        timeLabel: d.timeLabel,
+        season: d.season,
+        weather: d.weather,
+      });
     }
+  }
+
+  /** Manual weather override (the environment changes it again later on its own). */
+  setWeather(w: Weather): void {
+    this.environment?.setWeather(w);
+  }
+
+  setSeason(s: Season): void {
+    this.environment?.setSeason(s);
+  }
+
+  setHour(h: number): void {
+    this.environment?.setHour(h);
+  }
+
+  setTimeScale(s: number): void {
+    this.environment?.setTimeScale(s);
+  }
+
+  /** Applies graphics settings at runtime without rebuilding the world. */
+  applySettings(next: GraphicsSettings): void {
+    const prev = this.settings;
+    this.settings = next;
+    if (!this.renderer) return;
+    const r = this.renderer;
+    r.setPixelRatio(Math.min(window.devicePixelRatio || 1, next.pixelRatioCap));
+    r.shadowMap.enabled = next.shadows;
+    this.sun.castShadow = next.shadows;
+    if (next.shadowMapSize !== prev.shadowMapSize) {
+      this.sun.shadow.map?.dispose();
+      this.sun.shadow.map = null;
+      this.sun.shadow.mapSize.set(next.shadowMapSize, next.shadowMapSize);
+    }
+    if (this.terrainTex) {
+      this.terrainTex.anisotropy = next.anisotropy;
+      this.terrainTex.needsUpdate = true;
+    }
+    if (this.terrainMaterial) this.terrainMaterial.bumpScale = next.bumpScale;
+    this.environment?.setBaseFog(next.fogDensity);
+    this.environment?.setParticleDensity(next.particles);
+    if (this.scene.fog instanceof THREE.FogExp2) this.scene.fog.density = next.fogDensity;
+    this.resize();
   }
 
   private resize(): void {
@@ -297,7 +354,7 @@ export class PocketlingsEngine {
       this.renderer.setAnimationLoop(null);
       this.scene.traverse((obj) => {
         const mesh = obj as THREE.Mesh;
-        if (mesh.isMesh) {
+        if (mesh.isMesh || (obj as THREE.Points).isPoints || (obj as THREE.LineSegments).isLineSegments) {
           mesh.geometry?.dispose();
           const mat = mesh.material;
           if (Array.isArray(mat)) mat.forEach((m) => m.dispose());

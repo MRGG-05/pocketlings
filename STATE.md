@@ -45,43 +45,51 @@
 
 ### CURRENT PART/STEP
 
-**Step:** 2A
+**Step:** 2B
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-The 3D world is on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it. Visual browser verification was not performed in the sandbox.
+Added weather (clear, cloudy, rain, winter snow), a clouds layer, rain and snow particles, seasons with canopy and terrain tint, a day/night cycle with sun, sky, fog and night lights, wet-ground response, and a control panel with environment and graphics settings. Remaining proof: commit pushed, remote SHA equals HEAD, typegen, tsc and build pass on that SHA.
 
 ### NEXT STEP
 
-Start 2B: weather (clear, cloudy, rain), seasons, day/night cycle and the graphics settings panel.
+Push 2B, verify the remote SHA, run the checks, then write a state-only receipt before starting 3A.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (2A receipt): Records the verified checkpoint for 2A.
+- **`src/game/environment.ts`** (2B): Time of day, sun/sky/fog, weather, clouds, rain/snow, seasons, wetness.
+- **`src/game/settings.ts`** (2B): Quality presets plus season/weather types, labels and localStorage persistence.
+- **`src/game/engine.ts`** (2B): Delegates environment; runtime `applySettings`, weather/season/time setters.
+- **`src/components/ControlPanel.tsx`** (2B): Environment controls (weather, season, time, speed) and graphics settings.
+- **`src/components/PocketlingsGame.tsx`** (2B): Wires the control panel and shows time, season and weather.
+- **`STATE.md`** (2B): Task, recovery point and checks.
 
 #### COMPLETED STEPS
 
-- **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state. Evidence: remote ref equals local HEAD; `next typegen` ok; `tsc --noEmit` exit 0; `npm run build` ok.
-- **2A** (`871d5794645fd8c2bd9133ab937dffcaf46019da`): WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse. Evidence: remote ref equals local HEAD; `tsc --noEmit` exit 0; `npm run build` ok with routes `/`, `/_not-found`, `/api/health`.
+- **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state.
+- **2A** (`871d5794645fd8c2bd9133ab937dffcaf46019da`): WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:01:45Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
-| 2026-12-28T19:01:45Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:04:55Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:04:55Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:04:55Z | 2B | `THIS` | `tsc --noEmit` before commit; remote SHA check; `npx next typegen`; `tsc --noEmit`; `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
 
 ## PROBLEMS/LIMITS
 
 - The push token is passed per command and never written to `.git/config` or to this file.
 - WebGPU cannot be verified in the headless sandbox. The WebGL fallback path is the verified one, and only by build and typecheck so far.
 - Terrain grain texture is procedural pixel noise, not a photographic HDRI or PBR texture set yet (see TODO).
+- Wetness is global (terrain roughness and darkening). Per-puddle reflections and god rays are not implemented yet (see TODO).
 
 ## COMMITS
 
-- **`THIS`:** 2A receipt: state-only record of the verified checks for `871d5794645fd8c2bd9133ab937dffcaf46019da`
+- **`THIS`:** 2B: weather, seasons, day/night cycle, environment control panel and graphics settings
+- **`97b4c2330735c923a9a79a15707824903f84d98e`:** 2A receipt: state-only record of the verified checks for `871d5794645fd8c2bd9133ab937dffcaf46019da`
 - **`871d5794645fd8c2bd9133ab937dffcaf46019da`:** 2A: WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse
 - **`17a37b0ead0a98a691d1f6b5c185f9a3582be182`:** 1A receipt: state-only record of the verified checks for `5948580633b574d2b28f8125d1ae61c8fdbf2061`
 - **`5948580633b574d2b28f8125d1ae61c8fdbf2061`:** 1A: import scaffold, three.js dependency and planning state

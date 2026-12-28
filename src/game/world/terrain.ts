@@ -128,7 +128,7 @@ export function heightAt(x: number, z: number): number {
 export function biomeAt(x: number, z: number): Biome {
   const h = heightAt(x, z);
   if (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.r + 26 || riverDist(x, z) < 18) return "see";
-  if (radial(x, z, VOLCANO, VOLCANO.r * 0.85) > 0) return "vulkan";
+  if (radial(x, z, VOLCANO, VOLCANO.r) > 0) return "vulkan";
   if (radial(x, z, DESERT, DESERT.r * 0.85) > 0) return "wueste";
   if (h > 16 && z < -110) return "gebirge";
   if (h < 2.2 && Math.hypot(x, z) > 270) return "kueste";
@@ -150,7 +150,7 @@ export interface Splat {
 export function splatAt(x: number, z: number, h: number, slope: number): Splat {
   const n = fbm(x / 11, z / 11, 3, 31) - 0.5;
   const desert = smooth(0.02, 0.22, radial(x, z, DESERT, DESERT.r) + n * 0.12);
-  const ash = smooth(0.08, 0.3, radial(x, z, VOLCANO, VOLCANO.r) + n * 0.15);
+  const ash = smooth(0.0, 0.16, radial(x, z, VOLCANO, VOLCANO.r) + n * 0.15);
   const snow = smooth(46, 58, h + n * 18 - slope * 14) * (1 - ash);
   const rock = clamp(smooth(0.18, 0.34, slope + n * 0.08) + smooth(26, 44, h + n * 12) * (1 - ash));
   const beach = smooth(2.1, 1.0, h + n * 1.2);

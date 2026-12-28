@@ -43,22 +43,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2B
+**Step:** 3A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Gameplay, UI, Speichern: Prüflauf
+Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
 
 ### NEXT STEP
 
-Headless-Screenshots, Grafikfehler beheben.
+Checks für diesen Commit ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/`** (2B): Spielcode.
-- **`STATE.md`** (2B): Track the task, recovery point and checks.
+- **`src/`** (3A): Spielcode.
+- **`STATE.md`** (3A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -70,6 +70,7 @@ Headless-Screenshots, Grafikfehler beheben.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T19:47Z | 3A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
 | 2026-12-28T19:21Z | 2B | `ea8e484` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2A | `e5a9e1f` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:11Z | 1A | `ecc77f3` | typegen, tsc, tests, build | PASS | alle grün |
@@ -81,7 +82,8 @@ Headless-Screenshots, Grafikfehler beheben.
 
 ## COMMITS
 
-- **`THIS`:** 2B: Prüfbeleg (PASS)
+- **`THIS`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
+- **`ecc8d6d`:** 2B: Prüfbeleg (PASS)
 - **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf
 - **`38fa122`:** 2A: Prüfbeleg (PASS)
 - **`e5a9e1f`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)

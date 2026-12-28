@@ -2,7 +2,7 @@
 /** Terrain-Chunks mit LOD und TSL-PBR-Material. */
 import * as THREE from "three/webgpu";
 import {
-  abs, attribute, cameraPosition, clamp, float, max, mix, mx_noise_float, normalWorld, normalize,
+  abs, attribute, cameraPosition, clamp, float, max, mix, mx_noise_float, normalWorldGeometry, normalize,
   positionWorld, sin, smoothstep, texture, transformNormalToView, vec2, vec3,
 } from "three/tsl";
 import { heightAt, splatAt, WORLD_HALF } from "./terrain";
@@ -17,7 +17,7 @@ export function createTerrainMaterial(tex: SurfaceTextures, parallax: boolean): 
   const splat = attribute("splat", "vec4") as any; // grass, sand, rock, path
   const splat2 = attribute("splat2", "vec3") as any; // snow, ash, desert
   const pw = positionWorld as any;
-  const nW = normalWorld as any;
+  const nW = normalize(normalWorldGeometry) as any;
   const view = normalize(cameraPosition.sub(pw)) as any;
 
   const scale = [0.21, 0.13, 0.085, 0.24, 0.12, 0.1];
@@ -78,7 +78,7 @@ export function createTerrainMaterial(tex: SurfaceTextures, parallax: boolean): 
   const wet = U.wetness.mul(dryZone);
   const puddleNoise = mx_noise_float(pw.xz.mul(0.17)).add(mx_noise_float(pw.xz.mul(0.61)).mul(0.35));
   const flat = smoothstep(0.975, 0.996, nW.y);
-  const puddle = smoothstep(0.12, 0.3, puddleNoise.sub(height.mul(0.25)).add(splat.w.mul(0.2)))
+  const puddle = smoothstep(-0.05, 0.14, puddleNoise.sub(height.mul(0.25)).add(splat.w.mul(0.2)))
     .mul(flat).mul(smoothstep(0.35, 0.85, wet)).mul(float(1).sub(splat.y));
   col = col.mul(mix(float(1), float(0.6), wet));
   col = mix(col, col.mul(0.45).add(vec3(0.01, 0.02, 0.03)), puddle);

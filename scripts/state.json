@@ -8,6 +8,14 @@
  ],
  "checks": [
   [
+   "2026-12-28T19:47Z",
+   "3A",
+   "`THIS`",
+   "typegen, tsc, tests, build",
+   "PENDING",
+   "Nach Push."
+  ],
+  [
    "2026-12-28T19:21Z",
    "2B",
    "`ea8e484`",
@@ -33,7 +41,8 @@
   ]
  ],
  "commits": [
-  "- **`THIS`:** 2B: Prüfbeleg (PASS)",
+  "- **`THIS`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben",
+  "- **`ecc8d6d`:** 2B: Prüfbeleg (PASS)",
   "- **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf",
   "- **`38fa122`:** 2A: Prüfbeleg (PASS)",
   "- **`e5a9e1f`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)",

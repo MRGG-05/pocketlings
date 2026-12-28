@@ -5,12 +5,13 @@ import {
   attribute, float, mix, mx_noise_float, normalWorld, positionLocal, positionWorld, sin, smoothstep, step, vec3,
 } from "three/tsl";
 import { fbm, mulberry, vnoise } from "../noise";
+import { mergeVertices } from "three/addons/utils/BufferGeometryUtils.js";
 import { ball, Builder, cone, cyl } from "./geo";
 import { biomeAt, heightAt, PLACES, riverDist, roadDist, WORLD_HALF } from "./terrain";
 import { U } from "./uniforms";
 
-export function foliageMaterial(roughness = 0.82): THREE.MeshStandardNodeMaterial {
-  const mat = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide });
+export function foliageMaterial(roughness = 0.82, flip = false): THREE.MeshStandardNodeMaterial {
+  const mat = new THREE.MeshStandardNodeMaterial({ side: flip ? THREE.DoubleSide : THREE.FrontSide });
   const color = attribute("color", "vec3") as any;
   const leaf = attribute("leaf", "float") as any;
   const sway = attribute("sway", "float") as any;
@@ -32,7 +33,10 @@ export function foliageMaterial(roughness = 0.82): THREE.MeshStandardNodeMateria
 
 /** Unregelmäßige Laubkugel */
 function clump(r: number, seed: number) {
-  const g = ball(r, 3);
+  const raw = ball(r, 4);
+  raw.deleteAttribute("normal");
+  raw.deleteAttribute("uv");
+  const g = mergeVertices(raw);
   const p = g.attributes.position;
   const v = new THREE.Vector3();
   for (let i = 0; i < p.count; i++) {
@@ -125,6 +129,8 @@ export interface Collider {
   x: number;
   z: number;
   r: number;
+  /** Baumkrone, die die Kamera verdecken kann */
+  tall?: boolean;
 }
 
 type Kind = "oak" | "sakura" | "pine" | "palm" | "cactus" | "rock" | "redrock" | "lavarock" | "bush" | "flower";
@@ -179,13 +185,13 @@ export function createVegetation(density: number): { group: THREE.Group; collide
     else if (biome === "wueste" && roll < 0.1) kind = "cactus";
     if (!kind) return;
     place(kind, x, h, z, s);
-    colliders.push({ x, z, r: kind === "cactus" ? 0.6 : 0.5 * s });
+    colliders.push({ x, z, r: kind === "cactus" ? 0.6 : 0.5 * s, tall: kind !== "cactus" });
   });
   // Baumgruppen an den Orten
   const deco: [number, number, Kind][] = [[-38, 8, "sakura"], [36, 4, "sakura"], [-34, 62, "oak"], [38, 60, "sakura"], [-12, -12, "sakura"], [16, -12, "sakura"], [8, 225, "palm"], [112, 228, "palm"], [250, 240, "palm"]];
   deco.forEach(([x, z, k]) => {
     place(k, x, heightAt(x, z), z, 1);
-    colliders.push({ x, z, r: 0.6 });
+    colliders.push({ x, z, r: 0.6, tall: true });
   });
   scatter(Math.floor(2600 * density), 22, (x, z, h, biome) => {
     const kind: Kind = biome === "wueste" ? "redrock" : biome === "vulkan" ? "lavarock" : "rock";
@@ -224,12 +230,16 @@ export class GrassField {
     const b = new Builder();
     const rnd = mulberry(99);
     for (let i = 0; i < 9; i++) {
-      const h = 0.22 + rnd() * 0.24;
+      const h = 0.16 + rnd() * 0.2;
       const a = rnd() * 6.28;
       const d = rnd() * 0.32;
-      b.add(cone(0.03, h, 3), i % 3 ? 0x58a832 : 0x86c440, { p: [Math.cos(a) * d, h / 2, Math.sin(a) * d], r: [(rnd() - 0.5) * 0.5, a, (rnd() - 0.5) * 0.5], s: [1, 1, 0.3], leaf: 1, sway: h * 1.4 });
+      b.add(cone(0.022, h, 3), i % 3 ? 0x6cc040 : 0x9ad84c, { p: [Math.cos(a) * d, h / 2, Math.sin(a) * d], r: [(rnd() - 0.5) * 0.5, a, (rnd() - 0.5) * 0.5], s: [1, 1, 0.3], leaf: 1, sway: h * 1.4 });
     }
-    this.mesh = new THREE.InstancedMesh(b.build(), foliageMaterial(0.9), this.side * this.side);
+    const tuft = b.build();
+    // Normalen nach oben: Halme werden wie der Boden beleuchtet statt schwarz
+    const normals = tuft.attributes.normal;
+    for (let i = 0; i < normals.count; i++) normals.setXYZ(i, 0, 1, 0);
+    this.mesh = new THREE.InstancedMesh(tuft, foliageMaterial(0.9), this.side * this.side);
     this.mesh.frustumCulled = false;
     this.mesh.receiveShadow = true;
   }

@@ -37,8 +37,8 @@ function skyMaterial(clouds: boolean) {
   return m;
 }
 
-function particles(count: number, size: [number, number], color: THREE.Color, speed: number, sway: number, box: number, height: number, opacity: number) {
-  const geo = new THREE.PlaneGeometry(size[0], size[1]);
+function particles(count: number, size: [number, number], color: THREE.Color, speed: number, sway: number, box: number, height: number, opacity: number, round = false) {
+  const geo = round ? new THREE.CircleGeometry(size[0] / 2, 7) : new THREE.PlaneGeometry(size[0], size[1]);
   const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
   mat.color = color;
   mat.opacity = opacity;
@@ -50,7 +50,7 @@ function particles(count: number, size: [number, number], color: THREE.Color, sp
   const y = fract(h(2).sub(t.mul(speed / height).mul(h(5).mul(0.3).add(0.85)))).mul(height).add(c.y.sub(height * 0.25));
   const sx = sin(t.mul(0.9).add(h(4).mul(6.28))).mul(sway);
   const sz = cos(t.mul(0.7).add(h(6).mul(6.28))).mul(sway);
-  const spin = t.mul(sway * 2).add(h(8).mul(6.28));
+  const spin = sway > 0 ? t.mul(sway * 2).add(h(8).mul(6.28)) : float(0.06);
   const p = positionLocal as any;
   const rotated = vec3(p.x.mul(cos(spin)).sub(p.y.mul(sin(spin))), p.x.mul(sin(spin)).add(p.y.mul(cos(spin))), p.x.mul(sin(spin)).mul(sway > 0 ? 0.6 : 0));
   mat.positionNode = (rotated as any).add(vec3(wrap(h(1), c.x).add(sx), y, wrap(h(3), c.z).add(sz)));
@@ -69,14 +69,14 @@ interface Look {
   exposure: number;
 }
 const LOOKS: { at: number; look: Look }[] = [
-  { at: 0, look: { zenith: 0x060b2e, horizon: 0x1b2a5c, sun: 0x8fa8ff, intensity: 0.55, hemi: 0.55, exposure: 1.15 } },
-  { at: 5, look: { zenith: 0x141a48, horizon: 0x5a4a7c, sun: 0x8fa8ff, intensity: 0.45, hemi: 0.55, exposure: 1.15 } },
+  { at: 0, look: { zenith: 0x060b2e, horizon: 0x1b2a5c, sun: 0x8fa8ff, intensity: 0.8, hemi: 1.0, exposure: 1.3 } },
+  { at: 5, look: { zenith: 0x141a48, horizon: 0x5a4a7c, sun: 0x8fa8ff, intensity: 0.7, hemi: 1.0, exposure: 1.3 } },
   { at: 6.5, look: { zenith: 0x3a62b8, horizon: 0xffb07a, sun: 0xffb26b, intensity: 2.0, hemi: 0.8, exposure: 1.0 } },
   { at: 9, look: { zenith: 0x1c6fe0, horizon: 0xa9dcff, sun: 0xfff0d6, intensity: 3.2, hemi: 1.0, exposure: 0.92 } },
   { at: 15, look: { zenith: 0x1c6fe0, horizon: 0xa9dcff, sun: 0xfff0d6, intensity: 3.2, hemi: 1.0, exposure: 0.92 } },
-  { at: 18, look: { zenith: 0x3550a8, horizon: 0xff8f5e, sun: 0xff9a50, intensity: 2.1, hemi: 0.75, exposure: 1.02 } },
-  { at: 20, look: { zenith: 0x111848, horizon: 0x4a3a78, sun: 0x8fa8ff, intensity: 0.45, hemi: 0.55, exposure: 1.15 } },
-  { at: 24, look: { zenith: 0x060b2e, horizon: 0x1b2a5c, sun: 0x8fa8ff, intensity: 0.55, hemi: 0.55, exposure: 1.15 } },
+  { at: 18, look: { zenith: 0x3550a8, horizon: 0xff8f5e, sun: 0xff9a50, intensity: 2.2, hemi: 1.15, exposure: 1.15 } },
+  { at: 20, look: { zenith: 0x111848, horizon: 0x4a3a78, sun: 0x8fa8ff, intensity: 0.7, hemi: 1.0, exposure: 1.3 } },
+  { at: 24, look: { zenith: 0x060b2e, horizon: 0x1b2a5c, sun: 0x8fa8ff, intensity: 0.8, hemi: 1.0, exposure: 1.3 } },
 ];
 
 export class Sky {
@@ -88,21 +88,23 @@ export class Sky {
   sun = new THREE.DirectionalLight(0xffffff, 3);
   hemi = new THREE.HemisphereLight(0xbfe0ff, 0x5a6b3a, 1);
   private dome: THREE.Mesh;
+  private lantern = new THREE.PointLight(0xffc072, 0, 22, 1.6);
   private envScene = new THREE.Scene();
   private pmrem: THREE.PMREMGenerator;
   private envTarget: THREE.RenderTarget | null = null;
   private envAge = 99;
+  private instant = false;
   private weatherTimer = 50;
   private seasonTimer = 0;
   private cover = 0.35;
   private rainAmount = 0;
   private a = new THREE.Color();
   private b = new THREE.Color();
-  private rainFx = particles(9000, [0.018, 0.75], new THREE.Color(0.55, 0.68, 0.9), 26, 0, 50, 28, 0.55);
-  private snowFx = particles(5000, [0.09, 0.09], new THREE.Color(1, 1, 1), 2.2, 0.7, 50, 24, 0.9);
+  private rainFx = particles(9000, [0.028, 0.8], new THREE.Color(0.62, 0.74, 0.95), 26, 0, 40, 24, 0.45);
+  private snowFx = particles(5000, [0.09, 0.09], new THREE.Color(1, 1, 1), 2.2, 0.7, 50, 24, 0.9, true);
   private petals = particles(700, [0.16, 0.11], new THREE.Color(1, 0.45, 0.65), 1.1, 1.3, 60, 16, 0.95);
   private leaves = particles(600, [0.22, 0.15], new THREE.Color(0.9, 0.28, 0.03), 1.5, 1.5, 60, 16, 0.95);
-  private fireflies = particles(220, [0.08, 0.08], new THREE.Color(3, 2.6, 0.6), 0.15, 1.6, 46, 8, 0.95);
+  private fireflies = particles(220, [0.08, 0.08], new THREE.Color(3, 2.6, 0.6), 0.15, 1.6, 46, 8, 0.95, true);
 
   constructor(renderer: THREE.WebGPURenderer, private scene: THREE.Scene) {
     this.pmrem = new THREE.PMREMGenerator(renderer);
@@ -113,7 +115,7 @@ export class Sky {
     this.sun.castShadow = true;
     this.sun.shadow.bias = -0.0002;
     this.sun.shadow.normalBias = 0.35;
-    this.group.add(this.dome, this.sun, this.sun.target, this.hemi, this.rainFx, this.snowFx, this.petals, this.leaves, this.fireflies);
+    this.group.add(this.lantern, this.dome, this.sun, this.sun.target, this.hemi, this.rainFx, this.snowFx, this.petals, this.leaves, this.fireflies);
 
     const d = positionView.z.negate() as any;
     const low = max(float(1).sub((positionWorld as any).y.div(55)), 0.0);
@@ -153,7 +155,7 @@ export class Sky {
 
     const winter = this.season === "Winter";
     const raining = this.weather === "regen";
-    const ease = 1 - Math.exp(-dt * 0.7);
+    const ease = this.instant ? 1 : 1 - Math.exp(-dt * 0.7);
     this.cover = lerp(this.cover, raining ? 0.78 : this.weather === "bewölkt" ? 0.6 : 0.34, ease);
     this.rainAmount = lerp(this.rainAmount, raining ? 1 : 0, ease);
     const overcast = smooth(0.34, 0.78, this.cover);
@@ -198,8 +200,9 @@ export class Sky {
     const snowing = winter && raining;
     U.rain.value = snowing ? 0 : this.rainAmount;
     const wetTarget = raining && !winter ? 1 : 0;
-    U.wetness.value = clamp(U.wetness.value + (wetTarget > U.wetness.value ? dt / 14 : -dt / 45));
-    U.snow.value = clamp(U.snow.value + (winter ? dt / 6 : -dt / 8), 0, raining ? 1 : 0.85);
+    U.wetness.value = this.instant ? wetTarget : clamp(U.wetness.value + (wetTarget > U.wetness.value ? dt / 14 : -dt / 45));
+    U.snow.value = clamp(this.instant ? (winter ? 1 : 0) : U.snow.value + (winter ? dt / 6 : -dt / 8), 0, raining ? 1 : 0.85);
+    this.instant = false;
     const leaf = { Frühling: 0x5fae2c, Sommer: 0x2f8a22, Herbst: 0xd4701a, Winter: 0x6a7a68 }[this.season];
     const blossom = { Frühling: 0xff8fbe, Sommer: 0x4ca52e, Herbst: 0xc4321c, Winter: 0xd8e4f0 }[this.season];
     U.leaf.value.lerp(this.a.setHex(leaf), ease);
@@ -207,6 +210,8 @@ export class Sky {
     U.wind.value = raining ? 2.2 : 1;
 
     U.center.value.copy(player);
+    this.lantern.position.set(player.x, player.y + 3, player.z);
+    this.lantern.intensity = night * 14;
     this.dome.position.copy(camera.position);
     const wetHere = localDry < 0.5;
     this.rainFx.visible = !winter && this.rainAmount > 0.1 && wetHere;
@@ -226,6 +231,12 @@ export class Sky {
     }
     this.scene.environmentIntensity = lerp(0.75, 0.35, night);
     return num("exposure");
+  }
+
+  /** Manuelle Wahl wirkt sofort statt mit Übergang. */
+  settle() {
+    this.instant = true;
+    this.refresh();
   }
 
   /** Erzwingt eine sofortige Aktualisierung der Umgebungskarte. */

@@ -38,7 +38,7 @@ const GENERATORS: ((u: number, v: number) => Sample)[] = [
     const blade = fbm(u * 96 + clump * 3, v * 40, 2, 2, 96);
     const fine = fbm(u * 128, v * 128, 2, 3, 128);
     const h = clamp(clump * 0.45 + blade * 0.4 + fine * 0.15);
-    let c = mix3([52, 128, 42], [132, 204, 62], clamp((h - 0.3) * 2));
+    let c = mix3([74, 150, 50], [150, 212, 72], clamp((h - 0.3) * 2));
     c = mix3(c, [178, 214, 72], smooth(0.68, 0.8, fbm(u * 5, v * 5, 3, 4, 5)));
     return out(c, h, 0.88 - blade * 0.15);
   },
@@ -83,7 +83,7 @@ const GENERATORS: ((u: number, v: number) => Sample)[] = [
     const crack = smooth(0.0, 0.14, w.f2 - w.f1);
     const n = fbm(u * 24, v * 24, 4, 52, 24);
     const h = clamp(crack * 0.6 + n * 0.4);
-    return out(mix3([34, 26, 30], [102, 80, 78], n * crack), h, 0.82 + (1 - crack) * 0.1);
+    return out(mix3([66, 52, 58], [156, 126, 118], n * crack), h, 0.82 + (1 - crack) * 0.1);
   },
 ];
 

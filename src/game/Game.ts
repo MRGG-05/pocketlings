@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 /** Engine: Welt aufbauen, Spielschleife, Steuerung, Begegnungen, Kampfinszenierung. */
 import * as THREE from "three/webgpu";
+import { findArena } from "./arena";
 import { Battle, type Action, type BattleEvent, type Fx } from "./battle";
 import { SPECIES, species, STARTERS } from "./data";
 import { createPocketling, createTrainer, type Model, type Outfit, toon } from "./models";
@@ -109,6 +110,7 @@ export class Game {
   private last = 0;
   private emitTimer = 0;
   private fps = 60;
+  private realDt = 0.016;
   private disposed = false;
   private cleanup: (() => void)[] = [];
   private time = 0;
@@ -209,7 +211,7 @@ export class Game {
       sky.auto.time = e.time === "auto";
       if (e.time !== "auto") sky.time = e.time;
     }
-    sky.refresh();
+    sky.settle();
     this.emit();
   }
 
@@ -373,6 +375,8 @@ export class Game {
     this.emit();
   }
 
+  readonly uniforms = U;
+
   /** Nur für Tests und Screenshots. */
   setView(yaw: number, pitch: number, dist: number) {
     this.yaw = yaw;
@@ -461,6 +465,9 @@ export class Game {
     const dir = from
       ? from.model.root.position.clone().sub(this.pos).setY(0).normalize()
       : new THREE.Vector3(Math.sin(this.heading), 0, Math.cos(this.heading));
+    const arena = findArena(this.pos.x, this.pos.z, Math.atan2(dir.x, dir.z), groundAt);
+    this.pos.set(arena.x, groundAt(arena.x, arena.z), arena.z);
+    dir.set(Math.sin(arena.angle), 0, Math.cos(arena.angle));
     this.battleDir.copy(dir);
     this.battleBase.copy(this.pos);
     this.heading = Math.atan2(dir.x, dir.z);
@@ -505,7 +512,8 @@ export class Game {
 
   private updateBattle(dt: number) {
     const b = this.battle!;
-    if (this.battleView!.busy && (this.queueTimer -= dt) <= 0) {
+    // Meldungen laufen nach Echtzeit, damit schwache Geräte nicht ausgebremst werden
+    if (this.battleView!.busy && (this.queueTimer -= this.realDt) <= 0) {
       const e = this.queue.shift();
       if (e) {
         this.queueTimer = 1.05;
@@ -514,8 +522,10 @@ export class Game {
         if (e.fx === "swapPlayer") this.showMon("ally", e.player.species);
         if (e.fx === "swapEnemy") this.showMon("enemy", e.enemy.species);
         this.emit();
-      } else if (b.outcome) this.endBattle();
-      else {
+      } else if (b.outcome) {
+        this.endBattle();
+        return;
+      } else {
         this.battleView = { ...this.battleView!, busy: false, mustSwitch: b.mustSwitch, text: b.mustSwitch ? "Wähle das nächste Pocketling." : "Was soll als Nächstes passieren?" };
         this.emit();
       }
@@ -625,8 +635,9 @@ export class Game {
   }
 
   private frame(now: number) {
-    const dt = Math.min(0.05, (now - this.last) / 1000 || 0.016);
+    const dt = Math.min(0.1, (now - this.last) / 1000 || 0.016);
     this.fps = this.fps * 0.95 + (1000 / Math.max(1, now - this.last)) * 0.05;
+    this.realDt = this.last ? Math.min(1, (now - this.last) / 1000) : 0.016;
     this.last = now;
     this.time += dt;
     this.cooldown -= dt;
@@ -678,19 +689,38 @@ export class Game {
     }
   }
 
+  /** Zieht die Kamera heran, wenn Baumkronen oder Gelände die Sicht versperren. */
+  private avoidOcclusion(target: THREE.Vector3, want: THREE.Vector3) {
+    const offset = want.clone().sub(target);
+    const length = offset.length();
+    const near = this.colliders.filter((c) => c.tall && Math.hypot(c.x - this.pos.x, c.z - this.pos.z) < length + 4);
+    const p = new THREE.Vector3();
+    for (let d = 3; d <= length; d += 0.7) {
+      p.copy(target).addScaledVector(offset, d / length);
+      const blocked =
+        p.y < groundAt(p.x, p.z) + 0.3 ||
+        near.some((c) => Math.hypot(p.x - c.x, p.z - c.z) < c.r * 4.5 && p.y - heightAt(c.x, c.z) < 8);
+      if (blocked) {
+        want.copy(target).addScaledVector(offset, Math.max(3, d - 0.8) / length);
+        return;
+      }
+    }
+  }
+
   private updateCamera(dt: number) {
     const target = this.pos.clone().setY(this.pos.y + 1.5);
     const want = new THREE.Vector3();
     if (this.battle) {
       const side = new THREE.Vector3(-this.battleDir.z, 0, this.battleDir.x);
       target.addScaledVector(this.battleDir, 3.6).setY(this.pos.y + 0.7);
-      want.copy(this.battleBase).addScaledVector(this.battleDir, -2.6).addScaledVector(side, 3.6).setY(this.pos.y + 3);
+      want.copy(this.battleBase).addScaledVector(this.battleDir, -2.2).addScaledVector(side, 6).setY(this.pos.y + 3.8);
       focusDistance.value = want.distanceTo(target);
     } else {
       const c = Math.cos(this.pitch);
       want.set(Math.sin(this.yaw) * c, Math.sin(this.pitch), Math.cos(this.yaw) * c).multiplyScalar(this.dist).add(target);
       focusDistance.value = this.dist;
     }
+    if (!this.battle) this.avoidOcclusion(target, want);
     want.y = Math.max(want.y, groundAt(want.x, want.z) + 0.6, 0.6);
     if (this.camera.position.distanceTo(want) > 30) this.camera.position.copy(want);
     else this.camera.position.lerp(want, 1 - Math.exp(-dt * 9));

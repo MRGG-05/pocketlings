@@ -2,8 +2,8 @@
 /** Dorf, Hafenstadt, Arena, Leuchtturm, Brücken, Torii, Ruine und Vulkanrauch. */
 import * as THREE from "three/webgpu";
 import {
-  abs, attribute, cameraPosition, float, fract, hash, instanceIndex, mix, mx_noise_float, normalWorld, normalize,
-  positionLocal, positionWorld, sin, smoothstep, texture, transformNormalToView, uv, vec2, vec3,
+  abs, attribute, cameraPosition, float, fract, hash, instanceIndex, mix, mx_noise_float, normalize,
+  positionLocal, normalWorldGeometry, positionWorld, sin, smoothstep, texture, transformNormalToView, uv, vec2, vec3,
 } from "three/tsl";
 import { mulberry } from "../noise";
 import { ball, Builder, box, cone, cyl, smoothBall } from "./geo";
@@ -16,7 +16,7 @@ import type { Collider } from "./vegetation";
 function buildingMaterial(tex: SurfaceTextures) {
   const mat = new THREE.MeshStandardNodeMaterial();
   const pw = positionWorld as any;
-  const nW = normalWorld as any;
+  const nW = normalize(normalWorldGeometry) as any;
   const an = abs(nW) as any;
   const plane = mix(mix(pw.xy, pw.zy, smoothstep(0.4, 0.6, an.x)), pw.xz, smoothstep(0.5, 0.7, an.y)) as any;
   const sample = (texture(tex.normal, plane.mul(0.55)) as any).depth(float(LAYER.path).toInt());
@@ -140,11 +140,12 @@ function bridges(ctx: Ctx) {
         for (let k = -13; k <= 13; k++) {
           const l = k * 1.0;
           const y = deckHeight(l);
-          ctx.solid.add(box(1.04, 0.3, 4.4), k % 2 ? 0x9c6b40 : 0xa9764a, { p: [x + c * l, y - 0.15, z + s * l], r: [0, rot, 0] });
+          const tilt = Math.atan((-3.2 * l) / 169);
+          ctx.solid.add(box(1.04, 0.3, 4.4), k % 2 ? 0x9c6b40 : 0xa9764a, { p: [x + c * l, y - 0.15, z + s * l], r: [0, rot, tilt] });
           if (k % 3 === 0)
             for (const side of [-2.15, 2.15]) {
               ctx.solid.add(box(0.22, 1.1, 0.22), 0xc8352c, { p: [x + c * l - s * side, y + 0.5, z + s * l + c * side] });
-              ctx.solid.add(box(3.1, 0.14, 0.14), 0xc8352c, { p: [x + c * l - s * side, y + 0.98, z + s * l + c * side], r: [0, rot, 0] });
+              ctx.solid.add(box(3.1, 0.14, 0.14), 0xc8352c, { p: [x + c * l - s * side, y + 0.98, z + s * l + c * side], r: [0, rot, tilt] });
             }
         }
         BRIDGES.push({ x, z, c, s });

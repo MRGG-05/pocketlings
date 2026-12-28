@@ -3,7 +3,7 @@
 import * as THREE from "three/webgpu";
 import {
   abs, float, getViewPosition, cameraProjectionMatrixInverse, interleavedGradientNoise, Loop, max, mix, mrt,
-  normalView, output, pass, roughness, metalness, screenCoordinate, screenUV, smoothstep, uniform, vec2, vec3, vec4,
+  normalView, output, pass, roughness, metalness, screenCoordinate, screenUV, smoothstep, step, uniform, vec2, vec3, vec4,
 } from "three/tsl";
 import { ao } from "three/addons/tsl/display/GTAONode.js";
 import { ssr } from "three/addons/tsl/display/SSRNode.js";
@@ -32,7 +32,7 @@ export async function createRenderer(canvas: HTMLCanvasElement, forceWebGL: bool
   }
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
   const webgpu = (renderer.backend as any).isWebGPUBackend === true;
   return { renderer, webgpu };
 }
@@ -58,7 +58,8 @@ export function createPipeline(renderer: THREE.WebGPURenderer, scene: THREE.Scen
 
   if (s.ssr) {
     const material = scenePass.getTextureNode("material") as any;
-    const reflectivity = smoothstep(0.34, 0.04, material.g).mul(0.65);
+    // Rauheit 0 melden nur Toon-/Basic-Materialien: die dürfen nicht spiegeln
+    const reflectivity = smoothstep(0.34, 0.04, material.g).mul(step(0.012, material.g)).mul(0.65);
     const ssrPass = ssr(color as any, depth as any, scenePass.getTextureNode("normal") as any, {
       metalnessNode: reflectivity,
       roughnessNode: material.g,

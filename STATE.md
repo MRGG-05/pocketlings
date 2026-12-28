@@ -39,8 +39,8 @@ Part of the Skill: arena-wa-state
 3. [x] *Part 3: Gameplay*
    - [x] *3A: Player, camera, creatures, wild roaming*
    - [x] *3B: Battle, catching, party, HUD and menus*
-4. [x] *Part 4: Docs and release*
-   - [x] *4A: Documentation, final build, PR*
+4. [ ] *Part 4: Docs and release*
+   - [ ] *4A: Documentation, final build, PR*
 
 ## DETAILS
 
@@ -48,19 +48,20 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4A
 
-**Status:** `FINAL_REVIEW`
+**Status:** `PENDING_CHECKS`
 
-All steps verified. Final head carries the last tested code revision; remaining release action is the pull request.
+Release fix: grass and tree sway used positionLocal (already instance-transformed in r188) causing huge white blades in medium+ presets; now uses positionGeometry. Also softened godrays and SSR. Clean-worktree build and high-preset smoke test pending.
 
 ### NEXT STEP
 
-Open a pull request from arena_dev_claude-A9 into arena_dev for review (not authorized in this session).
+Run clean-worktree build and high-preset smoke test, then FINAL_REVIEW.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`HANDOFF.md`** (4A): Final handoff note including the high-preset verification.
+- **`src/game/world/props.ts`** (4A): Grass gradient and sway use positionGeometry.
+- **`src/game/engine/engine.ts`** (4A): Softer godrays, roughness-gated and clamped SSR.
 - **`STATE.md`** (4A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
@@ -78,6 +79,7 @@ Open a pull request from arena_dev_claude-A9 into arena_dev for review (not auth
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28 20:24Z | 4A | `THIS` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PENDING | Run after remote SHA verification. |
 | 2026-12-28 20:20Z | 1A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:20Z | 4A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:19Z | 3A | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
@@ -96,7 +98,8 @@ Open a pull request from arena_dev_claude-A9 into arena_dev for review (not auth
 
 ## COMMITS
 
-- **`THIS`:** 4A: final review receipt (all steps passed)
+- **`THIS`:** 4A: fix grass/tree shader (positionGeometry), soften godrays and SSR
+- **`fea08c544d8eeb9fc2de5bc9c0c83bac7ec5707e`:** 4A: final review receipt (all steps passed)
 - **`d5682fd1fbc8eb978a5a5eeb21f932efc577279a`:** 4A: final documentation and handoff
 - **`e14f913e099cb35e9b1573f01fd5cd9ca06b8f48`:** 3B: verification receipt for 2C+3A+3B
 - **`f05abb0b3c08f0c301c8539c91b43d8be6b26166`:** 3B: fix e2e test script (close starter dialog)

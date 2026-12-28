@@ -135,8 +135,8 @@ export class Engine {
           const n = normalize(normalTex.xyz);
           const ndv = saturate(dot(n, V));
           const F = mix(float(0.03), float(1), pow(float(1).sub(ndv), 5)).mul(mix(float(1), float(0.9), mr.r));
-          const sharp = pow(float(1).sub(mr.g), 2);
-          color = color.add(refl.rgb.mul(F).mul(sharp).mul(1.15));
+          const sharp = smoothstep(0.62, 0.12, mr.g);
+          color = color.add(min(refl.rgb, vec3(3, 3, 3)).mul(F).mul(sharp));
         }
       }
       if (s.volumetricFog) {
@@ -182,10 +182,10 @@ export class Engine {
       if (s.godrays && s.shadows) {
         const gr = guard('godrays', () => {
           const g = godrays(depthTex, camera, light);
-          g.raymarchSteps.value = s.preset === 'ultra' ? 70 : 40; g.density.value = 0.55; g.maxDensity.value = 0.55; g.distanceAttenuation.value = 1.6; g.resolutionScale = 0.5;
+          g.raymarchSteps.value = s.preset === 'ultra' ? 70 : 40; g.density.value = 0.14; g.maxDensity.value = 0.28; g.distanceAttenuation.value = 1.2; g.resolutionScale = 0.5;
           const bb = bilateralBlur(g.getTextureNode());
           const tex = bb.getTextureNode ? bb.getTextureNode() : bb;
-          return mix(color, env.U.sunColorU.mul(0.6).add(0.04), saturate(tex.r.mul(1.1)));
+          return mix(color, env.U.sunColorU.mul(0.6).add(0.04), saturate(tex.r.mul(0.7)));
         }, null);
         if (gr) color = gr;
       }

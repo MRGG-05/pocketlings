@@ -1,7 +1,7 @@
 // @ts-nocheck
 // Procedural props: instanced flora/rocks, GPU grass, Japanese-style buildings, city, lighthouse, lava.
 import * as THREE from 'three/webgpu';
-import { texture, uv, vec2, vec3, vec4, float, mix, attribute, positionLocal, sin, time, normalMap, instanceIndex, uniform, smoothstep } from 'three/tsl';
+import { texture, uv, vec2, vec3, vec4, float, mix, attribute, positionLocal, positionGeometry, sin, time, normalMap, instanceIndex, uniform, smoothstep } from 'three/tsl';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { WorldMap, POIS, VOLC, Biome, HALF, WORLD, SEA_Y, type POI } from './map';
 import { mulberry32, vnoise, clamp } from './noise';
@@ -149,7 +149,7 @@ export class Props {
     const bark = pbr(bank.bark, 1.5);
     const sway = (amp: number, tall: number) => {
       const ph = float(instanceIndex).mul(1.7);
-      const s = sin(time.mul(1.4).add(ph)).mul(U.wind.mul(amp).add(amp * 0.15)).mul(positionLocal.y.div(tall));
+      const s = sin(time.mul(1.4).add(ph)).mul(U.wind.mul(amp).add(amp * 0.15)).mul(positionGeometry.y.div(tall));
       return positionLocal.add(vec3(s, 0, s.mul(0.6)));
     };
     const leafMat = new THREE.MeshStandardNodeMaterial();
@@ -277,7 +277,7 @@ export class Props {
     }
     const grassGeo = mergeGeometries(blades);
     const gm = new THREE.MeshStandardNodeMaterial();
-    const gy = positionLocal.y.div(0.85);
+    const gy = positionGeometry.y.div(0.85).clamp(0, 1);
     gm.colorNode = vec4(mix(vec3(0.07, 0.2, 0.04), vec3(0.5, 0.78, 0.22), gy).mul(U.grassTint), 1);
     gm.roughnessNode = float(0.85);
     gm.side = THREE.DoubleSide;

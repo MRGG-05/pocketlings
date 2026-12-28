@@ -44,21 +44,26 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 1A
+**Step:** 2A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-npm run build erfolgreich
+Welt und Pipeline implementiert. Zu pruefen: tsc, Build, Browserstart.
 
 ### NEXT STEP
 
-2A: src/game/world und src/game/render implementieren.
+Smoketest ausfuehren.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (1A): Track the task, recovery point and checks.
+- **`src/game/world/*`** (2A): Karte, Terrain, Wasser, Himmel, Wetter, Vegetation, Bauten
+- **`src/game/render/*`** (2A): Post-Processing und Uniforms
+- **`src/game/*.ts`** (3A): Engine, Kampf, Regeln, Modelle, Audio
+- **`src/ui/*, src/App.tsx`** (3A): Oberflaeche
+- **`scripts/smoke.mjs`** (4A): Headless-Smoketest
+- **`STATE.md`** (2A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -68,13 +73,16 @@ npm run build erfolgreich
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T04:33Z | 2A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
 | 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
 
 ## PROBLEMS/LIMITS
 
-- Noch keine.
+- Hardware-Tessellation gibt es im Browser nicht; stattdessen LOD-Chunks mit hoher Netzdichte.
+- Kein hardwarebeschleunigtes Raytracing; GI ueber Himmels-Umgebungslicht und GTAO.
 
 ## COMMITS
 
-- **`THIS`:** 1A: Verifikationsbeleg
+- **`THIS`:** 2A: 3D-Welt und Grafikpipeline
+- **`9dd9873147223e70d7a8014e008b426885546a4f`:** 1A: Verifikationsbeleg
 - **`2ddf280a7ba7df9de9ca57d360a44bd5a90e3381`:** 1A: Plan, three 0.188 und STATE.md

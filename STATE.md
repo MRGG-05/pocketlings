@@ -8,7 +8,7 @@
 
 **Session Branch:** `arena_dev_claude-A8`
 
-**Last Successful Commit:** `871d5794645fd8c2bd9133ab937dffcaf46019da`
+**Last Successful Commit:** `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`
 
 **Remote:** `origin`
 
@@ -30,12 +30,11 @@
 
 1. [x] *Part 1: Repository and planning*
    - [x] *1A: Import scaffold, three.js dependency and planning state*
-2. [ ] *Part 2: 3D world*
+2. [x] *Part 2: 3D world*
    - [x] *2A: Renderer, biomes, terrain and landmarks*
-   - [ ] *2B: Weather, seasons, day/night and graphics settings*
+   - [x] *2B: Weather, seasons, day/night and graphics settings*
 3. [ ] *Part 3: Gameplay*
-   - [ ] *3A: Player movement, encounters and creature data*
-   - [ ] *3B: Turn-based battle, catching and party*
+   - [ ] *3A: Player, encounters, creature data, battle, catching and party*
 4. [ ] *Part 4: Persistence and UI*
    - [ ] *4A: Drizzle schema, save API and menus*
 5. [ ] *Part 5: Documentation and release*
@@ -47,37 +46,33 @@
 
 **Step:** 2B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Added weather (clear, cloudy, rain, winter snow), a clouds layer, rain and snow particles, seasons with canopy and terrain tint, a day/night cycle with sun, sky, fog and night lights, wet-ground response, and a control panel with environment and graphics settings. Remaining proof: commit pushed, remote SHA equals HEAD, typegen, tsc and build pass on that SHA.
+Weather, seasons, the day/night cycle, the environment and graphics control panel are on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it. Browser verification was not performed in the sandbox.
 
 ### NEXT STEP
 
-Push 2B, verify the remote SHA, run the checks, then write a state-only receipt before starting 3A.
+Start 3A: player avatar and movement, tall-grass encounter zones, creature species data and battle logic. Then commit, push, verify and run the checks.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/game/environment.ts`** (2B): Time of day, sun/sky/fog, weather, clouds, rain/snow, seasons, wetness.
-- **`src/game/settings.ts`** (2B): Quality presets plus season/weather types, labels and localStorage persistence.
-- **`src/game/engine.ts`** (2B): Delegates environment; runtime `applySettings`, weather/season/time setters.
-- **`src/components/ControlPanel.tsx`** (2B): Environment controls (weather, season, time, speed) and graphics settings.
-- **`src/components/PocketlingsGame.tsx`** (2B): Wires the control panel and shows time, season and weather.
-- **`STATE.md`** (2B): Task, recovery point and checks.
+- **`STATE.md`** (2B receipt): Records the verified checkpoint for 2B.
 
 #### COMPLETED STEPS
 
 - **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state.
 - **2A** (`871d5794645fd8c2bd9133ab937dffcaf46019da`): WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse.
+- **2B** (`30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`): Weather, seasons, day/night cycle, environment control panel and graphics settings. Evidence: remote ref equals local HEAD; `tsc --noEmit` exit 0; `npm run build` ok.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:04:55Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
-| 2026-12-28T19:04:55Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
-| 2026-12-28T19:04:55Z | 2B | `THIS` | `tsc --noEmit` before commit; remote SHA check; `npx next typegen`; `tsc --noEmit`; `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
+| 2026-12-28T19:05:34Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:05:34Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:05:34Z | 2B | `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
 
 ## PROBLEMS/LIMITS
 
@@ -88,7 +83,8 @@ Push 2B, verify the remote SHA, run the checks, then write a state-only receipt 
 
 ## COMMITS
 
-- **`THIS`:** 2B: weather, seasons, day/night cycle, environment control panel and graphics settings
+- **`THIS`:** 2B receipt: state-only record of the verified checks for `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`
+- **`30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`:** 2B: weather, seasons, day/night cycle, environment control panel and graphics settings
 - **`97b4c2330735c923a9a79a15707824903f84d98e`:** 2A receipt: state-only record of the verified checks for `871d5794645fd8c2bd9133ab937dffcaf46019da`
 - **`871d5794645fd8c2bd9133ab937dffcaf46019da`:** 2A: WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse
 - **`17a37b0ead0a98a691d1f6b5c185f9a3582be182`:** 1A receipt: state-only record of the verified checks for `5948580633b574d2b28f8125d1ae61c8fdbf2061`

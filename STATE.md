@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-7f3k`
 
-**Last Successful Commit:** `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381`
+**Last Successful Commit:** `a9fb8d7bdfb18c78056f0bf776aeea378503d422`
 
 **Remote:** `origin`
 
@@ -31,8 +31,8 @@ Part of the Skill: arena-wa-state
 
 1. [x] *Part 1: Projektbasis*
    - [x] *1A: Plan, Abhaengigkeiten (three) und Session-Branch*
-2. [ ] *Part 2: 3D-Welt und Grafik*
-   - [ ] *2A: Terrain, Wasser, Vegetation, Bauten, Himmel, Wetter, Post-Processing (WebGPU/WebGL2)*
+2. [x] *Part 2: 3D-Welt und Grafik*
+   - [x] *2A: Terrain, Wasser, Vegetation, Bauten, Himmel, Wetter, Post-Processing (WebGPU/WebGL2)*
 3. [ ] *Part 3: Spielinhalt*
    - [ ] *3A: Pocketlings, Kaempfe, Fangen, NPCs, Arenen, UI, Einstellungen, Speichern, Audio*
 4. [ ] *Part 4: Qualitaetssicherung*
@@ -46,13 +46,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Welt und Pipeline implementiert. Zu pruefen: tsc, Build, Browserstart.
+tsc, Build und WebGL2-Smoketest bestanden
 
 ### NEXT STEP
 
-Smoketest ausfuehren.
+3A pruefen: Starter, Kampf, Speichern.
 
 ### LAST CHANGES
 
@@ -68,12 +68,13 @@ Smoketest ausfuehren.
 #### COMPLETED STEPS
 
 - 1A: verifiziert (siehe CHECKS).
+- 2A: verifiziert (siehe CHECKS).
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T04:33Z | 2A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T04:33Z | 2A | `a9fb8d7bdfb18c78056f0bf776aeea378503d422` | npm run build + Schritt-Pruefung | PASS | tsc, Build und WebGL2-Smoketest bestanden |
 | 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
 
 ## PROBLEMS/LIMITS
@@ -83,6 +84,7 @@ Smoketest ausfuehren.
 
 ## COMMITS
 
-- **`THIS`:** 2A: 3D-Welt und Grafikpipeline
+- **`THIS`:** 2A: Verifikationsbeleg
+- **`a9fb8d7bdfb18c78056f0bf776aeea378503d422`:** 2A: 3D-Welt und Grafikpipeline
 - **`9dd9873147223e70d7a8014e008b426885546a4f`:** 1A: Verifikationsbeleg
 - **`2ddf280a7ba7df9de9ca57d360a44bd5a90e3381`:** 1A: Plan, three 0.188 und STATE.md

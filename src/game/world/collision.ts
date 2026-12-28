@@ -75,3 +75,20 @@ export function resolve(pos: { x: number; z: number }, radius: number) {
     }
   }
 }
+
+/** True, wenn der Punkt ueber der Grundflaeche eines Gebaeudes liegt (fuer die Kamera). */
+export function insideBuilding(x: number, z: number, pad = 1.2) {
+  for (const b of boxes.get(key(x, z)) ?? []) {
+    if (b.hw < 1) continue; // Gelaender ignorieren
+    const [lx, lz] = local(b, x, z);
+    if (Math.abs(lx) < b.hw + pad && Math.abs(lz) < b.hd + pad) return true;
+  }
+  return false;
+}
+
+/** Anzahl Hindernisse (Baeume, Figuren, Gebaeude) an einem Punkt. */
+export function clutter(x: number, z: number, pad = 1.2) {
+  let n = insideBuilding(x, z, pad) ? 4 : 0;
+  for (const c of circles.get(key(x, z)) ?? []) if (Math.hypot(x - c.x, z - c.z) < c.r + pad) n++;
+  return n;
+}

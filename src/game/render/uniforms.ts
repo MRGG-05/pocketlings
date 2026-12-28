@@ -19,6 +19,10 @@ export const U = {
   leafTint: uniform(new THREE.Color(1, 1, 1)),
   blossom: uniform(new THREE.Color(1.0, 0.55, 0.72)),
   focus: uniform(new THREE.Vector3()),
+  /** Ziel, zu dem die Kamera freie Sicht braucht; Laub dazwischen wird ausgeblendet. */
+  seeTarget: uniform(new THREE.Vector3()),
+  seeRadius: uniform(0),
+  seeEnd: uniform(0.9),
   fogColor: uniform(new THREE.Color(0.65, 0.8, 0.95)),
   fogDensity: uniform(0.0016),
   fogHeight: uniform(0.04),

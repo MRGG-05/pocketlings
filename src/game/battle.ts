@@ -5,7 +5,8 @@ import { ITEMS, MOVES, TYPE_COLOR, species, type ItemId, type Move, type MoveId,
 import type { Engine } from "./engine";
 import { catchChance, chooseMove, damage, gainXp, monName, registerCatch, stats, useItem, type Mon } from "./logic";
 import { animateRig, buildCreature, buildOrb, type Rig } from "./models";
-import { groundAt } from "./world/collision";
+import { U } from "./render/uniforms";
+import { clutter, groundAt } from "./world/collision";
 
 export type Action =
   | { type: "move"; id: MoveId }
@@ -40,13 +41,40 @@ export class Battle {
   private forceSwitch = false;
   private fled = 0;
   private camT = 0;
+  private side = 1;
 
   constructor(engine: Engine, foes: Mon[], dir: THREE.Vector3, trainer?: Trainer) {
     this.engine = engine;
     this.foes = foes;
     this.trainer = trainer;
-    this.dir = dir.lengthSq() > 0.1 ? dir : new THREE.Vector3(0, 0, -1);
+    this.dir = dir.lengthSq() > 0.1 ? dir.clone() : new THREE.Vector3(0, 0, -1);
+    this.side = 1;
+    // Richtung und Kameraseite mit freier Sicht suchen
     const p = engine.pos;
+    const up = new THREE.Vector3(0, 1, 0);
+    let best = Infinity;
+    const start = this.dir.clone();
+    for (let i = 0; i < 8; i++) {
+      const d = start.clone().applyAxisAngle(up, ((i % 2 ? -1 : 1) * Math.ceil(i / 2) * Math.PI) / 4);
+      const cx = p.x + d.x * 5;
+      const cz = p.z + d.z * 5;
+      for (const sd of [1, -1]) {
+        const camX = cx - d.x * 5.2 - d.z * 4.6 * sd;
+        const camZ = cz - d.z * 5.2 + d.x * 4.6 * sd;
+        let score = i * 0.1 + (groundAt(cx, cz) < 0.2 ? 20 : 0) + Math.abs(groundAt(cx, cz) - p.y);
+        for (const k of [-2.6, 0, 2.6]) {
+          const x = cx + d.x * k;
+          const z = cz + d.z * k;
+          score += clutter(x, z) * 2;
+          for (let f = 0.2; f < 0.9; f += 0.17) score += clutter(x + (camX - x) * f, z + (camZ - z) * f);
+        }
+        if (score < best) {
+          best = score;
+          this.dir.copy(d);
+          this.side = sd;
+        }
+      }
+    }
     this.center.set(p.x + this.dir.x * 5, 0, p.z + this.dir.z * 5);
     this.center.y = groundAt(this.center.x, this.center.z);
   }
@@ -383,8 +411,8 @@ export class Battle {
 
   updateCamera(cam: THREE.PerspectiveCamera, dt: number) {
     this.camT += dt;
-    const side = new THREE.Vector3(-this.dir.z, 0, this.dir.x);
-    const portrait = cam.aspect < 1 ? 1.7 : 1;
+    const side = new THREE.Vector3(-this.dir.z, 0, this.dir.x).multiplyScalar(this.side);
+    const portrait = cam.aspect < 1 ? 2.3 : 1;
     const want = this.center
       .clone()
       .addScaledVector(this.dir, -5.2 * portrait)
@@ -392,7 +420,10 @@ export class Battle {
     want.y = Math.max(this.center.y + 3.4 * portrait, groundAt(want.x, want.z) + 1.5);
     if (this.camT <= dt) cam.position.copy(want);
     cam.position.lerp(want, Math.min(1, dt * 3));
-    cam.lookAt(this.center.x, this.center.y + 0.5, this.center.z);
+    cam.lookAt(this.center.x, this.center.y - (portrait > 1 ? 1.2 : 0.2), this.center.z);
+    U.seeTarget.value.copy(this.center);
+    U.seeRadius.value = 5;
+    U.seeEnd.value = 1.6;
     this.engine.pipeline.uFocus.value = cam.position.distanceTo(this.center);
   }
 

@@ -269,6 +269,7 @@ export function buildCreature(id: number): Rig {
       const t = tail();
       for (const a of [-0.4, 0, 0.4]) b.ball(t, 0x3b82f6, 0.22, [a * 0.3, 0.15, -0.15], [0.35, 0.12, 1.2]);
       legs(rig, b, 0xffb020, 0.12, 0.42, [0], 0.04);
+      rig.legs.forEach((l) => (l.position.y += 0.55));
       rig.float = 0.55;
       break;
     }

@@ -48,11 +48,11 @@ Part of the Skill: arena-wa-state
 
 **Status:** `PENDING_CHECKS`
 
-Browsertests WebGL2/WebGPU. Noch zu pruefen: Menue-Darstellung, Leistung.
+Visuelle Fehler behoben. Zu pruefen: Build, smoke und flows auf dem gepushten Commit.
 
 ### NEXT STEP
 
-Screenshots pruefen.
+smoke.mjs und flows.mjs ausfuehren.
 
 ### LAST CHANGES
 
@@ -75,7 +75,8 @@ Screenshots pruefen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T04:54Z | 4A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T05:08Z | 4A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T04:54Z | 4A | `ff0a40c2b5038f62f9ea6815af3f014c6199c380` | npm run build + Schritt-Pruefung | SKIP | Durch Folge-Commit mit weiteren Fixes ersetzt |
 | 2026-12-28T04:33Z | 3A | `846dc5b67de3818b93e73ec5b73296be4ab21107` | npm run build + Schritt-Pruefung | PASS | Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS |
 | 2026-12-28T04:33Z | 2A | `a9fb8d7bdfb18c78056f0bf776aeea378503d422` | npm run build + Schritt-Pruefung | PASS | tsc, Build und WebGL2-Smoketest bestanden |
 | 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
@@ -87,7 +88,8 @@ Screenshots pruefen.
 
 ## COMMITS
 
-- **`THIS`:** 4A: Fehler aus Lauftest behoben (Westbruecke, Oase), Kachelung, Herbst
+- **`THIS`:** 4A: Kamera-Kollision, Durchblick, Kampfplatzierung, LOD
+- **`ff0a40c2b5038f62f9ea6815af3f014c6199c380`:** 4A: Fehler aus Lauftest behoben (Westbruecke, Oase), Kachelung, Herbst
 - **`71a1af8c4b080268cff4959f01bf6d0be2a60080`:** 3A: Verifikationsbeleg
 - **`846dc5b67de3818b93e73ec5b73296be4ab21107`:** 3A: Spielinhalt
 - **`3764925bc209ff4e365976e50a9c79285d219476`:** 2A: Verifikationsbeleg

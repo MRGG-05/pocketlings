@@ -10,7 +10,7 @@ import { fieldUv, type FieldTextures } from "./terrain";
 import type { TextureSet } from "./textures";
 
 export function createWater(tex: TextureSet, fields: FieldTextures, planar: boolean) {
-  const geo = new THREE.PlaneGeometry(3600, 3600, 360, 360);
+  const geo = new THREE.PlaneGeometry(3600, 3600, 240, 240);
   geo.rotateX(-Math.PI / 2);
   const m = new THREE.MeshStandardNodeMaterial({ transparent: true, metalness: 0 });
 

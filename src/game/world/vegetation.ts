@@ -3,7 +3,7 @@
 import * as THREE from "three/webgpu";
 import {
   attribute, cos, float, instancedBufferAttribute, mix, mod, mx_noise_float, normalWorld, positionGeometry,
-  positionLocal, positionWorld, sin, smoothstep, texture, time, vec3, abs,
+  positionLocal, positionWorld, sin, cameraPosition, dot, max, smoothstep, texture, time, vec3, abs,
 } from "three/tsl";
 import { U } from "../render/uniforms";
 import { at, blob, leafCloud, merge, paint } from "./geo";
@@ -31,6 +31,14 @@ export function vegetationMaterial() {
   m.emissiveNode = c.mul(foliage).mul(0.07).mul(float(1).sub(U.night));
   const sway = sin(time.mul(1.7).add(positionLocal.x.mul(0.35)).add(positionLocal.z.mul(0.27)).add(positionLocal.y.mul(0.5)));
   const s2 = cos(time.mul(1.2).add(positionLocal.z.mul(0.41)));
+  // Sichtkorridor Kamera -> Ziel freistellen (nur im Hauptbild, nicht im Schattenpass)
+  const seg: any = U.seeTarget.xz.sub(cameraPosition.xz);
+  const rel: any = positionWorld.xz.sub(cameraPosition.xz);
+  const t: any = dot(rel, seg).div(max(dot(seg, seg) as any, 0.01));
+  const away: any = rel.sub(seg.mul(t.clamp(0, 1))).length();
+  const hidden = away.lessThan(U.seeRadius).and(t.lessThan(U.seeEnd)).and(positionWorld.y.greaterThan(U.seeTarget.y.sub(0.6)));
+  m.maskNode = hidden.not();
+  m.maskShadowNode = float(1).greaterThan(0);
   m.positionNode = positionLocal.add(vec3(sway, 0, s2).mul(foliage).mul(0.07).mul(U.wind));
   return m;
 }
@@ -47,8 +55,8 @@ function broadleaf(lod: Lod, leafColor: number, kind: number, seed: number) {
   }
   const blobs: [number, number, number, number][] = [[0, 4.7, 0, 1.55], [1.2, 3.9, 0.3, 1.1], [-1.1, 4, -0.4, 1.15], [0.2, 3.9, 1.2, 1.0], [-0.2, 4.1, -1.25, 1.05]];
   for (const [x, y, z, s] of blobs) {
-    parts.push(paint(at(blob(s * 0.82, lod ? 1 : 2, 0.45, seed + x), x, y, z), leafColor, kind, 0.55));
-    parts.push(paint(at(leafCloud(s, lod ? 30 : 190, lod ? 0.36 : 0.19, r), x, y, z), leafColor, kind, 0.5));
+    parts.push(paint(at(blob(s * (lod ? 1 : 0.82), lod ? 0 : 2, 0.45, seed + x), x, y, z), leafColor, kind, 0.55));
+    parts.push(paint(at(leafCloud(s, lod ? 8 : 280, lod ? 0.6 : 0.14, r), x, y, z), leafColor, kind, 0.5));
   }
   return merge(parts);
 }
@@ -264,6 +272,8 @@ export class Vegetation {
             mesh.setMatrixAt(n, mat4);
           });
           mesh.computeBoundingSphere();
+          // ferne Buesche weglassen
+          if (lod === 1 && type === "bush") continue;
           mesh.castShadow = lod === 0;
           mesh.receiveShadow = lod === 0;
           (lod ? lo : hi).add(mesh);

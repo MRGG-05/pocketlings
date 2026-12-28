@@ -9,7 +9,7 @@ import { POST_KEYS, loadSettings, storeSettings, type Settings } from "./setting
 import { Store, type Menu } from "./store";
 import { Pipeline } from "./render/pipeline";
 import { U } from "./render/uniforms";
-import { addCircle, groundAt, resetColliders, resolve } from "./world/collision";
+import { addCircle, groundAt, insideBuilding, resetColliders, resolve } from "./world/collision";
 import { Environment, type Weather } from "./world/environment";
 import { BIOME_NAMES, HALF, LAKE, POIS, bakeFields, biomeAt, heightAt, slopeAt } from "./world/map";
 import { createStructures, type Spot } from "./world/structures";
@@ -705,10 +705,22 @@ export class Engine {
     const target = new THREE.Vector3(this.pos.x, this.pos.y + 1.6 + this.air * 0.5, this.pos.z);
     const cp = Math.cos(this.pitch);
     const want = new THREE.Vector3(Math.sin(this.yaw) * cp, Math.sin(this.pitch), Math.cos(this.yaw) * cp).multiplyScalar(this.dist).add(target);
+    // Kamera naeher heranholen, wenn ein Gebaeude im Weg steht
+    const probe = new THREE.Vector3();
+    for (let f = 0.15; f <= 1; f += 0.07) {
+      probe.lerpVectors(target, want, f);
+      if (probe.y < groundAt(probe.x, probe.z) + 9 && insideBuilding(probe.x, probe.z)) {
+        want.lerpVectors(target, want, Math.max(0.18, f - 0.09));
+        break;
+      }
+    }
     want.y = Math.max(want.y, groundAt(want.x, want.z) + 0.7, 0.8);
     this.camera.position.lerp(want, Math.min(1, dt * 14));
     if (this.camera.position.distanceTo(want) > 30) this.camera.position.copy(want);
     this.camera.lookAt(target);
+    U.seeTarget.value.set(this.pos.x, this.pos.y, this.pos.z);
+    U.seeRadius.value = 1.6;
+    U.seeEnd.value = 0.88;
     this.pipeline.uFocus.value = this.dist;
   }
 
@@ -747,7 +759,7 @@ export class Engine {
     this.updateFollower(dt);
     for (const n of this.npcs) {
       const d = Math.hypot(n.x - this.pos.x, n.z - this.pos.z);
-      n.rig.root.visible = d < 140;
+      n.rig.root.visible = d < 85;
       if (d < 40) animateRig(n.rig, this.t + n.x, 0);
     }
     this.battle?.update(dt, this.t);

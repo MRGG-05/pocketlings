@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A10`
 
-**Last Successful Commit:** `ea8e484`
+**Last Successful Commit:** `5c801db`
 
 **Remote:** `origin`
 
@@ -34,8 +34,8 @@ Part of the Skill: arena-wa-state
 2. [x] *Part 2: Spiel*
    - [x] *2A: Welt: Terrain, Texturen, Wasser, Himmel, Wetter, Vegetation, Bauten*
    - [x] *2B: Pocketlings, Kampf, Fangen, UI, Speichern*
-3. [ ] *Part 3: Qualität*
-   - [ ] *3A: Visuelle Tests und Grafik-Fixes*
+3. [x] *Part 3: Qualität*
+   - [x] *3A: Visuelle Tests und Grafik-Fixes*
 4. [ ] *Part 4: Abschluss*
    - [ ] *4A: Dokumentation und Schlussprüfung*
 
@@ -45,13 +45,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
 
 ### NEXT STEP
 
-Checks für diesen Commit ausführen.
+WebGPU-Pfad prüfen, dann Dokumentation.
 
 ### LAST CHANGES
 
@@ -65,12 +65,13 @@ Checks für diesen Commit ausführen.
 - 1A: Checks bestanden.
 - 2A: Checks bestanden.
 - 2B: Checks bestanden.
+- 3A: Checks bestanden.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:47Z | 3A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
+| 2026-12-28T19:47Z | 3A | `5c801db` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2B | `ea8e484` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2A | `e5a9e1f` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:11Z | 1A | `ecc77f3` | typegen, tsc, tests, build | PASS | alle grün |
@@ -82,7 +83,8 @@ Checks für diesen Commit ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
+- **`THIS`:** 3A: Prüfbeleg (PASS)
+- **`5c801db`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
 - **`ecc8d6d`:** 2B: Prüfbeleg (PASS)
 - **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf
 - **`38fa122`:** 2A: Prüfbeleg (PASS)

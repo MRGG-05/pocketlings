@@ -1,19 +1,20 @@
 {
  "base": "25259570d56b018b007057fef2f1cb4a278e106c",
- "green": "ea8e484",
+ "green": "5c801db",
  "done": [
   "1A",
   "2A",
-  "2B"
+  "2B",
+  "3A"
  ],
  "checks": [
   [
    "2026-12-28T19:47Z",
    "3A",
-   "`THIS`",
+   "`5c801db`",
    "typegen, tsc, tests, build",
-   "PENDING",
-   "Nach Push."
+   "PASS",
+   "alle grün"
   ],
   [
    "2026-12-28T19:21Z",
@@ -41,7 +42,8 @@
   ]
  ],
  "commits": [
-  "- **`THIS`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben",
+  "- **`THIS`:** 3A: Prüfbeleg (PASS)",
+  "- **`5c801db`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben",
   "- **`ecc8d6d`:** 2B: Prüfbeleg (PASS)",
   "- **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf",
   "- **`38fa122`:** 2A: Prüfbeleg (PASS)",

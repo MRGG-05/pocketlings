@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-7f3k`
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381`
 
 **Remote:** `origin`
 
@@ -29,8 +29,8 @@ Part of the Skill: arena-wa-state
 
 ## TODO PROGRESS LIST
 
-1. [ ] *Part 1: Projektbasis*
-   - [ ] *1A: Plan, Abhaengigkeiten (three) und Session-Branch*
+1. [x] *Part 1: Projektbasis*
+   - [x] *1A: Plan, Abhaengigkeiten (three) und Session-Branch*
 2. [ ] *Part 2: 3D-Welt und Grafik*
    - [ ] *2A: Terrain, Wasser, Vegetation, Bauten, Himmel, Wetter, Post-Processing (WebGPU/WebGL2)*
 3. [ ] *Part 3: Spielinhalt*
@@ -46,13 +46,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 1A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Projektbasis aus Vorlage, three.js installiert. Zu pruefen: Template-Build.
+npm run build erfolgreich
 
 ### NEXT STEP
 
-Terrain- und Renderpipeline (2A) implementieren.
+2A: src/game/world und src/game/render implementieren.
 
 ### LAST CHANGES
 
@@ -62,13 +62,13 @@ Terrain- und Renderpipeline (2A) implementieren.
 
 #### COMPLETED STEPS
 
-- None verified yet.
+- 1A: verifiziert (siehe CHECKS).
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T04:18Z | 1A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
 
 ## PROBLEMS/LIMITS
 
@@ -76,4 +76,5 @@ Terrain- und Renderpipeline (2A) implementieren.
 
 ## COMMITS
 
-- **`THIS`:** 1A: Plan, three 0.188 und STATE.md
+- **`THIS`:** 1A: Verifikationsbeleg
+- **`2ddf280a7ba7df9de9ca57d360a44bd5a90e3381`:** 1A: Plan, three 0.188 und STATE.md

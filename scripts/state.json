@@ -1,17 +1,18 @@
 {
  "base": "25259570d56b018b007057fef2f1cb4a278e106c",
- "green": "ecc77f3",
+ "green": "e5a9e1f",
  "done": [
-  "1A"
+  "1A",
+  "2A"
  ],
  "checks": [
   [
    "2026-12-28T19:21Z",
    "2A",
-   "`THIS`",
+   "`e5a9e1f`",
    "typegen, tsc, tests, build",
-   "PENDING",
-   "Nach Push."
+   "PASS",
+   "alle grün"
   ],
   [
    "2026-12-28T19:11Z",
@@ -23,7 +24,8 @@
   ]
  ],
  "commits": [
-  "- **`THIS`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)",
+  "- **`THIS`:** 2A: Prüfbeleg (PASS)",
+  "- **`e5a9e1f`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)",
   "- **`9602f0d`:** 1A: Prüfbeleg (PASS)",
   "- **`ecc77f3`:** 1A: Setup, Scaffold und Planung"
  ],

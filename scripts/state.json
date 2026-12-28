@@ -1,0 +1,60 @@
+{
+ "base": "25259570d56b018b007057fef2f1cb4a278e106c",
+ "green": "none",
+ "done": [],
+ "checks": [
+  [
+   "2026-12-28T19:11Z",
+   "1A",
+   "`THIS`",
+   "typegen, tsc, tests, build",
+   "PENDING",
+   "Nach Push."
+  ]
+ ],
+ "commits": [
+  "- **`THIS`:** 1A: Setup, Scaffold und Planung"
+ ],
+ "parts": [
+  [
+   "Setup",
+   [
+    [
+     "1A",
+     "Branch, Abhängigkeiten, Planung"
+    ]
+   ]
+  ],
+  [
+   "Spiel",
+   [
+    [
+     "2A",
+     "Welt: Terrain, Texturen, Wasser, Himmel, Wetter, Vegetation, Bauten"
+    ],
+    [
+     "2B",
+     "Pocketlings, Kampf, Fangen, UI, Speichern"
+    ]
+   ]
+  ],
+  [
+   "Qualität",
+   [
+    [
+     "3A",
+     "Visuelle Tests und Grafik-Fixes"
+    ]
+   ]
+  ],
+  [
+   "Abschluss",
+   [
+    [
+     "4A",
+     "Dokumentation und Schlussprüfung"
+    ]
+   ]
+  ]
+ ]
+}

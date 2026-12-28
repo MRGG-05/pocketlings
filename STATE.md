@@ -1,0 +1,80 @@
+# STATE.md
+Part of the Skill: arena-wa-state
+
+## GIT
+
+**Repo:** `https://github.com/MRGG-05/pocketlings.git`
+
+**Base Branch:** `arena_dev` at `25259570d56b018b007057fef2f1cb4a278e106c`
+
+**Session Branch:** `arena_dev_claude-A10`
+
+**Last Successful Commit:** `none`
+
+**Remote:** `origin`
+
+**Pull Request:** Not opened. Target the base branch. Stop for review unless merging is authorized.
+
+## TASK DESCRIPTION
+
+**Session Number:** 1
+
+**Goal:** Pocketlings als 3D-Monstersammel-Spiel im Anime-Stil (Next.js, three.js WebGPU mit WebGL-Fallback, PostgreSQL).
+
+**Scope and exclusions:** Auftrag des Nutzers (Welt, Wetter, Jahreszeiten, Grafikoptionen, Doku). Keine Markennamen/Assets von Pokémon. Der Titel "Podracer" im Auftrag wird als Vorlagenrest behandelt.
+
+**Acceptance criteria:** Spiel startet, Welt wird gerendert, Starterwahl, Kampf, Fangen und Speichern funktionieren.
+
+**Required checks:** next typegen, tsc, Unit-Tests, npm run build.
+
+## TODO PROGRESS LIST
+
+1. [ ] *Part 1: Setup*
+   - [ ] *1A: Branch, Abhängigkeiten, Planung*
+2. [ ] *Part 2: Spiel*
+   - [ ] *2A: Welt: Terrain, Texturen, Wasser, Himmel, Wetter, Vegetation, Bauten*
+   - [ ] *2B: Pocketlings, Kampf, Fangen, UI, Speichern*
+3. [ ] *Part 3: Qualität*
+   - [ ] *3A: Visuelle Tests und Grafik-Fixes*
+4. [ ] *Part 4: Abschluss*
+   - [ ] *4A: Dokumentation und Schlussprüfung*
+
+## DETAILS
+
+### CURRENT PART/STEP
+
+**Step:** 1A
+
+**Status:** `PENDING_CHECKS`
+
+Setup, Scaffold und Planung
+
+### NEXT STEP
+
+Checks für diesen Commit ausführen.
+
+### LAST CHANGES
+
+#### FILES
+
+- **`src/`** (1A): Spielcode.
+- **`STATE.md`** (1A): Track the task, recovery point and checks.
+
+#### COMPLETED STEPS
+
+- None verified yet.
+
+### CHECKS
+
+| UTC | Step | Commit | Command or procedure | Result | Evidence |
+|---|---|---|---|---|---|
+| 2026-12-28T19:11Z | 1A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
+
+## PROBLEMS/LIMITS
+
+- Der GitHub-Token steht bewusst nicht im Repo; der Nutzer liefert ihn pro Session.
+- Headless-Tests laufen mit Software-Rendering; echte GPU-Leistung ist ungemessen.
+
+## COMMITS
+
+- **`THIS`:** 1A: Setup, Scaffold und Planung

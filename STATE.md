@@ -45,39 +45,51 @@
 
 ### CURRENT PART/STEP
 
-**Step:** 1A
+**Step:** 2A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Scaffold, three.js dependency and planning state are on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it.
+Wrote the WebGPU/WebGL renderer, seeded biome terrain (meadows, forest, mountains, canyon, desert, volcano, beach, lake, river, sea), instanced props (trees, flowers, rocks, cacti), villages, Harbor Bay, the Gull Point lighthouse and the Ember Peak lava glow. Remaining proof: commit pushed, remote SHA equals HEAD, typegen, tsc and build pass on that SHA.
 
 ### NEXT STEP
 
-Start 2A: write the WebGPU/WebGL renderer, the biome map and the landmarks. Then commit, push, verify the remote SHA and run the checks.
+Push 2A, verify the remote SHA, run the checks, then write a state-only receipt before starting 2B.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (1A receipt): Records the verified checkpoint for 1A.
+- **`src/game/noise.ts`** (2A): Seeded hash, value noise, fBm, smoothstep, PRNG.
+- **`src/game/world.ts`** (2A): Biome masks, height function, landmarks, river/canyon paths.
+- **`src/game/terrain.ts`** (2A): Heightfield mesh with per-vertex biome blending, detail/bump texture, water meshes.
+- **`src/game/props.ts`** (2A): Instanced trees, flowers, rocks, cacti; villages, city, lighthouse, lava glow.
+- **`src/game/settings.ts`** (2A): Quality presets (low, medium, high, ultra).
+- **`src/game/engine.ts`** (2A): WebGPU renderer with WebGL 2 fallback, scene, lights, sky, orbit camera, loop.
+- **`src/components/PocketlingsGame.tsx`** (2A): Client shell, HUD, loading and error overlays.
+- **`src/app/page.tsx`** (2A): Renders the game shell.
+- **`tsconfig.json`** (2A): Next build adds generated type includes.
+- **`STATE.md`** (2A): Task, recovery point and checks.
 
 #### COMPLETED STEPS
 
-- **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state. Evidence: remote ref equals local HEAD; `next typegen` ok; `tsc --noEmit` exit 0; `npm run build` ok with routes `/`, `/_not-found`, `/api/health`.
+- **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state. Evidence: remote ref equals local HEAD; `next typegen` ok; `tsc --noEmit` exit 0; `npm run build` ok.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T18:55:34Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:01:12Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:01:12Z | 2A | `THIS` | `tsc --noEmit` before commit; remote SHA check; `npx next typegen`; `tsc --noEmit`; `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
 
 ## PROBLEMS/LIMITS
 
 - The push token is passed per command and never written to `.git/config` or to this file.
 - WebGPU cannot be verified in the headless sandbox. The WebGL fallback path is the verified one.
+- Terrain grain texture is procedural pixel noise, not a photographic HDRI or PBR texture set yet (see TODO).
 
 ## COMMITS
 
-- **`THIS`:** 1A receipt: state-only record of the verified checks for `5948580633b574d2b28f8125d1ae61c8fdbf2061`
+- **`THIS`:** 2A: WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse
+- **`17a37b0ead0a98a691d1f6b5c185f9a3582be182`:** 1A receipt: state-only record of the verified checks for `5948580633b574d2b28f8125d1ae61c8fdbf2061`
 - **`5948580633b574d2b28f8125d1ae61c8fdbf2061`:** 1A: import scaffold, three.js dependency and planning state
 - **`25259570d56b018b007057fef2f1cb4a278e106c`:** Base `arena_dev` (starting point, not a task commit)

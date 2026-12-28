@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A10`
 
-**Last Successful Commit:** `e5a9e1f`
+**Last Successful Commit:** `ea8e484`
 
 **Remote:** `origin`
 
@@ -31,9 +31,9 @@ Part of the Skill: arena-wa-state
 
 1. [x] *Part 1: Setup*
    - [x] *1A: Branch, Abhängigkeiten, Planung*
-2. [ ] *Part 2: Spiel*
+2. [x] *Part 2: Spiel*
    - [x] *2A: Welt: Terrain, Texturen, Wasser, Himmel, Wetter, Vegetation, Bauten*
-   - [ ] *2B: Pocketlings, Kampf, Fangen, UI, Speichern*
+   - [x] *2B: Pocketlings, Kampf, Fangen, UI, Speichern*
 3. [ ] *Part 3: Qualität*
    - [ ] *3A: Visuelle Tests und Grafik-Fixes*
 4. [ ] *Part 4: Abschluss*
@@ -45,13 +45,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Gameplay, UI, Speichern: Prüflauf
 
 ### NEXT STEP
 
-Checks für diesen Commit ausführen.
+Headless-Screenshots, Grafikfehler beheben.
 
 ### LAST CHANGES
 
@@ -64,12 +64,13 @@ Checks für diesen Commit ausführen.
 
 - 1A: Checks bestanden.
 - 2A: Checks bestanden.
+- 2B: Checks bestanden.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:21Z | 2B | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
+| 2026-12-28T19:21Z | 2B | `ea8e484` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2A | `e5a9e1f` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:11Z | 1A | `ecc77f3` | typegen, tsc, tests, build | PASS | alle grün |
 
@@ -80,7 +81,8 @@ Checks für diesen Commit ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 2B: Gameplay, UI, Speichern: Prüflauf
+- **`THIS`:** 2B: Prüfbeleg (PASS)
+- **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf
 - **`38fa122`:** 2A: Prüfbeleg (PASS)
 - **`e5a9e1f`:** 2A: Welt und Spielcode (enthält auch den 2B-Code)
 - **`9602f0d`:** 1A: Prüfbeleg (PASS)

@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A9`
 
-**Last Successful Commit:** `f05abb0b3c08f0c301c8539c91b43d8be6b26166`
+**Last Successful Commit:** `d5682fd1fbc8eb978a5a5eeb21f932efc577279a`
 
 **Remote:** `origin`
 
@@ -29,8 +29,8 @@ Part of the Skill: arena-wa-state
 
 ## TODO PROGRESS LIST
 
-1. [ ] *Part 1: Foundation*
-   - [ ] *1A: Repo clone, session branch, deps, planning STATE*
+1. [x] *Part 1: Foundation*
+   - [x] *1A: Repo clone, session branch, deps, planning STATE*
    - [x] *1B: Engine: WebGPU renderer with WebGL fallback, post-processing, settings*
 2. [x] *Part 2: World*
    - [x] *2A: Procedural PBR textures, terrain, biomes, water*
@@ -39,8 +39,8 @@ Part of the Skill: arena-wa-state
 3. [x] *Part 3: Gameplay*
    - [x] *3A: Player, camera, creatures, wild roaming*
    - [x] *3B: Battle, catching, party, HUD and menus*
-4. [ ] *Part 4: Docs and release*
-   - [ ] *4A: Documentation, final build, PR*
+4. [x] *Part 4: Docs and release*
+   - [x] *4A: Documentation, final build, PR*
 
 ## DETAILS
 
@@ -48,13 +48,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FINAL_REVIEW`
 
-Final documentation review (HANDOFF, README, CLAUDE, DESIGN, TODO present). High-preset smoke test with the full post stack pending on a clean worktree.
+All steps verified. Final head carries the last tested code revision; remaining release action is the pull request.
 
 ### NEXT STEP
 
-Run clean-worktree build and high-preset smoke test, then record FINAL_REVIEW.
+Open a pull request from arena_dev_claude-A9 into arena_dev for review (not authorized in this session).
 
 ### LAST CHANGES
 
@@ -65,6 +65,8 @@ Run clean-worktree build and high-preset smoke test, then record FINAL_REVIEW.
 
 #### COMPLETED STEPS
 
+- **4A**: Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete (d5682fd1fb)
+- **1A**: Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete (d5682fd1fb)
 - **3B**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
 - **3A**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
 - **2C**: Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee (f05abb0b3c)
@@ -76,7 +78,8 @@ Run clean-worktree build and high-preset smoke test, then record FINAL_REVIEW.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28 20:20Z | 4A | `THIS` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PENDING | Run after remote SHA verification. |
+| 2026-12-28 20:20Z | 1A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
+| 2026-12-28 20:20Z | 4A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:19Z | 3A | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
 | 2026-12-28 20:19Z | 2C | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
 | 2026-12-28 20:16Z | 3B | `f05abb0b3c08f0c301c8539c91b43d8be6b26166` | clean worktree npm run build; tools/smoke.sh low preset WebGL2; tools/e2e.js scripted gameplay test | PASS | Clean worktree build OK; headless WebGL2 smoke test no console errors; scripted e2e passed: starter dialog and choice, heal, shop, wild battle, catch, dex, trainer battle with badge, save, menu, flee |
@@ -93,7 +96,8 @@ Run clean-worktree build and high-preset smoke test, then record FINAL_REVIEW.
 
 ## COMMITS
 
-- **`THIS`:** 4A: final documentation and handoff
+- **`THIS`:** 4A: final review receipt (all steps passed)
+- **`d5682fd1fbc8eb978a5a5eeb21f932efc577279a`:** 4A: final documentation and handoff
 - **`e14f913e099cb35e9b1573f01fd5cd9ca06b8f48`:** 3B: verification receipt for 2C+3A+3B
 - **`f05abb0b3c08f0c301c8539c91b43d8be6b26166`:** 3B: fix e2e test script (close starter dialog)
 - **`affa9fad3f7ce3e1a6857de62037da0669f77c5c`:** 2C+3A+3B: props, gameplay, battle system, UI, docs and test tools

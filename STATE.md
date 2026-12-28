@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A10`
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `ecc77f3`
 
 **Remote:** `origin`
 
@@ -29,8 +29,8 @@ Part of the Skill: arena-wa-state
 
 ## TODO PROGRESS LIST
 
-1. [ ] *Part 1: Setup*
-   - [ ] *1A: Branch, Abhängigkeiten, Planung*
+1. [x] *Part 1: Setup*
+   - [x] *1A: Branch, Abhängigkeiten, Planung*
 2. [ ] *Part 2: Spiel*
    - [ ] *2A: Welt: Terrain, Texturen, Wasser, Himmel, Wetter, Vegetation, Bauten*
    - [ ] *2B: Pocketlings, Kampf, Fangen, UI, Speichern*
@@ -45,13 +45,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 1A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Setup, Scaffold und Planung
 
 ### NEXT STEP
 
-Checks für diesen Commit ausführen.
+Welt-Module unter src/game/world anlegen.
 
 ### LAST CHANGES
 
@@ -62,13 +62,13 @@ Checks für diesen Commit ausführen.
 
 #### COMPLETED STEPS
 
-- None verified yet.
+- 1A: Checks bestanden.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:11Z | 1A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
+| 2026-12-28T19:11Z | 1A | `ecc77f3` | typegen, tsc, tests, build | PASS | alle grün |
 
 ## PROBLEMS/LIMITS
 
@@ -77,4 +77,5 @@ Checks für diesen Commit ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 1A: Setup, Scaffold und Planung
+- **`THIS`:** 1A: Prüfbeleg (PASS)
+- **`ecc77f3`:** 1A: Setup, Scaffold und Planung

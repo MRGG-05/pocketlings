@@ -1,19 +1,22 @@
 {
  "base": "25259570d56b018b007057fef2f1cb4a278e106c",
- "green": "none",
- "done": [],
+ "green": "ecc77f3",
+ "done": [
+  "1A"
+ ],
  "checks": [
   [
    "2026-12-28T19:11Z",
    "1A",
-   "`THIS`",
+   "`ecc77f3`",
    "typegen, tsc, tests, build",
-   "PENDING",
-   "Nach Push."
+   "PASS",
+   "alle grün"
   ]
  ],
  "commits": [
-  "- **`THIS`:** 1A: Setup, Scaffold und Planung"
+  "- **`THIS`:** 1A: Prüfbeleg (PASS)",
+  "- **`ecc77f3`:** 1A: Setup, Scaffold und Planung"
  ],
  "parts": [
   [

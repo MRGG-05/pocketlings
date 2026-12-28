@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+body {
+  font-family: ui-rounded, "Nunito", "Segoe UI", system-ui, sans-serif;
+  user-select: none;
+  touch-action: none;
+}
+
+.panel {
+  @apply rounded-2xl border-[3px] border-[#1d1422] bg-[#fffaf0] shadow-[0_5px_0_#1d1422];
+}
+
+.btn {
+  @apply cursor-pointer rounded-xl border-[3px] border-[#1d1422] bg-white px-3 py-2 text-sm font-extrabold shadow-[0_3px_0_#1d1422] transition hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0.5 active:shadow-none disabled:cursor-default disabled:opacity-45 disabled:hover:translate-y-0;
+}

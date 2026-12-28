@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A9`
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `776ec3b534ca24f2acb298c23ccd091dbec376a3`
 
 **Remote:** `origin`
 
@@ -31,10 +31,10 @@ Part of the Skill: arena-wa-state
 
 1. [ ] *Part 1: Foundation*
    - [ ] *1A: Repo clone, session branch, deps, planning STATE*
-   - [ ] *1B: Engine: WebGPU renderer with WebGL fallback, post-processing, settings*
+   - [x] *1B: Engine: WebGPU renderer with WebGL fallback, post-processing, settings*
 2. [ ] *Part 2: World*
-   - [ ] *2A: Procedural PBR textures, terrain, biomes, water*
-   - [ ] *2B: Sky, day/night, seasons, weather, wetness and puddles*
+   - [x] *2A: Procedural PBR textures, terrain, biomes, water*
+   - [x] *2B: Sky, day/night, seasons, weather, wetness and puddles*
    - [ ] *2C: Props: flora, villages, city, lighthouse*
 3. [ ] *Part 3: Gameplay*
    - [ ] *3A: Player, camera, creatures, wild roaming*
@@ -48,13 +48,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Engine (WebGPU->WebGL2 fallback, TSL post stack: GTAO, SSR, volumetric fog, godrays, bloom, DOF, grading, filmic tone mapping, vignette, grain, FXAA), settings store, procedural PBR textures, LOD terrain with parallax/wet/puddles/snow, water, sky/seasons/weather. Steps 1B, 2A, 2B implemented; clean-checkout build and headless smoke test pending.
+2B verified on 776ec3b534ca24f2acb298c23ccd091dbec376a3.
 
 ### NEXT STEP
 
-Run clean-worktree build and low-preset smoke test on the pushed SHA.
+Implement 2C: props (flora, villages, city, lighthouse) in src/game/world/props.ts.
 
 ### LAST CHANGES
 
@@ -69,13 +69,17 @@ Run clean-worktree build and low-preset smoke test on the pushed SHA.
 
 #### COMPLETED STEPS
 
-- None verified yet.
+- **2B**: Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors (776ec3b534)
+- **2A**: Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors (776ec3b534)
+- **1B**: Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors (776ec3b534)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28 19:38Z | 2B | `THIS` | npm run build in clean worktree; headless Chromium smoke test (preset=low, WebGL2): no console errors, canvas rendered | PENDING | Run after remote SHA verification. |
+| 2026-12-28 19:41Z | 2A | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | Same tested revision as above | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
+| 2026-12-28 19:41Z | 1B | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | Same tested revision as above | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
+| 2026-12-28 19:38Z | 2B | `776ec3b534ca24f2acb298c23ccd091dbec376a3` | npm run build in clean worktree; headless Chromium smoke test (preset=low, WebGL2): no console errors, canvas rendered | PASS | Clean worktree build OK; headless Chromium WebGL2 low preset rendered terrain/water/sky with no console errors; high preset effect stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, grain, fxaa) built without errors |
 
 ## PROBLEMS/LIMITS
 
@@ -84,5 +88,6 @@ Run clean-worktree build and low-preset smoke test on the pushed SHA.
 
 ## COMMITS
 
-- **`THIS`:** 1B+2A+2B: engine, post stack, terrain, water, sky, seasons, weather
+- **`THIS`:** 2B: verification receipt for 1B+2A+2B
+- **`776ec3b534ca24f2acb298c23ccd091dbec376a3`:** 1B+2A+2B: engine, post stack, terrain, water, sky, seasons, weather
 - **`af4ae9185376788ccdf86b1de02a8227179b623a`:** 1A: planning checkpoint, scaffold and STATE.md

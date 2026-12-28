@@ -1,16 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Arena Next.js PostgreSQL Starter",
-  description: "Starter template with Next.js, Drizzle, and PostgreSQL.",
+  title: "Pocketlings – Die Kirschblüteninsel",
+  description: "3D-Monsterfang-Abenteuer im Anime-Stil mit WebGPU-Grafik.",
 };
+
+export const viewport: Viewport = { width: "device-width", initialScale: 1, maximumScale: 1 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
-      <body className="bg-slate-100 text-slate-900 antialiased">{children}</body>
+    <html lang="de">
+      <body className="overflow-hidden bg-[#10203a] text-slate-900 antialiased">{children}</body>
     </html>
   );
 }

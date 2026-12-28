@@ -42,15 +42,15 @@
 
 ### CURRENT PART/STEP
 
-**Step:** 1A
+**Step:** 2B
 
-**Status:** `IN_PROGRESS`
+**Status:** `PENDING_CHECKS`
 
-Planungs-Checkpoint: Next.js-Template ins Root, `three` installiert.
+Welt, Rendering und Gameplay implementiert. Erster Screenshot (WebGL2) rendert.
 
 ### NEXT STEP
 
-Schritt 2A: `src/game/world/` implementieren.
+Build und Screenshots am gepushten Stand prüfen.
 
 ### LAST CHANGES
 
@@ -73,4 +73,5 @@ Schritt 2A: `src/game/world/` implementieren.
 
 ## COMMITS
 
-- **`THIS`:** 1A: Plan und Template.
+- **`THIS`:** 2B: PENDING_CHECKS
+- **`7a75b3690dac3b49c744884ad4d9d809eb2e9192`:** 1A: Plan und Template.

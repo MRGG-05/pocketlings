@@ -1,0 +1,76 @@
+# STATE.md
+
+## GIT
+
+**Repo:** `https://github.com/MRGG-05/pocketlings.git`
+
+**Base Branch:** `arena_dev` at `25259570d56b018b007057fef2f1cb4a278e106c`
+
+**Session Branch:** `arena_dev_claude-A7`
+
+**Last Successful Commit:** `none`
+
+**Remote:** `origin`
+
+**Pull Request:** Not opened. Not requested; leave for review.
+
+## TASK DESCRIPTION
+
+**Session Number:** 1
+
+**Goal:** "Pocketlings" - 3D-Monsterfang-Spiel im Anime-Stil (eigene Figuren, kein Pokémon-Material), Next.js + three.js WebGPU (WebGL2-Fallback), Speichern in PostgreSQL. UI auf Deutsch. Vorgabe des Nutzers: nicht rückfragen.
+
+**Scope and exclusions:** Landschaften (Wiesen, Canyons, Gebirge, Wälder, Flüsse/Seen/Meer, Wüste, Vulkan), Dörfer, Stadt, Leuchtturm, Wetter + Jahreszeiten, Grafikeffekte, erweiterte Grafikeinstellungen, Doku (HANDOFF, README, CLAUDE, DESIGN, TODO).
+
+**Acceptance criteria:** Spiel startet im Browser, Welt begehbar, Pocketlings kämpfen/fangen, Spielstand speicherbar.
+
+**Required checks:** `npx next typegen`, `tsc --noEmit`, `npm run build`, Headless-Screenshot.
+
+## TODO PROGRESS LIST
+
+1. [ ] *Part 1: Setup*
+   - [ ] *1A: Repo, Branch, Template, Plan*
+2. [ ] *Part 2: Spiel*
+   - [ ] *2A: Welt, Atmosphäre, Rendering*
+   - [ ] *2B: Spieler, Pocketlings, Kampf, UI, Speichern*
+3. [ ] *Part 3: Qualität*
+   - [ ] *3A: Visuelle Prüfung und Grafikpolitur*
+4. [ ] *Part 4: Abschluss*
+   - [ ] *4A: Doku und Release-Checks*
+
+## DETAILS
+
+### CURRENT PART/STEP
+
+**Step:** 1A
+
+**Status:** `IN_PROGRESS`
+
+Planungs-Checkpoint: Next.js-Template ins Root, `three` installiert.
+
+### NEXT STEP
+
+Schritt 2A: `src/game/world/` implementieren.
+
+### LAST CHANGES
+
+#### FILES
+
+- **`STATE.md`** (1A): Plan und Wiederaufnahmepunkt.
+
+#### COMPLETED STEPS
+
+- None verified yet.
+
+### CHECKS
+
+| UTC | Step | Commit | Command or procedure | Result | Evidence |
+|---|---|---|---|---|---|
+
+## PROBLEMS/LIMITS
+
+- Push braucht einen Token, den der Nutzer im Auftrag genannt hat. Nie in Dateien oder Remote-URLs schreiben.
+
+## COMMITS
+
+- **`THIS`:** 1A: Plan und Template.

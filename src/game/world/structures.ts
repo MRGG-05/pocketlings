@@ -421,10 +421,10 @@ export function createStructures() {
 
   // Oase
   const o = poi("oase");
-  healHouse(o.x, o.z, -18, 14, "heal-oase");
+  healHouse(o.x, o.z, -24, -18, "heal-oase");
   shop(o.x, o.z, 20, 12, "shop-oase");
   building(o.x, o.z, 16, -20, { w: 6, d: 5, floors: 1, roof: "roofGold", wall: "wall3" });
-  for (const [ox, oz, m] of [[-20, -8, "cloth"], [-6, -22, "cloth2"]] as [number, number, MatKey][]) {
+  for (const [ox, oz, m] of [[-28, 6, "cloth"], [-2, -28, "cloth2"]] as [number, number, MatKey][]) {
     s.origin(o.x + ox, o.z + oz);
     tent(s, m);
   }
@@ -454,7 +454,7 @@ export function createStructures() {
         const hit = segCross(path[i], path[i + 1], RIVER[j], RIVER[j + 1]);
         if (!hit) continue;
         const rot = Math.atan2(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
-        const half = 30;
+        const half = 26;
         const [x, z] = hit;
         const end = (k: number) => Math.max(1.2, heightAt(x + Math.sin(rot) * half * k, z + Math.cos(rot) * half * k));
         const ya = end(-1);

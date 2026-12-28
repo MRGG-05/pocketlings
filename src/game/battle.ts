@@ -390,6 +390,7 @@ export class Battle {
       .addScaledVector(this.dir, -5.2 * portrait)
       .addScaledVector(side, (4.6 + Math.sin(this.camT * 0.25) * 0.7) * portrait);
     want.y = Math.max(this.center.y + 3.4 * portrait, groundAt(want.x, want.z) + 1.5);
+    if (this.camT <= dt) cam.position.copy(want);
     cam.position.lerp(want, Math.min(1, dt * 3));
     cam.lookAt(this.center.x, this.center.y + 0.5, this.center.z);
     this.engine.pipeline.uFocus.value = cam.position.distanceTo(this.center);

@@ -57,7 +57,10 @@ export function terrainMaterial(tex: TextureSet, fields: FieldTextures, parallax
   // Gras
   const gA = layer(tex.grass.albedo, 0.23);
   const gN = layer(tex.grass.normal, 0.23);
-  let col: any = gA.rgb.mul(U.grassTint)
+  // zweite, gedrehte Skala gegen sichtbare Kachelung
+  const gFar: any = texture(tex.grass.albedo, vec2(wp.y, wp.x).mul(0.037));
+  const farMix = smoothstep(15, 110, cameraPosition.distance(positionWorld)).mul(0.7).add(0.2);
+  let col: any = mix(gA.rgb, gFar.rgb, farMix).mul(U.grassTint)
     .mul(mix(vec3(0.82, 0.92, 0.8), vec3(1.18, 1.12, 0.85), macro))
     .mul(mix(float(0.9), float(1.12), meso))
     .mul(mix(vec3(1, 1, 1), vec3(0.62, 0.78, 0.66), aux.g));

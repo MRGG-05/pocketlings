@@ -361,7 +361,7 @@ export function createGrass(fields: FieldTextures, count: number, flowers: boole
       .mul(U.grassTint)
       .mul(mix(vec3(1), vec3(0.6, 0.75, 0.62), aux.g));
   }
-  m.roughnessNode = mix(float(0.8), float(0.3), U.wet);
+  m.roughnessNode = mix(float(0.85), float(0.6), U.wet);
 
   const mesh = new THREE.InstancedMesh(geo, m, count);
   const id = new THREE.Matrix4();

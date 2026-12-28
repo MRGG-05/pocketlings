@@ -44,15 +44,15 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3A
+**Step:** 4A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS
+Browsertests WebGL2/WebGPU. Noch zu pruefen: Menue-Darstellung, Leistung.
 
 ### NEXT STEP
 
-4A: WebGPU-Pfad, hohe Presets und alle Regionen visuell pruefen.
+Screenshots pruefen.
 
 ### LAST CHANGES
 
@@ -63,7 +63,7 @@ Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS
 - **`src/game/*.ts`** (3A): Engine, Kampf, Regeln, Modelle, Audio
 - **`src/ui/*, src/App.tsx`** (3A): Oberflaeche
 - **`scripts/smoke.mjs`** (4A): Headless-Smoketest
-- **`STATE.md`** (3A): Track the task, recovery point and checks.
+- **`STATE.md`** (4A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -75,6 +75,7 @@ Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T04:54Z | 4A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
 | 2026-12-28T04:33Z | 3A | `846dc5b67de3818b93e73ec5b73296be4ab21107` | npm run build + Schritt-Pruefung | PASS | Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS |
 | 2026-12-28T04:33Z | 2A | `a9fb8d7bdfb18c78056f0bf776aeea378503d422` | npm run build + Schritt-Pruefung | PASS | tsc, Build und WebGL2-Smoketest bestanden |
 | 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
@@ -86,7 +87,8 @@ Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS
 
 ## COMMITS
 
-- **`THIS`:** 3A: Verifikationsbeleg
+- **`THIS`:** 4A: Fehler aus Lauftest behoben (Westbruecke, Oase), Kachelung, Herbst
+- **`71a1af8c4b080268cff4959f01bf6d0be2a60080`:** 3A: Verifikationsbeleg
 - **`846dc5b67de3818b93e73ec5b73296be4ab21107`:** 3A: Spielinhalt
 - **`3764925bc209ff4e365976e50a9c79285d219476`:** 2A: Verifikationsbeleg
 - **`a9fb8d7bdfb18c78056f0bf776aeea378503d422`:** 2A: 3D-Welt und Grafikpipeline

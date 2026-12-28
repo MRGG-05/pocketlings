@@ -103,7 +103,7 @@ export class Engine {
     const gpu = (renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend;
     this.store.set({ backend: gpu ? "WebGPU" : "WebGL2" });
     renderer.shadowMap.enabled = s.shadows > 0;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.shadowMap.type = THREE.PCFShadowMap;
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2) * s.renderScale);
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.domElement.className = "block h-full w-full touch-none";

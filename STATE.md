@@ -43,22 +43,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3A
+**Step:** 4A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
+Dokumentation, Handy-HUD, Screenshots entfernt
 
 ### NEXT STEP
 
-WebGPU-Pfad prüfen, dann Dokumentation.
+Checks für diesen Commit ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/`** (3A): Spielcode.
-- **`STATE.md`** (3A): Track the task, recovery point and checks.
+- **`src/`** (4A): Spielcode.
+- **`STATE.md`** (4A): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -71,6 +71,7 @@ WebGPU-Pfad prüfen, dann Dokumentation.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28T19:52Z | 4A | `THIS` | typegen, tsc, tests, build | PENDING | Nach Push. |
 | 2026-12-28T19:47Z | 3A | `5c801db` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2B | `ea8e484` | typegen, tsc, tests, build | PASS | alle grün |
 | 2026-12-28T19:21Z | 2A | `e5a9e1f` | typegen, tsc, tests, build | PASS | alle grün |
@@ -80,10 +81,12 @@ WebGPU-Pfad prüfen, dann Dokumentation.
 
 - Der GitHub-Token steht bewusst nicht im Repo; der Nutzer liefert ihn pro Session.
 - Headless-Tests laufen mit Software-Rendering; echte GPU-Leistung ist ungemessen.
+- Das WebGPU-Bild ist unverifiziert (headless nicht auslesbar); WebGL2 ist per Screenshot geprüft.
 
 ## COMMITS
 
-- **`THIS`:** 3A: Prüfbeleg (PASS)
+- **`THIS`:** 4A: Dokumentation, Handy-HUD, Screenshots entfernt
+- **`cb5ca05`:** 3A: Prüfbeleg (PASS)
 - **`5c801db`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben
 - **`ecc8d6d`:** 2B: Prüfbeleg (PASS)
 - **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf

@@ -107,6 +107,7 @@ Part of the Skill: arena-wa-state
 
 - Der GitHub-Token steht bewusst nicht im Repo; der Nutzer liefert ihn pro Session.
 - Headless-Tests laufen mit Software-Rendering; echte GPU-Leistung ist ungemessen.
+- Das WebGPU-Bild ist unverifiziert (headless nicht auslesbar); WebGL2 ist per Screenshot geprüft.
 
 ## COMMITS
 
@@ -157,7 +158,7 @@ def main():
             d["done"].append(step)
     d["commits"].insert(0, f"- **`THIS`:** {step}: Prüfbeleg ({result})")
     DATA.write_text(json.dumps(d, indent=1, ensure_ascii=False))
-    (ROOT / "STATE.md").write_text(render(d, step, "FAILED" if failed else "VERIFIED", summary, nxt))
+    (ROOT / "STATE.md").write_text(render(d, step, "FAILED" if failed else ("FINAL_REVIEW" if step == "4A" else "VERIFIED"), summary, nxt))
     publish(f"{step}: Prüfbeleg {result}", "STATE.md scripts/state.json")
     sys.exit(1 if failed else 0)
 

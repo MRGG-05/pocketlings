@@ -30,7 +30,7 @@ export function Hud({ snap, syncError, onMenu, onInteract }: { snap: Snapshot; s
         </p>
       </div>
       {!snap.battle && !snap.needStarter && (
-        <div className="absolute right-3 top-3 flex gap-2">
+        <div className="absolute right-3 top-[5.5rem] flex gap-2 sm:top-3">
           {([["team", "🐾", "Team (T)"], ["dex", "📖", "Pocketdex (P)"], ["karte", "🗺️", "Karte (M)"], ["grafik", "⚙️", "Einstellungen (G)"]] as const).map(([tab, icon, label]) => (
             <button key={tab} title={label} aria-label={label} onClick={() => onMenu(tab)} className="grid h-11 w-11 place-items-center rounded-2xl border-4 border-slate-900 bg-white text-lg shadow-lg hover:bg-amber-200">
               {icon}
@@ -110,7 +110,7 @@ export function MiniMap({ snap, onOpen }: { snap: Snapshot; onOpen: () => void }
     return () => clearTimeout(t);
   }, []);
   return (
-    <button onClick={onOpen} aria-label="Karte öffnen" className="absolute right-3 top-16 h-28 w-28 overflow-hidden rounded-full border-4 border-slate-900 bg-sky-500 shadow-lg sm:h-36 sm:w-36">
+    <button onClick={onOpen} aria-label="Karte öffnen" className="absolute right-3 top-36 h-28 w-28 sm:top-16 overflow-hidden rounded-full border-4 border-slate-900 bg-sky-500 shadow-lg sm:h-36 sm:w-36">
       {url && (
         // eslint-disable-next-line @next/next/no-img-element
         <img src={url} alt="" className="h-full w-full" />

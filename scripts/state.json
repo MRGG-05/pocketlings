@@ -9,6 +9,14 @@
  ],
  "checks": [
   [
+   "2026-12-28T19:52Z",
+   "4A",
+   "`THIS`",
+   "typegen, tsc, tests, build",
+   "PENDING",
+   "Nach Push."
+  ],
+  [
    "2026-12-28T19:47Z",
    "3A",
    "`5c801db`",
@@ -42,7 +50,8 @@
   ]
  ],
  "commits": [
-  "- **`THIS`:** 3A: Prüfbeleg (PASS)",
+  "- **`THIS`:** 4A: Dokumentation, Handy-HUD, Screenshots entfernt",
+  "- **`cb5ca05`:** 3A: Prüfbeleg (PASS)",
   "- **`5c801db`:** 3A: Visuelle Tests: Schnee/Nässe, Kamera, Kampffläche, Absturz am Kampfende, SSR-Sprenkel behoben",
   "- **`ecc8d6d`:** 2B: Prüfbeleg (PASS)",
   "- **`ea8e484`:** 2B: Gameplay, UI, Speichern: Prüflauf",

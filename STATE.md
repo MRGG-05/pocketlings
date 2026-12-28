@@ -8,7 +8,7 @@
 
 **Session Branch:** `arena_dev_claude-A8`
 
-**Last Successful Commit:** `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`
+**Last Successful Commit:** `f783302554fdfc24b88c575db2deadc94967e9dd`
 
 **Remote:** `origin`
 
@@ -33,8 +33,8 @@
 2. [x] *Part 2: 3D world*
    - [x] *2A: Renderer, biomes, terrain and landmarks*
    - [x] *2B: Weather, seasons, day/night and graphics settings*
-3. [ ] *Part 3: Gameplay*
-   - [ ] *3A: Player, encounters, creature data, battle, catching and party*
+3. [x] *Part 3: Gameplay*
+   - [x] *3A: Player, encounters, creature data, battle, catching and party*
 4. [ ] *Part 4: Persistence and UI*
    - [ ] *4A: Drizzle schema, save API and menus*
 5. [ ] *Part 5: Documentation and release*
@@ -46,40 +46,35 @@
 
 **Step:** 3A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Added the trainer avatar and camera-relative walking, tall-grass zones with instanced grass and random encounters, 11 original species with a type chart, a pure battle module (moves, switching, potions, Pocketballs and Superballs, running, XP and levelling), a battle overlay and a team panel with healing in villages. Remaining proof: commit pushed, remote SHA equals HEAD, typegen, tsc and build pass on that SHA.
+Trainer avatar, tall-grass encounters, original species, the battle module, the battle overlay and the team panel are on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it. Battle rules have no unit tests yet, and browser play was not checked in the sandbox.
 
 ### NEXT STEP
 
-Push 3A, verify the remote SHA, run the checks, then write a state-only receipt before starting 4A.
+Start 4A: Drizzle `players` table, a save API (GET, PUT, DELETE), client save/load wiring, autosave and a new-game action. Then commit, push, verify and run the checks.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/game/species.ts`** (3A): Original species, types, type chart, encounter tables.
-- **`src/game/battle.ts`** (3A): Pure turn-based rules: damage, catching, switching, XP, healing.
-- **`src/game/field.ts`** (3A): Tall-grass zone test, instanced grass, trainer avatar.
-- **`src/game/engine.ts`** (3A): Walking trainer, camera follow, encounters, pause, teleport, healing flag.
-- **`src/components/BattleOverlay.tsx`** (3A): Battle screen with sprites, HP bars, actions and log.
-- **`src/components/PocketlingsGame.tsx`** (3A): Party state, encounter flow, team panel, healing, inventory.
-- **`STATE.md`** (3A): Task, recovery point and checks.
+- **`STATE.md`** (3A receipt): Records the verified checkpoint for 3A.
 
 #### COMPLETED STEPS
 
 - **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state.
 - **2A** (`871d5794645fd8c2bd9133ab937dffcaf46019da`): WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse.
 - **2B** (`30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`): Weather, seasons, day/night cycle, environment control panel and graphics settings.
+- **3A** (`f783302554fdfc24b88c575db2deadc94967e9dd`): Trainer, tall-grass encounters, original species, battle, catching and team. Evidence: remote ref equals local HEAD; `tsc --noEmit` exit 0; `npm run build` ok.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:08:58Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
-| 2026-12-28T19:08:58Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
-| 2026-12-28T19:08:58Z | 2B | `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
-| 2026-12-28T19:08:58Z | 3A | `THIS` | `tsc --noEmit` before commit; remote SHA check; `npx next typegen`; `tsc --noEmit`; `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
+| 2026-12-28T19:09:47Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:09:47Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:09:47Z | 2B | `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:09:47Z | 3A | `f783302554fdfc24b88c575db2deadc94967e9dd` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser play not checked. |
 
 ## PROBLEMS/LIMITS
 
@@ -91,7 +86,8 @@ Push 3A, verify the remote SHA, run the checks, then write a state-only receipt 
 
 ## COMMITS
 
-- **`THIS`:** 3A: trainer, tall-grass encounters, original species, battle, catching and team
+- **`THIS`:** 3A receipt: state-only record of the verified checks for `f783302554fdfc24b88c575db2deadc94967e9dd`
+- **`f783302554fdfc24b88c575db2deadc94967e9dd`:** 3A: trainer, tall-grass encounters, original species, battle, catching and team
 - **`dda42dd839fb7bbf037d4a27680f49b4ab419662`:** 2B receipt: state-only record of the verified checks for `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`
 - **`30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`:** 2B: weather, seasons, day/night cycle, environment control panel and graphics settings
 - **`97b4c2330735c923a9a79a15707824903f84d98e`:** 2A receipt: state-only record of the verified checks for `871d5794645fd8c2bd9133ab937dffcaf46019da`

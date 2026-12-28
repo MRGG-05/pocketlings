@@ -1,28 +1,36 @@
+import { useEffect, useRef, useState } from "react";
+import { Game } from "./game/game";
+
 export default function App() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [prog, setProg] = useState({ p: 0, label: "Start …" });
+  const [err, setErr] = useState<string | null>(null);
+
+  useEffect(() => {
+    let game: Game | null = null;
+    let dead = false;
+    Game.create(ref.current!, (p, label) => setProg({ p, label }))
+      .then((g) => {
+        if (dead) { g.dispose(); return; }
+        game = g;
+        (window as unknown as Record<string, unknown>).__game = g;
+        g.start();
+        (window as unknown as Record<string, unknown>).__ready = true;
+      })
+      .catch((e) => { console.error(e); setErr(String(e?.stack || e)); });
+    return () => { dead = true; game?.dispose(); };
+  }, []);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-slate-50 via-white to-zinc-100 p-8">
-      <div className="space-y-6 text-center">
-        <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-violet-500 to-indigo-600 shadow-lg shadow-indigo-200">
-          <svg
-            className="h-8 w-8 text-white"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={2}
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          >
-            <rect x="2" y="4" width="20" height="16" rx="2" />
-            <path d="M10 4v4" />
-            <path d="M2 8h20" />
-            <path d="M6 4v4" />
-          </svg>
+    <div className="fixed inset-0 bg-slate-900 text-white overflow-hidden">
+      <div ref={ref} className="absolute inset-0" />
+      {prog.p < 1 && (
+        <div className="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/90">
+          <div className="text-xl mb-3">{prog.label}</div>
+          <div className="w-72 h-2 bg-slate-700 rounded"><div className="h-2 bg-emerald-400 rounded" style={{ width: `${prog.p * 100}%` }} /></div>
         </div>
-        <div className="space-y-2">
-          <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Ready to build</h1>
-          <p className="text-slate-500">Start prompting to build your app.</p>
-        </div>
-      </div>
+      )}
+      {err && <pre className="absolute inset-0 p-4 text-red-300 text-xs overflow-auto bg-black/80">{err}</pre>}
     </div>
   );
 }

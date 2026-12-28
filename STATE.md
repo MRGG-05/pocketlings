@@ -46,22 +46,26 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 1A
+**Step:** 2B
 
-**Status:** `IN_PROGRESS`
+**Status:** `PENDING_CHECKS`
 
-Planning checkpoint: repo initialised in the project root, session branch created from `arena_dev`, three.js r188 installed, headless Chromium (WebGL2/SwiftShader) available for smoke tests. Nothing implemented yet.
+Engine (WebGPU->WebGL2 fallback, TSL post stack: GTAO, SSR, volumetric fog, godrays, bloom, DOF, grading, filmic tone mapping, vignette, grain, FXAA), settings store, procedural PBR textures, LOD terrain with parallax/wet/puddles/snow, water, sky/seasons/weather. Steps 1B, 2A, 2B implemented; clean-checkout build and headless smoke test pending.
 
 ### NEXT STEP
 
-Implement 1B: `src/game/engine` renderer (WebGPURenderer, auto WebGL2 fallback) with TSL post-processing and a settings store.
+Run clean-worktree build and low-preset smoke test on the pushed SHA.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (1A): Track the task, recovery point and checks.
-- **`package.json, package-lock.json, vite.config.ts, tsconfig.json, index.html, src/`** (1A): Project scaffold added to the clone (base repo only had skills/ and README).
+- **`src/game/engine/engine.ts`** (1B): Renderer bootstrap and post pipeline.
+- **`src/game/settings.ts`** (1B): Graphics settings store and presets.
+- **`src/game/world/map.ts, noise.ts, textures.ts, terrain.ts, water.ts`** (2A): Heightmap, biomes, rivers, lake, PBR textures, LOD terrain, water.
+- **`src/game/world/environment.ts`** (2B): Sky, time, seasons, weather, fog, IBL, particles.
+- **`src/game/game.ts, src/App.tsx, index.html`** (1B): World-only game skeleton and loader UI.
+- **`STATE.md`** (2B): Track the task, recovery point and checks.
 
 #### COMPLETED STEPS
 
@@ -71,6 +75,7 @@ Implement 1B: `src/game/engine` renderer (WebGPURenderer, auto WebGL2 fallback) 
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28 19:38Z | 2B | `THIS` | npm run build in clean worktree; headless Chromium smoke test (preset=low, WebGL2): no console errors, canvas rendered | PENDING | Run after remote SHA verification. |
 
 ## PROBLEMS/LIMITS
 
@@ -79,4 +84,5 @@ Implement 1B: `src/game/engine` renderer (WebGPURenderer, auto WebGL2 fallback) 
 
 ## COMMITS
 
-- **`THIS`:** 1A: planning checkpoint, scaffold and STATE.md
+- **`THIS`:** 1B+2A+2B: engine, post stack, terrain, water, sky, seasons, weather
+- **`af4ae9185376788ccdf86b1de02a8227179b623a`:** 1A: planning checkpoint, scaffold and STATE.md

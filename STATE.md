@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-7f3k`
 
-**Last Successful Commit:** `a9fb8d7bdfb18c78056f0bf776aeea378503d422`
+**Last Successful Commit:** `846dc5b67de3818b93e73ec5b73296be4ab21107`
 
 **Remote:** `origin`
 
@@ -33,8 +33,8 @@ Part of the Skill: arena-wa-state
    - [x] *1A: Plan, Abhaengigkeiten (three) und Session-Branch*
 2. [x] *Part 2: 3D-Welt und Grafik*
    - [x] *2A: Terrain, Wasser, Vegetation, Bauten, Himmel, Wetter, Post-Processing (WebGPU/WebGL2)*
-3. [ ] *Part 3: Spielinhalt*
-   - [ ] *3A: Pocketlings, Kaempfe, Fangen, NPCs, Arenen, UI, Einstellungen, Speichern, Audio*
+3. [x] *Part 3: Spielinhalt*
+   - [x] *3A: Pocketlings, Kaempfe, Fangen, NPCs, Arenen, UI, Einstellungen, Speichern, Audio*
 4. [ ] *Part 4: Qualitaetssicherung*
    - [ ] *4A: Browser-Tests (WebGPU + WebGL2), Screenshots, Fehlerbehebung*
 5. [ ] *Part 5: Dokumentation*
@@ -46,13 +46,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Gameplay und UI implementiert. Zu pruefen: Starter, Kampf, Speichern im Browser.
+Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS
 
 ### NEXT STEP
 
-QUICK=1 node scripts/smoke.mjs webgl
+4A: WebGPU-Pfad, hohe Presets und alle Regionen visuell pruefen.
 
 ### LAST CHANGES
 
@@ -69,12 +69,13 @@ QUICK=1 node scripts/smoke.mjs webgl
 
 - 1A: verifiziert (siehe CHECKS).
 - 2A: verifiziert (siehe CHECKS).
+- 3A: verifiziert (siehe CHECKS).
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T04:33Z | 3A | `THIS` | npm run build + Schritt-Pruefung | PENDING | Run after remote SHA verification. |
+| 2026-12-28T04:33Z | 3A | `846dc5b67de3818b93e73ec5b73296be4ab21107` | npm run build + Schritt-Pruefung | PASS | Smoketest WebGL2: Titel, Starter, Kampf, Speichern PASS |
 | 2026-12-28T04:33Z | 2A | `a9fb8d7bdfb18c78056f0bf776aeea378503d422` | npm run build + Schritt-Pruefung | PASS | tsc, Build und WebGL2-Smoketest bestanden |
 | 2026-12-28T04:18Z | 1A | `2ddf280a7ba7df9de9ca57d360a44bd5a90e3381` | npm run build + Schritt-Pruefung | PASS | npm run build erfolgreich |
 
@@ -85,7 +86,8 @@ QUICK=1 node scripts/smoke.mjs webgl
 
 ## COMMITS
 
-- **`THIS`:** 3A: Spielinhalt
+- **`THIS`:** 3A: Verifikationsbeleg
+- **`846dc5b67de3818b93e73ec5b73296be4ab21107`:** 3A: Spielinhalt
 - **`3764925bc209ff4e365976e50a9c79285d219476`:** 2A: Verifikationsbeleg
 - **`a9fb8d7bdfb18c78056f0bf776aeea378503d422`:** 2A: 3D-Welt und Grafikpipeline
 - **`9dd9873147223e70d7a8014e008b426885546a4f`:** 1A: Verifikationsbeleg

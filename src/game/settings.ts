@@ -38,8 +38,10 @@ export const RELOAD_KEYS: (keyof Settings)[] = ["forceWebGL", "terrainSegments",
 
 const KEY = "pocketlings.settings";
 export function loadSettings(): Settings {
+  // Touch-Geräte starten mit dem sparsameren Profil
+  const base: Settings = matchMedia("(pointer: coarse)").matches ? { ...defaultSettings(), ...PRESETS.medium, quality: "medium" } : defaultSettings();
   try {
-    return { ...defaultSettings(), ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
+    return { ...base, ...JSON.parse(localStorage.getItem(KEY) ?? "{}") };
   } catch {
     return defaultSettings();
   }

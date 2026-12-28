@@ -453,6 +453,7 @@ export class Game {
     const model = createCreature(species);
     model.root.add(contactShadow(0.8));
     model.root.position.set(x, h, z);
+    model.root.scale.setScalar(1.15);
     this.scene.add(model.root);
     this.wild.push({ model, monster: createMonster(species, this.levelAt(x, z)), x, z, dir: Math.random() * 6.28, timer: Math.random() * 3, moving: false });
     return true;
@@ -517,6 +518,13 @@ export class Game {
     for (let i = 0; i < 16; i++) {
       const a = this.heading + (i / 16) * Math.PI * 2;
       let score = -Math.abs(Math.atan2(Math.sin(a - this.heading), Math.cos(a - this.heading))) * 0.5;
+      const fx = Math.sin(a), fz = Math.cos(a);
+      // Sichtlinien von der Kamera zur Bühne müssen frei von Kronen sein
+      for (const [td, ts] of [[3.4, 0.3], [7.6, -0.9], [4.9, -0.2]])
+        for (let t = 0; t <= 1; t += 0.2) {
+          const d = lerp(-2.6, td, t), sd = lerp(5.6, ts, t);
+          if (this.blockedAny(this.pos.x + fx * d + fz * sd, this.pos.z + fz * d - fx * sd, 2.6)) score -= 0.8;
+        }
       for (let d = -5; d <= 9; d += 1.5) {
         const x = this.pos.x + Math.sin(a) * d, z = this.pos.z + Math.cos(a) * d;
         const h = heightAt(x, z);
@@ -535,10 +543,12 @@ export class Game {
       return v;
     };
     this.heading = best;
-    this.battleSpots.ally.copy(spot(2.4, 0.9));
-    this.battleSpots.enemy.copy(spot(7, -0.6));
-    this.battleSpots.cam.copy(spot(-3.6, 3.6)).y += 3;
-    this.battleSpots.look.copy(spot(4.8, 0)).y += 0.7;
+    this.battleSpots.ally.copy(spot(3.4, 0.3));
+    this.battleSpots.enemy.copy(spot(7.6, -0.9));
+    this.battleSpots.cam.copy(spot(-2.4, 6.2)).y += 3.6;
+    // Unter die Figuren zielen, damit sie über dem Kampfmenü stehen
+    this.battleSpots.look.copy(spot(4.9, -0.2)).y -= 1.4;
+    this.hero.root.visible = false;
 
     const capsule = new THREE.Group();
     const top = new THREE.Mesh(new THREE.SphereGeometry(0.22, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardNodeMaterial({ color: "#ff4d5e", roughness: 0.2, metalness: 0.2 }));
@@ -565,6 +575,7 @@ export class Game {
   private battleModel(species: string, who: "ally" | "enemy") {
     const model = createCreature(species);
     model.root.add(contactShadow(0.9));
+    model.root.scale.setScalar(1.3);
     const p = this.battleSpots[who], o = this.battleSpots[who === "ally" ? "enemy" : "ally"];
     model.root.position.copy(p);
     model.root.rotation.y = Math.atan2(o.x - p.x, o.z - p.z);
@@ -734,6 +745,7 @@ export class Game {
     const m = this.battleModels;
     if (m) this.scene.remove(m.ally.root, m.enemy.root, m.capsule);
     this.battleModels = null;
+    this.hero.root.visible = true;
     if (this.battleWild) this.wild = this.wild.filter((w) => w !== this.battleWild);
     this.wild.forEach((w) => (w.model.root.visible = true));
     this.state.battle = null;
@@ -778,7 +790,7 @@ export class Game {
   // ---------- Schleife ----------
   private frame() {
     this.clock.update();
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    const dt = Math.min(this.clock.getDelta(), 0.1);
     this.time += dt;
     env.time.value = this.time;
     const playing = this.state.phase === "play";
@@ -824,7 +836,8 @@ export class Game {
     for (const c of this.vegetation.children) {
       const sphere = (c as THREE.InstancedMesh).boundingSphere!;
       const small = c.userData.kind === "flower" || c.userData.kind === "rock";
-      c.visible = sphere.center.distanceTo(this.camera.position) - sphere.radius < (small ? 160 : 520);
+      const buried = c.userData.kind === "flower" && env.snow.value > 0.5;
+      c.visible = !buried && sphere.center.distanceTo(this.camera.position) - sphere.radius < (small ? 160 : 520);
     }
     if ((this.envTimer -= dt) <= 0) {
       this.envTimer = 12;
@@ -850,7 +863,10 @@ export class Game {
   private updateCamera(dt: number) {
     const k = 1 - Math.exp(-dt * 6);
     if (this.state.battle) {
-      this.camera.position.lerp(this.battleSpots.cam, k);
+      // Im Hochformat weiter zurück, damit beide Figuren ins Bild passen
+      const back = this.camera.aspect < 1 ? 1.55 : 1;
+      const want = this.battleSpots.cam.clone().sub(this.battleSpots.look).multiplyScalar(back).add(this.battleSpots.look);
+      this.camera.position.lerp(want, k);
       this.camera.lookAt(this.battleSpots.look);
       return;
     }

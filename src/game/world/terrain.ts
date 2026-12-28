@@ -143,7 +143,7 @@ export function buildTerrain(segments: number, texSize: number, aniso: number): 
 function createTerrainMaterial(texSize: number, aniso: number) {
   const grass = createTextureSet("grass", texSize, aniso, 2.5);
   const sand = createTextureSet("sand", texSize, aniso, 2);
-  const rock = createTextureSet("rock", texSize, aniso, 6);
+  const rock = createTextureSet("rock", texSize, aniso, 4);
   const dirt = createTextureSet("dirt", texSize, aniso, 4);
 
   const a = attribute<"vec4">("splatA", "vec4");

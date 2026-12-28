@@ -130,10 +130,10 @@ export class Climate {
     env.sunColor.value.copy(sunColor);
 
     this.sun.color.copy(sunColor);
-    this.sun.intensity = lerp(0.55, 3.1 * (1 - overcast * 0.68), day);
+    this.sun.intensity = lerp(1.1, 3.1 * (1 - overcast * 0.68), day);
     this.hemi.color.copy(horizon).lerp(new THREE.Color("#ffffff"), 0.25);
-    this.hemi.groundColor.set("#6b5a3c").lerp(new THREE.Color("#141a2c"), 1 - day);
-    this.hemi.intensity = lerp(0.45, 0.85 + overcast * 0.45, day);
+    this.hemi.groundColor.set("#6b5a3c").lerp(new THREE.Color("#2c3a62"), 1 - day);
+    this.hemi.intensity = lerp(1.1, 0.85 + overcast * 0.45, day);
 
     fogColor.value.copy(horizon).multiplyScalar(0.96);
     fogDensity.value = 0.0021 + this.rain * 0.0032 + this.cloud * 0.0006;

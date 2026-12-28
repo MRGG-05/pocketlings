@@ -8,7 +8,7 @@
 
 **Session Branch:** `arena_dev_claude-A7`
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `01e9a03ffdee72e6a963a2082ad866c4a897ef98`
 
 **Remote:** `origin`
 
@@ -28,11 +28,11 @@
 
 ## TODO PROGRESS LIST
 
-1. [ ] *Part 1: Setup*
-   - [ ] *1A: Repo, Branch, Template, Plan*
-2. [ ] *Part 2: Spiel*
-   - [ ] *2A: Welt, Atmosphäre, Rendering*
-   - [ ] *2B: Spieler, Pocketlings, Kampf, UI, Speichern*
+1. [x] *Part 1: Setup*
+   - [x] *1A: Repo, Branch, Template, Plan*
+2. [x] *Part 2: Spiel*
+   - [x] *2A: Welt, Atmosphäre, Rendering*
+   - [x] *2B: Spieler, Pocketlings, Kampf, UI, Speichern*
 3. [ ] *Part 3: Qualität*
    - [ ] *3A: Visuelle Prüfung und Grafikpolitur*
 4. [ ] *Part 4: Abschluss*
@@ -44,13 +44,13 @@
 
 **Step:** 2B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Welt, Rendering und Gameplay implementiert. Erster Screenshot (WebGL2) rendert.
+Spiel läuft. Headless-E2E: Starter, Kampf, Fangen, DB-Speichern ohne Konsolenfehler; WebGL2 und WebGPU (SwiftShader) rendern.
 
 ### NEXT STEP
 
-Build und Screenshots am gepushten Stand prüfen.
+Schritt 3A: Ultra-Preset prüfen, Grafikpolitur.
 
 ### LAST CHANGES
 
@@ -60,12 +60,15 @@ Build und Screenshots am gepushten Stand prüfen.
 
 #### COMPLETED STEPS
 
-- None verified yet.
+- 2A: verifiziert an `01e9a03ffdee72e6a963a2082ad866c4a897ef98`
+- 2B: verifiziert an `01e9a03ffdee72e6a963a2082ad866c4a897ef98`
+
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-28 05:00 | 2B | `01e9a03ffdee72e6a963a2082ad866c4a897ef98` | npm run build + Headless-Screenshots + E2E-Skript | PASS | tsc/Build grün, Wollblitz gefangen, DB-Team 2 | |
 
 ## PROBLEMS/LIMITS
 
@@ -73,5 +76,6 @@ Build und Screenshots am gepushten Stand prüfen.
 
 ## COMMITS
 
-- **`THIS`:** 2B: PENDING_CHECKS
+- **`THIS`:** 2B: VERIFIED
+- **`01e9a03ffdee72e6a963a2082ad866c4a897ef98`:** 2B: PENDING_CHECKS
 - **`7a75b3690dac3b49c744884ad4d9d809eb2e9192`:** 1A: Plan und Template.

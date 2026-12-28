@@ -23,10 +23,10 @@ function heightAndTone(kind: TextureKind, u: number, v: number): [number, number
       return [h, 0.83 + h * 0.22];
     }
     case "rock": {
-      const ridge = 1 - Math.abs(n(6, 1) * 2 - 1);
-      const crack = 1 - Math.abs(n(14, 2) * 2 - 1);
-      const h = clamp(ridge * 0.55 + n(24, 3) * 0.3 + n(96, 4) * 0.15 - Math.pow(crack, 14) * 0.5);
-      return [h, 0.6 + h * 0.55];
+      const big = n(5, 1), mid = n(13, 2);
+      const facet = Math.max(big, mid * 0.85);
+      const h = clamp(facet * 0.6 + n(32, 3) * 0.25 + n(96, 4) * 0.15);
+      return [h, 0.5 + h * 0.65];
     }
     case "dirt": {
       const pebble = Math.max(0, n(28, 1) - 0.55) * 2.6;

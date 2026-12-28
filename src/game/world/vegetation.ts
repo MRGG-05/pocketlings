@@ -82,7 +82,7 @@ function foliageMaterial(tex: THREE.Texture, tint: THREE.Node<"vec3">) {
   m.opacityNode = sample.a;
   m.alphaTest = 0.45;
   m.roughness = 0.8;
-  m.emissiveNode = tint.mul(sample.rgb).mul(0.07).mul(float(1).sub(env.night.mul(0.8)));
+  m.emissiveNode = tint.mul(sample.rgb).mul(0.2).mul(float(1).sub(env.night.mul(0.8)));
   m.positionNode = sway(0.09);
   return m;
 }

@@ -44,37 +44,43 @@
 
 ### CURRENT PART/STEP
 
-**Step:** 3A
+**Step:** 4A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Trainer avatar, tall-grass encounters, original species, the battle module, the battle overlay and the team panel are on the session branch. The remote SHA equals local HEAD, and typegen, tsc and the production build pass on it. Battle rules have no unit tests yet, and browser play was not checked in the sandbox.
+Added the Drizzle `players` table, a validated save API (GET, PUT, DELETE), client save helpers with a browser profile id, loading on start, autosave every 30 seconds, manual save, save after battles, and a new-game action. Remaining proof: commit pushed, remote SHA equals HEAD, typegen, tsc and build pass, and `drizzle-kit push` applies the schema.
 
 ### NEXT STEP
 
-Start 4A: Drizzle `players` table, a save API (GET, PUT, DELETE), client save/load wiring, autosave and a new-game action. Then commit, push, verify and run the checks.
+Push 4A, verify the remote SHA, apply the schema with `npx drizzle-kit push`, run the checks, then write the documentation step.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (3A receipt): Records the verified checkpoint for 3A.
+- **`src/db/schema.ts`** (4A): `players` table with JSON party, box and inventory.
+- **`src/game/saveValidation.ts`** (4A): Server-side validation of save payloads.
+- **`src/app/api/save/route.ts`** (4A): GET, PUT and DELETE handlers for saves.
+- **`src/game/save.ts`** (4A): Client profile id and save helpers.
+- **`src/components/PocketlingsGame.tsx`** (4A): Load on start, autosave, manual save, new game.
+- **`STATE.md`** (4A): Task, recovery point and checks.
 
 #### COMPLETED STEPS
 
 - **1A** (`5948580633b574d2b28f8125d1ae61c8fdbf2061`): Scaffold, three.js dependency and planning state.
 - **2A** (`871d5794645fd8c2bd9133ab937dffcaf46019da`): WebGPU/WebGL renderer, biome terrain, water, props, villages and lighthouse.
 - **2B** (`30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`): Weather, seasons, day/night cycle, environment control panel and graphics settings.
-- **3A** (`f783302554fdfc24b88c575db2deadc94967e9dd`): Trainer, tall-grass encounters, original species, battle, catching and team. Evidence: remote ref equals local HEAD; `tsc --noEmit` exit 0; `npm run build` ok.
+- **3A** (`f783302554fdfc24b88c575db2deadc94967e9dd`): Trainer, tall-grass encounters, original species, battle, catching and team.
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-28T19:09:47Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
-| 2026-12-28T19:09:47Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
-| 2026-12-28T19:09:47Z | 2B | `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
-| 2026-12-28T19:09:47Z | 3A | `f783302554fdfc24b88c575db2deadc94967e9dd` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser play not checked. |
+| 2026-12-28T19:11:34Z | 1A | `5948580633b574d2b28f8125d1ae61c8fdbf2061` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. |
+| 2026-12-28T19:11:34Z | 2A | `871d5794645fd8c2bd9133ab937dffcaf46019da` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:11:34Z | 2B | `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser render not checked. |
+| 2026-12-28T19:11:34Z | 3A | `f783302554fdfc24b88c575db2deadc94967e9dd` | Remote SHA check, `npx next typegen`, `tsc --noEmit`, `npm run build` | PASS | Remote SHA equals local HEAD; tsc exit 0; build ok. Browser play not checked. |
+| 2026-12-28T19:11:34Z | 4A | `THIS` | `tsc --noEmit` before commit; remote SHA check; `drizzle-kit push`; `npx next typegen`; `tsc --noEmit`; `npm run build` on the pushed SHA | PENDING | Run after remote SHA verification. |
 
 ## PROBLEMS/LIMITS
 
@@ -83,10 +89,12 @@ Start 4A: Drizzle `players` table, a save API (GET, PUT, DELETE), client save/lo
 - Terrain grain texture is procedural pixel noise, not a photographic HDRI or PBR texture set yet (see TODO).
 - Wetness is global (terrain roughness and darkening). Per-puddle reflections and god rays are not implemented yet (see TODO).
 - Battle rules are not unit-tested yet; they are checked by typecheck and build only.
+- Saves are keyed by a browser profile id in localStorage. There is no account system yet.
 
 ## COMMITS
 
-- **`THIS`:** 3A receipt: state-only record of the verified checks for `f783302554fdfc24b88c575db2deadc94967e9dd`
+- **`THIS`:** 4A: Drizzle players table, save API, autosave, new game and profile id
+- **`f0ca03a6f3fe3864bec8a452c7de4d02cc5b97b2`:** 3A receipt: state-only record of the verified checks for `f783302554fdfc24b88c575db2deadc94967e9dd`
 - **`f783302554fdfc24b88c575db2deadc94967e9dd`:** 3A: trainer, tall-grass encounters, original species, battle, catching and team
 - **`dda42dd839fb7bbf037d4a27680f49b4ab419662`:** 2B receipt: state-only record of the verified checks for `30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`
 - **`30cf2f27dd5f95c1c00d54f8b954bbb2c84c30f3`:** 2B: weather, seasons, day/night cycle, environment control panel and graphics settings

@@ -24,10 +24,19 @@ import {
   type Pocketling,
 } from "@/game/battle";
 import { ENCOUNTERS } from "@/game/species";
+import { deleteSave, fetchSave, getPlayerId, putSave } from "@/game/save";
 import ControlPanel from "@/components/ControlPanel";
 import BattleOverlay, { Sprite } from "@/components/BattleOverlay";
 
 const VILLAGE = { x: 6, z: 24 };
+const AUTOSAVE_MS = 30000;
+const INITIAL_INVENTORY: Inventory = { pocketBalls: 12, superBalls: 3, potions: 5 };
+
+interface Snapshot {
+  party: Pocketling[];
+  box: Pocketling[];
+  inventory: Inventory;
+}
 
 function starterParty(): Pocketling[] {
   return [makePocketling("sprig", 5, "Sprig"), makePocketling("puddlin", 4, "Puddlin")];
@@ -42,15 +51,46 @@ export default function PocketlingsGame() {
   const [message, setMessage] = useState("");
   const [party, setParty] = useState<Pocketling[]>(starterParty);
   const [box, setBox] = useState<Pocketling[]>([]);
-  const [inventory, setInventory] = useState<Inventory>({ pocketBalls: 12, superBalls: 3, potions: 5 });
+  const [inventory, setInventory] = useState<Inventory>(INITIAL_INVENTORY);
   const [battle, setBattle] = useState<BattleState | null>(null);
   const [showTeam, setShowTeam] = useState(false);
   const [notice, setNotice] = useState("");
+  const [saving, setSaving] = useState(false);
   const partyRef = useRef(party);
+  const snapshotRef = useRef<Snapshot>({ party, box, inventory });
+  const readyRef = useRef(false);
 
   useEffect(() => {
     partyRef.current = party;
   }, [party]);
+
+  useEffect(() => {
+    snapshotRef.current = { party, box, inventory };
+  }, [party, box, inventory]);
+
+  /** Saves the given snapshot (or the latest one) together with the trainer position. */
+  const persist = async (data?: Snapshot, note = "Gespeichert.") => {
+    if (!readyRef.current) return;
+    const snap = data ?? snapshotRef.current;
+    const pos = engineRef.current?.getPlayerPosition() ?? VILLAGE;
+    setSaving(true);
+    try {
+      await putSave(getPlayerId(), {
+        name: "Trainer",
+        pos,
+        party: snap.party,
+        box: snap.box,
+        inventory: snap.inventory,
+      });
+      setNotice(note);
+    } catch (error) {
+      setNotice(`Speichern fehlgeschlagen: ${error instanceof Error ? error.message : "Fehler"}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+  const persistRef = useRef(persist);
+  persistRef.current = persist;
 
   useEffect(() => {
     const container = containerRef.current;
@@ -84,6 +124,22 @@ export default function PocketlingsGame() {
         }
         created.start();
         setStatus("ready");
+
+        // Load the saved game for this browser profile, if there is one.
+        try {
+          const save = await fetchSave(getPlayerId());
+          if (!cancelled && save) {
+            setParty(save.party);
+            setBox(save.box);
+            setInventory(save.inventory);
+            created.teleport(save.pos.x, save.pos.z);
+            setNotice("Spielstand geladen.");
+          }
+        } catch {
+          if (!cancelled) setNotice("Kein Spielstand geladen (Datenbank nicht erreichbar).");
+        } finally {
+          if (!cancelled) readyRef.current = true;
+        }
       } catch (error) {
         if (!cancelled) {
           setStatus("error");
@@ -92,8 +148,13 @@ export default function PocketlingsGame() {
       }
     })();
 
+    const timer = window.setInterval(() => {
+      void persistRef.current(undefined, "Automatisch gespeichert.");
+    }, AUTOSAVE_MS);
+
     return () => {
       cancelled = true;
+      window.clearInterval(timer);
       engineRef.current?.dispose();
       engineRef.current = null;
     };
@@ -120,29 +181,48 @@ export default function PocketlingsGame() {
   const finishBattle = () => {
     if (!battle) return;
     let nextParty = battle.party;
+    let nextBox = snapshotRef.current.box;
+    let note = "Kampf beendet.";
     if (battle.result === "lost") {
       nextParty = healParty(nextParty);
       engineRef.current?.teleport(VILLAGE.x, VILLAGE.z);
-      setNotice("Dein Team wurde in Brightmeadow geheilt.");
+      note = "Dein Team wurde in Brightmeadow geheilt.";
     }
     if (battle.result === "caught" && battle.caught) {
       const caught = battle.caught;
       if (nextParty.length < MAX_PARTY) {
         nextParty = [...nextParty, caught];
-        setNotice(`${caught.name} ist deinem Team beigetreten.`);
+        note = `${caught.name} ist deinem Team beigetreten.`;
       } else {
-        setBox((b) => [...b, caught]);
-        setNotice(`${caught.name} wurde in der Box abgelegt.`);
+        nextBox = [...nextBox, caught];
+        setBox(nextBox);
+        note = `${caught.name} wurde in der Box abgelegt.`;
       }
     }
     setParty(nextParty);
     setBattle(null);
     engineRef.current?.setPaused(false);
+    void persist({ party: nextParty, box: nextBox, inventory: snapshotRef.current.inventory }, note);
   };
 
   const healNow = () => {
     setParty((p) => healParty(p));
     setNotice("Dein Team ist wieder fit.");
+  };
+
+  const newGame = async () => {
+    if (!window.confirm("Wirklich ein neues Spiel starten? Der gespeicherte Stand wird gelöscht.")) return;
+    setParty(starterParty());
+    setBox([]);
+    setInventory(INITIAL_INVENTORY);
+    setBattle(null);
+    engineRef.current?.teleport(VILLAGE.x, VILLAGE.z);
+    try {
+      await deleteSave(getPlayerId());
+      setNotice("Neues Spiel gestartet.");
+    } catch {
+      setNotice("Neues Spiel lokal gestartet; Datenbank nicht erreichbar.");
+    }
   };
 
   const seasonLabel = hud ? SEASON_LABELS[hud.season as Season] : "";
@@ -166,13 +246,21 @@ export default function PocketlingsGame() {
           <div className="rounded-2xl bg-slate-900/85 px-3 py-2 text-xs font-semibold text-white shadow-lg">
             Renderer: {hud?.backend ?? "…"}
           </div>
-          <div className="pointer-events-auto flex gap-2">
+          <div className="pointer-events-auto flex flex-wrap justify-end gap-2">
             <button
               type="button"
               onClick={() => setShowTeam((v) => !v)}
               className="rounded-xl bg-white/95 px-3 py-2 text-sm font-bold text-slate-900 shadow ring-1 ring-slate-900/10 hover:bg-white"
             >
               Team ({party.length}/{MAX_PARTY})
+            </button>
+            <button
+              type="button"
+              disabled={status !== "ready" || saving}
+              onClick={() => void persist(undefined, "Spielstand gespeichert.")}
+              className="rounded-xl bg-white/95 px-3 py-2 text-sm font-bold text-slate-900 shadow ring-1 ring-slate-900/10 hover:bg-white disabled:opacity-50"
+            >
+              {saving ? "Speichert…" : "Speichern"}
             </button>
             {hud?.nearHeal && (
               <button
@@ -187,7 +275,7 @@ export default function PocketlingsGame() {
         </div>
       </header>
 
-      <footer className="pointer-events-none absolute bottom-4 left-4 z-10 rounded-xl bg-white/85 px-3 py-2 text-xs font-semibold text-slate-800 shadow">
+      <footer className="pointer-events-none absolute bottom-4 left-4 z-10 max-w-[calc(100%-2rem)] rounded-xl bg-white/85 px-3 py-2 text-xs font-semibold text-slate-800 shadow">
         WASD bewegen · Ziehen: Kamera drehen · Mausrad: Zoom · Hohes Gras: wilde Pocketlings
         <span className="ml-2 font-black">
           Bälle {inventory.pocketBalls} · Superbälle {inventory.superBalls} · Tränke {inventory.potions} · Box {box.length}
@@ -218,6 +306,13 @@ export default function PocketlingsGame() {
               </li>
             ))}
           </ul>
+          <button
+            type="button"
+            onClick={() => void newGame()}
+            className="mt-3 w-full rounded-xl bg-rose-50 px-3 py-2 text-xs font-bold text-rose-700 ring-1 ring-rose-200 hover:bg-rose-100"
+          >
+            Neues Spiel starten
+          </button>
         </aside>
       )}
 

@@ -7,95 +7,88 @@ Part of the Skill: arena-wa-state
 
 **Base Branch:** `arena_dev` at `25259570d56b018b007057fef2f1cb4a278e106c`
 
-**Session Branch:** `arena_dev` (ausdrücklich vom Nutzer vorgegeben; weicht von der Skill-Regel ab, einen eigenen Branch anzulegen)
+**Session Branch:** `arena_dev_Claude9E` (vom Nutzer vorgegeben; kein Branch vorher vorhanden, daher neuer Start)
 
-**Last Successful Commit:** `THIS` (Übergabe-Commit: Projektstand + Doku)
+**Last Successful Commit:** `none`
 
-**Remote:** `origin`
+**Remote:** `origin` (Credential-frei gespeichert; Token nur beim Push per URL)
 
-**Pull Request:** Keiner geöffnet. Zielbranch ist `arena_dev`.
+**Pull Request:** Keiner geöffnet. Kein Merge erlaubt.
 
 ## TASK DESCRIPTION
 
 **Session Number:** 1
 
-**Goal:** Vollständiges Bug-Audit des extrahierten Next.js-Spiels „Pocketlings“; danach Übergabe an den nächsten Agenten.
+**Goal:** Pocketlings-Spiel (Next.js + three.js, Pokémon-Stil) weiterentwickeln: zuerst den Basisstand reparieren (Build muss grün sein, Speichern darf nicht hart crashen), danach die offene Liste aus `HANDOFF.md` abarbeiten und die Doku nach Auftrag pflegen.
 
-**Scope and exclusions:** Nur lesen und prüfen, keine Code-Änderungen während des Audits. Paralleles Vite-Projekt `/home/mrgg/projekte/neue/pocketlings` nicht anfassen. Performance-Arbeit nicht fortsetzen (vom Nutzer abgelehnt).
+**Scope and exclusions:** Keine Änderungen am Base-Branch. Kein Merge ohne Freigabe. Keine Token in Dateien.
 
-**Acceptance criteria:** Auditbericht mit Rangfolge (Muss / Sollte / Nice to have), jede Datei gelesen oder bewusst ausgelassen, Befunde mit Datei/Zeile, Lösung und Risiko. Doku (HANDOFF.md, STATE.md, README.md) geschrieben, Stand auf `arena_dev` gepusht und Remote-SHA geprüft.
+**Acceptance criteria:**
+- `npm run typecheck` grün
+- `npm run lint` grün (0 Fehler)
+- `npm run build` grün
+- Ohne `DATABASE_URL` startet das Spiel und meldet „nur lokal“ statt 500
+- Gelöschter Spielstand kommt nicht zurück; Sicherungen pro Platz
 
-**Required checks:** `npm run typecheck`, `npm run lint`, `curl /api/health`, `curl /api/saves`, manuelles Spielen im Browser.
+**Required checks:** `npm run typecheck`, `npm run lint`, `npm run build`, Start-Check des Dev-Servers (`curl /api/health`).
 
 ## TODO PROGRESS LIST
 
-1. [x] *Part 0: Audit und Übergabe*
-   - [x] *0A: Code lesen, Lint/Typecheck/API prüfen, Befunde sammeln*
-   - [x] *0B: Übergabe-Doku schreiben und auf arena_dev pushen*
-2. [ ] *Part 1: Muss-Fehler Speichern (HANDOFF.md 1–4)*
-   - [ ] *1A: Server-Speicherung reparieren oder Datenbank optional machen*
-   - [ ] *1B: Löschen entfernt lokale Sicherung; „Weiterspielen“-Knopf aktualisiert sich*
-   - [ ] *1C: Sicherung pro Spielplatz; „Weiterspielen“ wählt neuesten Stand*
+1. [ ] *Part 0: Basis*
+   - [ ] *0A: Repo ins Root, Baseline-Checks (typecheck grün, lint rot, build rot)*
+2. [ ] *Part 1: Build und Speichern (HANDOFF Fund 1–4)*
+   - [ ] *1A: Datenbank optional machen; Build grün; API-Antwort 503 mit klarer Meldung*
+   - [ ] *1B: Löschen entfernt auch die lokale Sicherung; „Weiterspielen“ aktualisiert sich*
+   - [ ] *1C: Sicherung pro Spielplatz; „Weiterspielen“ wählt den neuesten Stand*
    - [ ] *1D: Sicherung beim Laden prüfen (parseSaveData)*
-3. [ ] *Part 2: Sollte-Fehler (HANDOFF.md 5–11)*
-   - [ ] *2A: Save-Validierung verschärfen*
-   - [ ] *2B: keepalive/64-KB-Problem beim Hochladen*
-   - [ ] *2C: Slot-Race im Neues-Spiel-Dialog*
-   - [ ] *2D: Lint grün bekommen (5 Fehler, 12 Warnungen)*
-   - [ ] *2E: Kampf: Gegner-PP, Fluchtchance, doppelter Siegel-Ton*
-   - [ ] *2F: Touch-Joystick beim Abbauen zurücksetzen*
-   - [ ] *2G: refreshSaves behält Liste bei Fehler*
-4. [ ] *Part 3: Nice to have und Abschluss (HANDOFF.md 12–19)*
-   - [ ] *3A: Quest-Texte, NPC-Marker, Modal/Escape, Audio, Grafik-Regler, keyart.jpg*
-   - [ ] *3B: npm run lint und npm run build grün; HANDOFF.md und STATE.md aktualisieren*
+3. [ ] *Part 2: Lint (HANDOFF Fund 8)*
+   - [ ] *2A: 5 Fehler `react-hooks/set-state-in-effect` beheben*
+   - [ ] *2B: 12 ungenutzte eslint-disable-Kommentare entfernen*
+4. [ ] *Part 3: Dokumentation*
+   - [ ] *3A: HANDOFF.md, README.md, CLAUDE.md, DESIGN.md, TODO.md aktualisieren*
+   - [ ] *3B: Abschluss-Checks und Remote-SHA-Prüfung*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 0B
+**Step:** 0A
 
-**Status:** `FINAL_REVIEW`
+**Status:** `PENDING_CHECKS`
 
-Audit abgeschlossen, Doku geschrieben, Stand auf `arena_dev` gepusht. Kein Fehler repariert.
+Repo ins Root übernommen (Vorlage-Dateien ersetzt, `STATE.md` des Base-Audits nach `docs/state-archive/` archiviert). Baseline gemessen, siehe CHECKS.
 
 ### NEXT STEP
 
-`HANDOFF.md` Punkt 1: `DATABASE_URL` setzen oder Datenbank optional machen, danach Fund 2 (Löschen/Backup).
+Commit `0A`, Push nach `arena_dev_Claude9E`, Remote-SHA prüfen. Danach Step 1A: `src/db/index.ts` lazy machen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`HANDOFF.md`** (0B): Vollständige Übergabe mit allen 19 Audit-Funden, Aufbau, Prüfstand, nächsten Schritten.
-- **`STATE.md`** (0B): Fortschritt und Wiederaufnahme im Format der Skill `arena-wa-state`.
-- **`README.md`** (0B): Projektbeschreibung, Start, Datenbank, Steuerung.
-- **`src/`** (0A): Geprüfter Spielcode, unverändert.
+- **`STATE.md`** (0A): Live-Zustand dieses Tasks.
+- **`docs/state-archive/STATE-audit-arena_dev.md`** (0A): Archivierter Audit-Stand der Base (unverändert).
+- Projektdateien aus `arena_dev` (0A): unverändert übernommen.
 
 #### COMPLETED STEPS
 
-- 0A: Audit durchgeführt; Befunde in `HANDOFF.md` Abschnitt 5.
-- 0B: Übergabe-Doku geschrieben und gepusht.
+- Keine (0A wartet auf Push-Verifikation).
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 | 0A | `THIS` | `npm run typecheck` | PASS | Keine Fehler. |
-| 2026-12-31 | 0A | `THIS` | `npm run lint` | FAIL | 5 Fehler `react-hooks/set-state-in-effect`, 12 Warnungen unnötige eslint-disable-Kommentare. |
-| 2026-12-31 | 0A | `THIS` | `curl /api/health`, `/api/saves?owner=…` | FAIL | Beide 500, weil `DATABASE_URL` fehlt; Dev-Log: `Error: DATABASE_URL is required`. |
-| 2026-12-31 | 0A | `THIS` | Manuelles Spielen im Browser | PASS | Start, Laufen, Klick-zum-Laufen, Aussehen, Menüs funktionieren; Speichern nur lokal. |
-| 2026-12-31 | 0B | `THIS` | Push `arena_dev` + `git ls-remote` | PASS | Remote-SHA = lokaler HEAD nach Push. |
+| 2026-12-31 | 0A | `THIS` | `npm run typecheck` | PASS | `tsc --noEmit` ohne Fehler. |
+| 2026-12-31 | 0A | `THIS` | `npm run lint` | FAIL | 5 Fehler, 12 Warnungen (`set-state-in-effect`, ungenutzte eslint-disable). |
+| 2026-12-31 | 0A | `THIS` | `npm run build` | FAIL | `Error: DATABASE_URL is required` beim Sammeln der Seitendaten von `/api/health` (`src/db/index.ts:7`). |
 
 ## PROBLEMS/LIMITS
 
-- Keine Datenbank vorhanden → Server-Speicherung nicht live getestet.
-- `next build` nicht ausgeführt (Dev-Server lief auf demselben `.next`).
-- Echte Handys/Touch und lange Sitzungen nicht getestet.
-- Reine Grafikdateien nur überflogen (siehe `HANDOFF.md` Abschnitt 6).
-- GitHub-Token wurde im Chat geteilt; nicht im Repo. Erneuern empfohlen.
+- Build bricht ab, weil die Datenbank beim Import Pflicht ist (Ursache für Step 1A). Reproduktion: `npm run build` ohne `.env.local`.
+- Kein PostgreSQL in der Sandbox; Server-Speicherung nicht live testbar, nur der Fallback.
+- Der Auftrag „Pocketings im Pokémon-Stil“ ist im Base-Stand größtenteils vorhanden (Biome, Dörfer, Leuchtturm, Wetter, Jahreszeiten, Grafik-Presets). Lücken werden in `TODO.md` dokumentiert.
 
 ## COMMITS
 
-- **`THIS`:** 0B: Übergabe-Doku (HANDOFF, STATE, README) und Projektstand auf arena_dev.
-- **`2525957`:** Basis: Add files via upload (README, .gitignore, skills/arena-wa-state).
+- **`THIS`:** 0A: Repo ins Root, Task-Start, Archiv des Base-Audits.
+- **`25259570d56b018b007057fef2f1cb4a278e106c`:** Base `arena_dev`.

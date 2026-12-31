@@ -1,3 +1,4 @@
+import { MOVES } from "@/game/data/moves";
 import { SPECIES } from "@/game/data/species";
 import type { CreatureInstance, SaveData } from "@/game/types";
 
@@ -5,6 +6,9 @@ export const isOwnerToken = (value: unknown): value is string => typeof value ==
 
 export const isUuid = (value: unknown): value is string =>
   typeof value === "string" && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value);
+
+// Unknown values would crash the status badges in the UI.
+const STATUSES = ["burn", "paralyze", "sleep", "freeze"];
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isFiniteNumber = (v: unknown) => typeof v === "number" && Number.isFinite(v);
@@ -22,7 +26,9 @@ function isCreature(v: unknown): v is CreatureInstance {
     isFiniteNumber(v.hp) &&
     isFiniteNumber(v.xp) &&
     Array.isArray(v.moves) &&
-    v.moves.length <= 4
+    v.moves.length <= 4 &&
+    v.moves.every((m) => isObject(m) && typeof m.id === "string" && Object.hasOwn(MOVES, m.id) && isFiniteNumber(m.pp)) &&
+    (v.status == null || STATUSES.includes(v.status as string))
   );
 }
 

@@ -47,20 +47,24 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2G
+**Step:** 2J
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-2G geprüft: Abendrot, Regen mit Pfützen und Regenbogen im Headless-Browser sichtbar. Als Nächstes 2J.
+2J: eine Sicherung pro Platz, Server- und Gerätestände werden zusammengeführt, Löschen entfernt beides, Stände werden vor dem Laden geprüft. Noch offen: Prüfung auf dem gepushten Stand.
 
 ### NEXT STEP
 
-Issues prüfen (`AN:AGENT 05`, Account `MRGG-05`). Dann 2J: `HANDOFF.md` Funde 2–4 (Löschen, ein Backup pro Platz, Backup prüfen). Danach 2H, dann 2I.
+Auf dem gepushten 2J-Commit: `npm test`, `npm run typecheck`, `npm run build`, `npm run lint`. Danach Issues prüfen, dann 2H und 2I.
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`src/game/core/saves.ts`** (2J): Sicherung pro Platz, Migration der alten Sicherung, kaputte Stände beiseitelegen, Zusammenführen mit dem Server.
+- **`src/game/core/engine.ts, src/components/ui/screens.tsx`** (2J): Weiterspielen und Löschen pro Platz; Liste bleibt ohne Server erhalten.
+- **`src/lib/save-validation.ts`** (2J): Unbekannte Attacken und Zustände ablehnen.
+- **`tests/saves.test.ts, package.json`** (2J): `npm test` mit 7 Tests.
 - **`src/game/world/sky-effects.ts`** (2G): Neu: Wolkenschatten, Milchstraße, Sternschnuppen, Polarlicht, Regenbogen, Lichtmuster.
 - **`src/game/world/sky.ts, environment.ts, uniforms.ts`** (2G): Abendrot, Sonne, Wolkenfarben, neue Werte.
 - **`src/game/world/water.ts, terrain.ts`** (2G): Sonnenglitzern, Lichtmuster, spiegelnde Pfützen.
@@ -86,6 +90,7 @@ Issues prüfen (`AN:AGENT 05`, Account `MRGG-05`). Dann 2J: `HANDOFF.md` Funde 2
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 06:36 | 2J | `THIS` | `npm test`, `npm run typecheck`, `npm run build`, `npm run lint` | PENDING | Nach dem Push prüfen. |
 | 2026-12-31 06:19 | 2G | `c656adb` | Screenshots Abendrot, Regen, Regenbogen (Headless, WebGL2) | PASS | Himmel, Pfützen und Regenbogen sichtbar. |
 | 2026-12-31 06:09 | 2G | `c656adb` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 06:09 | 2G | `c656adb` | `npm run build` | PASS | Next.js und `dist/index.html` (1,6 MB) gebaut. |
@@ -125,7 +130,8 @@ Issues prüfen (`AN:AGENT 05`, Account `MRGG-05`). Dann 2J: `HANDOFF.md` Funde 2
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2G (nur `STATE.md`).
+- **`THIS`:** 2J: Speicher-Fehler 2–4 behoben, Tests.
+- **`c52418b`:** Beleg 2G (nur `STATE.md`).
 - **`c656adb`:** 2G: Licht, Himmel, Wasser.
 - **`895b4f8`:** Beleg 2F (nur `STATE.md`).
 - **`fe2b2e3`:** 2F: 12 neue Pocketlings und schönere Darstellung aller Pocketlings

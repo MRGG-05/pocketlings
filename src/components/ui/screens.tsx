@@ -58,14 +58,7 @@ export function TitleScreen() {
   const saves = useUI((s) => s.saves);
   const overlay = useUI((s) => s.overlay);
   const backend = useUI((s) => s.backend);
-  const [hasBackup, setHasBackup] = useState(false);
-  useEffect(() => {
-    try {
-      setHasBackup(!!localStorage.getItem("pocketlings.backup.v1"));
-    } catch {
-      setHasBackup(false);
-    }
-  }, []);
+  // Server slots and backups on this device, newest first.
   const latest = saves[0];
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between py-[5vh]">
@@ -76,17 +69,15 @@ export function TitleScreen() {
       </div>
       {!overlay && (
         <div className="pointer-events-auto flex w-[min(340px,86vw)] flex-col gap-3 pop-in">
-          {(latest || hasBackup) && (
+          {latest && (
             <button type="button" className="btn btn-primary btn-big" onClick={() => void engine?.continueGame()}>
               ▶ Weiterspielen
-              {latest && (
-                <span className="block text-xs font-bold opacity-85">
-                  {latest.playerName} · {latest.dexCaught} Arten · {latest.badges}/4 Siegel
-                </span>
-              )}
+              <span className="block text-xs font-bold opacity-85">
+                {latest.playerName} · {latest.dexCaught} Arten · {latest.badges}/4 Siegel
+              </span>
             </button>
           )}
-          <button type="button" className={`btn btn-big ${latest || hasBackup ? "" : "btn-primary"}`} onClick={() => engine?.openOverlay("newgame")}>
+          <button type="button" className={`btn btn-big ${latest ? "" : "btn-primary"}`} onClick={() => engine?.openOverlay("newgame")}>
             ✨ Neues Abenteuer
           </button>
           {saves.length > 0 && (

@@ -7,6 +7,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "esbuild tests/saves.test.ts --bundle --platform=node --format=esm --alias:@=./src --log-level=warning --outfile=node_modules/.cache/tests/saves.test.mjs && node --test node_modules/.cache/tests/saves.test.mjs",
     "build:preview": "vite build --config preview/vite.config.mts"
   },
   "dependencies": {

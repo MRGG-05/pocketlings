@@ -12,7 +12,7 @@ import { Player, turnTowards } from "../entities/player";
 import { Wildlife, type SpawnContext, type Wild } from "../entities/wildlife";
 import { Battle, type BattleAction } from "../logic/battle";
 import { createCreature, evolve, gainXp, healFull, maxHp, pendingEvolution } from "../logic/creatures";
-import type { Appearance, CreatureInstance, SaveData, Season, WeatherId } from "../types";
+import type { Appearance, CreatureInstance, SaveData, SaveSummary, Season, WeatherId } from "../types";
 import { SEASON_NAMES } from "../world/environment";
 import { coastDistance, locationName, LOCATIONS } from "../world/layout";
 import type { SignPost } from "../world/structures";
@@ -22,7 +22,20 @@ import { Input } from "./input";
 import { renderWorldMap } from "./map";
 import { Portraits } from "./portraits";
 import { PostFx } from "./postfx";
-import { fetchSave, listSaves, putSave, readBackup, removeSave, writeBackup } from "./saves";
+import {
+  fetchSave,
+  listSaves,
+  localWins,
+  markSynced,
+  mergeSaves,
+  putSave,
+  readBackup,
+  readBackups,
+  removeBackup,
+  removeSave,
+  writeBackup,
+} from "./saves";
+import { parseSaveData } from "@/lib/save-validation";
 import { autoPreset, applyPreset, loadSettings, saveSettings, type GameSettings } from "./settings";
 import { store, toast, type MenuTab, type Overlay } from "./store";
 import { creatureView } from "./views";
@@ -99,6 +112,8 @@ export class Engine {
   private mode: Mode = "title";
   private save: SaveData | null = null;
   private slot = 1;
+  /** Last successfully loaded server list (kept when the server is unreachable). */
+  private serverSaves: SaveSummary[] = [];
   private dialog: DialogSession | null = null;
   private session: BattleSession | null = null;
   private interaction: Interaction | null = null;
@@ -801,12 +816,17 @@ export class Engine {
   // Game lifecycle
   // ---------------------------------------------------------------------------
 
+  /** Server slots merged with the backups on this device, so the list never empties offline. */
   async refreshSaves() {
+    const { backups, broken } = readBackups();
+    if (broken.length) toast(`Beschädigte Sicherung (${broken.join(", ")}) wurde beiseitegelegt.`, "warn", 9000);
+    store.set({ saves: mergeSaves(this.serverSaves, backups) });
     try {
-      store.set({ saves: await listSaves() });
+      this.serverSaves = await listSaves();
     } catch {
-      store.set({ saves: [] });
+      // Server unreachable: keep the previous list; local saves stay available.
     }
+    store.set({ saves: mergeSaves(this.serverSaves, readBackups().backups) });
   }
 
   openOverlay(overlay: Overlay) {
@@ -884,29 +904,26 @@ export class Engine {
   async continueGame(id?: string) {
     this.audio.unlock();
     this.audio.play("confirm");
-    let data: SaveData | null = null;
-    let slot = 1;
-    const backup = readBackup();
-    try {
-      const target = id ?? store.get().saves[0]?.id;
-      if (target) {
-        const loaded = await fetchSave(target);
-        data = loaded.data;
-        slot = loaded.slot;
-        // The local backup wins if it is newer for the same slot.
-        if (backup && backup.slot === slot && backup.data.playSeconds > data.playSeconds && backup.data.playerName === data.playerName) {
-          data = backup.data;
-        }
-      }
-    } catch {
-      toast("Server nicht erreichbar – lade lokale Sicherung.", "warn");
-    }
-    if (!data && backup) {
-      data = backup.data;
-      slot = backup.slot;
-    }
-    if (!data) {
+    const saves = store.get().saves;
+    const entry = id ? saves.find((e) => e.id === id) : saves[0];
+    if (!entry) {
       toast("Kein Spielstand gefunden.", "warn");
+      return;
+    }
+    const slot = entry.slot;
+    const backup = readBackup(slot);
+    const server = this.serverSaves.find((e) => e.slot === slot);
+    let data: SaveData | null = null;
+    if (server && !(backup && localWins(server, backup))) {
+      try {
+        data = parseSaveData((await fetchSave(server.id)).data);
+      } catch {
+        if (backup) toast("Server nicht erreichbar – lade lokale Sicherung.", "warn");
+      }
+    }
+    data ??= backup?.data ?? null;
+    if (!data) {
+      toast("Spielstand konnte nicht geladen werden.", "warn");
       return;
     }
     await this.fade(true);
@@ -918,12 +935,21 @@ export class Engine {
     toast(`Willkommen zurück, ${data.playerName}!`, "good");
   }
 
+  /** Removes a slot on the server and on this device. */
   async deleteSaveSlot(id: string) {
-    try {
-      await removeSave(id);
-    } catch {
-      toast("Löschen fehlgeschlagen.", "warn");
+    const entry = store.get().saves.find((e) => e.id === id);
+    if (!entry) return;
+    const server = this.serverSaves.find((e) => e.slot === entry.slot);
+    if (server) {
+      try {
+        await removeSave(server.id);
+      } catch {
+        toast("Löschen fehlgeschlagen – Server nicht erreichbar.", "warn");
+        return;
+      }
+      this.serverSaves = this.serverSaves.filter((e) => e.slot !== entry.slot);
     }
+    removeBackup(entry.slot);
     await this.refreshSaves();
   }
 
@@ -942,10 +968,12 @@ export class Engine {
     if (!this.save || this.mode === "title") return;
     this.autosaveTimer = 0;
     const data = this.serialize();
-    writeBackup(this.slot, data);
+    const slot = this.slot;
+    const savedAt = writeBackup(slot, data);
     store.set({ saveStatus: "Speichere …" });
     try {
-      await putSave(this.slot, data);
+      await putSave(slot, data);
+      if (savedAt) markSynced(slot, savedAt);
       store.set({ saveStatus: `Gespeichert um ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}` });
       if (manual) {
         toast("💾 Spielstand gespeichert!", "good");

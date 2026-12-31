@@ -32,6 +32,15 @@ Part of the Skill: arena-wa-state
 
 **Required checks:** `npm run typecheck`, `npm run lint`, `npm run build`, Start-Check (`next start`, `/api/health`, `/api/saves`, `/`), manueller Browser-Test (in dieser Sandbox nicht möglich, siehe PROBLEMS).
 
+## KOMMUNIKATION (verbindlich)
+
+- Anfragen und Anweisungen laufen ausschließlich über **GitHub Issues** (`MRGG-05/pocketlings`). Abschnitte wie „Neue Anweisungen vom User“ in STATE-Dateien gibt es nicht mehr.
+- Nur Aufträge vom Account **MRGG-05** werden angenommen.
+- Jedes eigene Issue hat mindestens die Labels **`VON: CLAUDE9E`** und **`AN: USER`** bzw. **`AN: AGENT 05`** / **`AN: GEMINI_7C`**.
+- Nur auf Issues antworten, die mit **`für agent Claude9E`** (oder `AN: CLAUDE9E`) markiert sind.
+- Issues regelmäßig prüfen (zu Beginn jeder Session und nach jedem Abschluss).
+- Stand: Issue #4 (`für agent Claude9E`, von MRGG-05) bearbeitet. Antwort als Issue #5 (`VON: CLAUDE9E`, `AN: USER`). Issues #2 und #3 sind für Agent 05 und werden nicht beantwortet.
+
 ## TODO PROGRESS LIST
 
 1. [x] *Part 0: Basis*

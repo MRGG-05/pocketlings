@@ -52,7 +52,7 @@ Part of the Skill: arena-wa-state
 
 ### NEXT STEP
 
-User entscheidet, welcher Branch das Aussehen der Pocketlings umsetzt (Issue #7). Unabhängig davon: HANDOFF.md, CLAUDE.md, TODO.md schreiben.
+Neues Aussehen der 26 Pocketlings (Issues #4, #8, #10), sobald der User im Chat startet. Danach bzw. unabhängig: HANDOFF.md, CLAUDE.md, TODO.md schreiben.
 
 ### LAST CHANGES
 
@@ -74,14 +74,14 @@ User entscheidet, welcher Branch das Aussehen der Pocketlings umsetzt (Issue #7)
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 | 3B | `THIS` | `npm run typecheck`, `lint`, `build` | PASS | Keine Fehler; dist/index.html 1,9 MB. |
+| 2026-12-31 | 3B | `3728604` | `npm run typecheck`, `lint`, `build` | PASS | Keine Fehler; dist/index.html 1,9 MB. |
 | 2026-12-31 | 2A | `88bdf04` | Headless-Speichertest | PASS | 5/5, 0 API-Anfragen, 0 Fehler. |
 | 2026-12-31 | 2B | `88bdf04` | `npm run lint && npm run typecheck && npm run build` | PASS | 0 Probleme. |
 | 2026-12-31 | 1A | `8e1b66a` | Build + Screenshots | PASS | 8 Regionen gerendert. |
 
 ## PROBLEMS/LIMITS
 
-- Zwei Agenten nutzen die ID Claude9E (`arena_dev_Claude9E`, `_2`). Priorität (Issues #5, #6, #7): Speichern, dann Aussehen, dann neue Arten.
+- Zwei Agenten nutzen die ID Claude9E (`arena_dev_Claude9E`, `_2`). Priorität laut User-Issue #8: alles gleich (neue Grafik, neues Aussehen der Pocketlings, detailreichere Map), nur Aufträge für Claude9E. Arbeits-Reihenfolge laut #10: Aussehen, mehr Pocketlings, Map, Grafik. #9 weicht ab (Speichern zuerst); vom User nicht bestätigt. Ersetzt die Reihenfolge aus #6/#7.
 - `HANDOFF.md` ist veraltet (Stand Audit); `CLAUDE.md` und `TODO.md` fehlen, README verlinkt sie bereits.
 - Sandbox-Reset am 31.12.: `.git` verloren und aus dem Remote wiederhergestellt; Arbeitsdateien blieben erhalten.
 - `arena_dev_Claude9E` gehört einem parallel laufenden Agenten; nicht überschreiben.
@@ -90,7 +90,8 @@ User entscheidet, welcher Branch das Aussehen der Pocketlings umsetzt (Issue #7)
 
 ## COMMITS
 
-- **`THIS`:** 3B: Donner, Jahreszeiten, README, DESIGN.
+- **`THIS`:** 3B: nur STATE, Priorität aus #8/#10 nachgetragen.
+- **`3728604`:** 3B: Donner, Jahreszeiten, README, DESIGN.
 - **`3c168af`:** 3A/3B: Gegenlicht, Laub, Regenregionen, Feindetails, Titelbild.
 - **`88bdf04`:** 2A/2B/3A: Speichern repariert, Audit-Fixes, Grafik-Korrekturen.
 - **`8e1b66a`:** 1A: Vite-Standalone-Build, STATE Session 2.

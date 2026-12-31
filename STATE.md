@@ -51,7 +51,7 @@ Part of the Skill: arena-wa-state
 
 **Status:** `PENDING_CHECKS`
 
-2I: `npm run build:play` erzeugt `play/pocketlings.html`; per Doppelklick-Datei komplett durchgespielt. Noch offen: Prüfung auf dem gepushten Stand.
+2I: Auf `8ea6c26` war die Datei nicht reproduzierbar (Tailwind durchsuchte `play/` mit). Korrektur: nur `src/` durchsuchen. Prüfung auf dem neuen Commit offen.
 
 ### NEXT STEP
 
@@ -61,6 +61,7 @@ Auf dem 2I-Commit prüfen (Build, Datei identisch, Tests). Dann 2H: Doku, Screen
 
 #### FILES
 
+- **`src/app/globals.css`** (2I): Tailwind durchsucht nur `src/`.
 - **`play/pocketlings.html`** (2I): Spielbare Einzeldatei (Issue #3).
 - **`package.json`** (2I): `npm run build:play`.
 - **`src/game/core/saves.ts`** (2J): Sicherung pro Platz, Migration der alten Sicherung, kaputte Stände beiseitelegen, Zusammenführen mit dem Server.
@@ -93,7 +94,8 @@ Auf dem 2I-Commit prüfen (Build, Datei identisch, Tests). Dann 2H: Doku, Screen
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 07:06 | 2I | `THIS` | `npm run build:play` vergleichen, `npm test`, `npm run typecheck`, `npm run build` | PENDING | Nach dem Push prüfen. |
+| 2026-12-31 07:10 | 2I | `THIS` | `npm run build` + `cmp` mit `play/pocketlings.html`, `npm test`, `npm run typecheck` | PENDING | Nach dem Push prüfen. |
+| 2026-12-31 07:07 | 2I | `8ea6c26` | `npm run build` + `cmp dist/index.html play/pocketlings.html` | FAIL | Frischer Bau weicht ab: Tailwind las die eingecheckte Spieldatei mit. |
 | 2026-12-31 06:36 | 2J | `7acf82e` | `npm test` | PASS | 7 von 7 Tests. |
 | 2026-12-31 06:36 | 2J | `7acf82e` | `npm run typecheck`, `npm run build` | PASS | Ohne Fehler. |
 | 2026-12-31 06:36 | 2J | `7acf82e` | `npm run lint` | PASS | 4 Fehler, 12 Warnungen (besser als Ausgangsstand). |
@@ -138,7 +140,8 @@ Auf dem 2I-Commit prüfen (Build, Datei identisch, Tests). Dann 2H: Doku, Screen
 
 ## COMMITS
 
-- **`THIS`:** 2I: Spielbare Einzeldatei.
+- **`THIS`:** 2I: Korrektur, reproduzierbarer Bau.
+- **`8ea6c26`:** 2I: Spielbare Einzeldatei.
 - **`247b78f`:** Beleg 2J (nur `STATE.md`).
 - **`7acf82e`:** 2J: Speicher-Fehler 2–4 behoben, Tests.
 - **`c52418b`:** Beleg 2G (nur `STATE.md`).

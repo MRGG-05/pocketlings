@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude9E` (vom Nutzer vorgegeben; kein Branch vorher vorhanden, daher neuer Start)
 
-**Last Successful Commit:** `4a4d67ceb2e0516710bb2cc90489d235ab607583` (2A–2B, Remote verifiziert, Lint grün)
+**Last Successful Commit:** `c522b8e7e492bb77b1b1f569c5273248ff92997d` (3A Doku, Remote verifiziert, typecheck/lint/build grün)
 
 **Remote:** `origin` (Credential-frei gespeichert; Token nur beim Push per URL)
 
@@ -44,17 +44,17 @@ Part of the Skill: arena-wa-state
 3. [ ] *Part 2: Lint (HANDOFF Fund 8)*
    - [x] *2A: 4 Fehler `react-hooks/set-state-in-effect` beheben (battle, common, dialog, touch)*
    - [x] *2B: 12 ungenutzte eslint-disable-Kommentare entfernen*
-4. [ ] *Part 3: Dokumentation*
+4. [x] *Part 3: Dokumentation*
    - [x] *3A: HANDOFF.md, README.md, CLAUDE.md, DESIGN.md, TODO.md aktualisieren*
-   - [ ] *3B: Abschluss-Checks und Remote-SHA-Prüfung*
+   - [x] *3B: Abschluss-Checks und Remote-SHA-Prüfung*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 2A + 2B (gebündelt, Lint-Befund)
+**Step:** 3A verifiziert; 3B Abschluss-Checks erledigt
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Lint: 4 Fehler und 12 Warnungen auf 0/0 gebracht (Exit-Code 0). Die Direktiven waren ungenutzt; die Fehler sind über Render-Zustandsanpassung, `useSyncExternalStore` und einen Schlüssel-Vergleich gelöst. Verhalten bleibt gleich.
 
@@ -97,6 +97,9 @@ Commit `2A/2B`, Push, Remote-SHA prüfen, Checks auf dem gepushten SHA wiederhol
 | 2026-12-31 | 1B–1D | `854516d` | Push + `git ls-remote` | PASS | Remote-SHA = lokaler HEAD. |
 | 2026-12-31 | 1B–1D | `854516d` | Manueller Browser-Test: Löschen, Weiterspielen, kaputte Sicherung | BLOCKED | Kein Browser in der Sandbox. Muss von Mensch/Agent mit Browser geprüft werden. |
 | 2026-12-31 | 2A–2B | `4a4d67c` | `npm run lint` | PASS | Exit 0, 0 Fehler, 0 Warnungen. |
+| 2026-12-31 | 3A | `c522b8e` | `npm run typecheck` | PASS | Exit 0. |
+| 2026-12-31 | 3A | `c522b8e` | `npm run lint` | PASS | Exit 0. |
+| 2026-12-31 | 3A | `c522b8e` | `npm run build` | PASS | Exit 0. |
 | 2026-12-31 | 2A–2B | `4a4d67c` | `npm run typecheck` | PASS | Exit 0. |
 | 2026-12-31 | 2A–2B | `4a4d67c` | `npm run build` | PASS | Exit 0. |
 
@@ -109,6 +112,7 @@ Commit `2A/2B`, Push, Remote-SHA prüfen, Checks auf dem gepushten SHA wiederhol
 
 ## COMMITS
 
+- **`c522b8e7e492bb77b1b1f569c5273248ff92997d`:** 3A: Doku aktualisiert, Checks auf diesem SHA grün.
 - **`4a4d67ceb2e0516710bb2cc90489d235ab607583`:** 2A–2B: Lint 0/0 (Hooks-Refactor, ungenutzte Direktiven entfernt).
 - **`854516de2808289cfa8520bda7a174e8c3389329`:** 1B–1D: Sicherung pro Platz, geprüftes Laden, Löschen entfernt Sicherung.
 - **`397fe6b70b570c3fa17ef355357ca3b08bb3ee63`:** 1A-Receipt: STATE verifiziert.

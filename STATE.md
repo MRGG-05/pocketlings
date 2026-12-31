@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `5e71265`
 
 **Remote:** `origin`
 
@@ -33,7 +33,7 @@ Part of the Skill: arena-wa-state
    - [x] *1A: Repo klonen, Branch anlegen, Ausgangszustand prüfen*
 2. [ ] *Part 2: Issue #2 grafik update*
    - [x] *2A: Auftrag aufnehmen und Plan in Issue #2 posten*
-   - [ ] *2B: Vorschau-Build (`dist/index.html`), Datenbank beim Build nicht nötig*
+   - [x] *2B: Vorschau-Build (`dist/index.html`), Datenbank beim Build nicht nötig*
    - [ ] *2C: Open World mit mehr Details*
    - [ ] *2D: Gebäude in 3D verbessern*
    - [ ] *2E: Pocketlings: Aussehen verbessern*
@@ -47,7 +47,7 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 `npm run build` baut jetzt auch ohne Datenbank und erzeugt zusätzlich eine Einzeldatei-Vorschau.
 
@@ -68,14 +68,15 @@ Part of the Skill: arena-wa-state
 
 - 1A: Geklont von `arena_dev` (`d8a166c`), Branch `arena_dev_Claude_05` angelegt.
 - 2A: Plan als Kommentar in Issue #2 (issuecomment-8244286140).
+- 2B: Build ohne Datenbank grün, Vorschau im Headless-Browser gestartet (Titel, Dorf, See, Porträts) (`5e71265`)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 04:40 | 2B | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
-| 2026-12-31 04:40 | 2B | `THIS` | `npm run build` | PENDING | Nach dem Push. |
-| 2026-12-31 04:40 | 2B | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
+| 2026-12-31 04:40 | 2B | `5e71265` | `npm run typecheck` | PASS | Keine Fehler. |
+| 2026-12-31 04:40 | 2B | `5e71265` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
+| 2026-12-31 04:40 | 2B | `5e71265` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
 | 2026-12-31 04:34 | 2A | `f25260a` | GitHub API: Kommentar in Issue #2 | PASS | HTTP 201, Schreibrecht für Issues vorhanden. |
 | 2026-12-31 04:19 | 1A | `d8a166c` | `git push --dry-run origin arena_dev_Claude_05` | PASS | Push-Recht vorhanden. |
 | 2026-12-31 04:18 | 1A | `d8a166c` | `DATABASE_URL=<Platzhalter> npm run build` | PASS | Alle Seiten und API-Routen gebaut. |
@@ -94,7 +95,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** 2B: Vorschau-Build (dist/index.html), Datenbank erst beim Zugriff
+- **`THIS`:** Beleg 2B (nur `STATE.md`).
+- **`5e71265`:** 2B: Vorschau-Build (dist/index.html), Datenbank erst beim Zugriff
 - **`6cc3d11`:** 2A: Auftrag Issue #2 und Issue-Regeln (nur `STATE.md`).
 - **`f25260a`:** 1A: Einrichtung Session Claude_05.
 - **`d8a166c`:** Übergabe-Stand auf `arena_dev` (Audit-Session).

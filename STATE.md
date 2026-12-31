@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `ca7bf91`
+**Last Successful Commit:** `fe2b2e3`
 
 **Remote:** `origin`
 
@@ -36,8 +36,8 @@ Part of the Skill: arena-wa-state
    - [x] *2B: Vorschau-Build (`dist/index.html`), Datenbank beim Build nicht nötig*
    - [x] *2C: Open World mit mehr Details*
    - [x] *2D: Gebäude in 3D verbessern*
-   - [ ] *2E: Pocketlings: Aussehen verbessern*
-   - [ ] *2F: Neue Pocketlings*
+   - [x] *2E: Pocketlings: Aussehen verbessern*
+   - [x] *2F: Neue Pocketlings*
    - [ ] *2G: Licht, Himmel, Wasser*
    - [ ] *2H: Doku, Abschlussprüfung, Antwort in Issue #2*
    - [ ] *2I: Spielbare Einzeldatei `play/pocketlings.html` (Issue #3), am Ende der Runde*
@@ -48,7 +48,7 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2F
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 38 Arten statt 26 (inkl. Entwicklung Quakki zu Quakron), mit Lebensräumen und Attacken; alle Pocketlings mit eingebackenem Licht, Glanzlicht und runderen Formen; buschigere Blütenbüsche.
 
@@ -73,14 +73,16 @@ Part of the Skill: arena-wa-state
 - 2B: Build ohne Datenbank grün, Vorschau im Headless-Browser gestartet (Titel, Dorf, See, Porträts) (`5e71265`)
 - 2C: Screenshots Titel, Wald, See, Wiese, Küste, Nacht ohne Shader-Fehler (`fa30178`)
 - 2D: Screenshots Hof, Pagode, Haus, Arena, Hafenstadt, Karte und HUD ohne Fehler (`ca7bf91`)
+- 2F: Porträt-Übersicht aller 38 Arten und Aufstellung in der Welt ohne Fehler (`fe2b2e3`)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 05:04 | 2F | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
-| 2026-12-31 05:04 | 2F | `THIS` | `npm run build` | PENDING | Nach dem Push. |
-| 2026-12-31 05:04 | 2F | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
+| 2026-12-31 05:04 | 2E | `fe2b2e3` | `npm run typecheck`, `npm run build` | PASS | Im selben Commit geprüft. |
+| 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run typecheck` | PASS | Keine Fehler. |
+| 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
+| 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
 | 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
 | 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
@@ -111,7 +113,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** 2F: 12 neue Pocketlings und schönere Darstellung aller Pocketlings
+- **`THIS`:** Beleg 2F (nur `STATE.md`).
+- **`fe2b2e3`:** 2F: 12 neue Pocketlings und schönere Darstellung aller Pocketlings
 - **`25ebf43`:** Beleg 2D (nur `STATE.md`).
 - **`ca7bf91`:** 2D: Gebäude in 3D: detaillierte Häuser, neue Bauwerke, 3D-Karte
 - **`df2d6c4`:** Beleg 2C (nur `STATE.md`).

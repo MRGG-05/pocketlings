@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `5e71265`
+**Last Successful Commit:** `fa30178`
 
 **Remote:** `origin`
 
@@ -34,7 +34,7 @@ Part of the Skill: arena-wa-state
 2. [ ] *Part 2: Issue #2 grafik update*
    - [x] *2A: Auftrag aufnehmen und Plan in Issue #2 posten*
    - [x] *2B: Vorschau-Build (`dist/index.html`), Datenbank beim Build nicht nötig*
-   - [ ] *2C: Open World mit mehr Details*
+   - [x] *2C: Open World mit mehr Details*
    - [ ] *2D: Gebäude in 3D verbessern*
    - [ ] *2E: Pocketlings: Aussehen verbessern*
    - [ ] *2F: Neue Pocketlings*
@@ -47,7 +47,7 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2C
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seerosen, Muscheln, Kristalle), Schmetterlinge, Vogelschwärme, ferne Inseln, Schneekappen; Baumkronen werden vor der Kamera durchsichtig.
 
@@ -67,14 +67,15 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 - 1A: Geklont von `arena_dev` (`d8a166c`), Branch `arena_dev_Claude_05` angelegt.
 - 2A: Plan als Kommentar in Issue #2 (issuecomment-8244286140).
 - 2B: Build ohne Datenbank grün, Vorschau im Headless-Browser gestartet (Titel, Dorf, See, Porträts) (`5e71265`)
+- 2C: Screenshots Titel, Wald, See, Wiese, Küste, Nacht ohne Shader-Fehler (`fa30178`)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 04:49 | 2C | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
-| 2026-12-31 04:49 | 2C | `THIS` | `npm run build` | PENDING | Nach dem Push. |
-| 2026-12-31 04:49 | 2C | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
+| 2026-12-31 04:49 | 2C | `fa30178` | `npm run typecheck` | PASS | Keine Fehler. |
+| 2026-12-31 04:49 | 2C | `fa30178` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
+| 2026-12-31 04:49 | 2C | `fa30178` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
 | 2026-12-31 04:49 | 2C | `efe55b0` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 04:49 | 2C | `efe55b0` | `npm run build` | PASS | Gebaut. |
 | 2026-12-31 04:49 | 2C | `efe55b0` | `npm run lint` | FAIL | 15 statt 12 Warnungen (ungenutzte eslint-disable-Kommentare). |
@@ -99,7 +100,8 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 
 ## COMMITS
 
-- **`THIS`:** 2C: Lint-Warnungen aus 2C entfernt
+- **`THIS`:** Beleg 2C (nur `STATE.md`).
+- **`fa30178`:** 2C: Lint-Warnungen aus 2C entfernt
 - **`efe55b0`:** 2C: Open World mit mehr Details: 26 Objektarten, Tiere, Inseln, Schneegipfel
 - **`4ba6dec`:** Beleg 2B (nur `STATE.md`).
 - **`5e71265`:** 2B: Vorschau-Build (dist/index.html), Datenbank erst beim Zugriff

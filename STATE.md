@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `fa30178`
+**Last Successful Commit:** `ca7bf91`
 
 **Remote:** `origin`
 
@@ -35,7 +35,7 @@ Part of the Skill: arena-wa-state
    - [x] *2A: Auftrag aufnehmen und Plan in Issue #2 posten*
    - [x] *2B: Vorschau-Build (`dist/index.html`), Datenbank beim Build nicht nötig*
    - [x] *2C: Open World mit mehr Details*
-   - [ ] *2D: Gebäude in 3D verbessern*
+   - [x] *2D: Gebäude in 3D verbessern*
    - [ ] *2E: Pocketlings: Aussehen verbessern*
    - [ ] *2F: Neue Pocketlings*
    - [ ] *2G: Licht, Himmel, Wasser*
@@ -47,7 +47,7 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2D
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; Windmühle mit Feldern und Scheune, Pagode, Siegel-Arenen, Zeltlager, Berghütte, Laternen; Weltkarte mit Höhenrelief, Bäumen und Gebäuden.
 
@@ -71,14 +71,15 @@ Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; W
 - 2A: Plan als Kommentar in Issue #2 (issuecomment-8244286140).
 - 2B: Build ohne Datenbank grün, Vorschau im Headless-Browser gestartet (Titel, Dorf, See, Porträts) (`5e71265`)
 - 2C: Screenshots Titel, Wald, See, Wiese, Küste, Nacht ohne Shader-Fehler (`fa30178`)
+- 2D: Screenshots Hof, Pagode, Haus, Arena, Hafenstadt, Karte und HUD ohne Fehler (`ca7bf91`)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 04:58 | 2D | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
-| 2026-12-31 04:58 | 2D | `THIS` | `npm run build` | PENDING | Nach dem Push. |
-| 2026-12-31 04:58 | 2D | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
+| 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run typecheck` | PASS | Keine Fehler. |
+| 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
+| 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
 | 2026-12-31 04:49 | 2C | `fa30178` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 04:49 | 2C | `fa30178` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
 | 2026-12-31 04:49 | 2C | `fa30178` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
@@ -106,7 +107,8 @@ Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; W
 
 ## COMMITS
 
-- **`THIS`:** 2D: Gebäude in 3D: detaillierte Häuser, neue Bauwerke, 3D-Karte
+- **`THIS`:** Beleg 2D (nur `STATE.md`).
+- **`ca7bf91`:** 2D: Gebäude in 3D: detaillierte Häuser, neue Bauwerke, 3D-Karte
 - **`df2d6c4`:** Beleg 2C (nur `STATE.md`).
 - **`fa30178`:** 2C: Lint-Warnungen aus 2C entfernt
 - **`efe55b0`:** 2C: Open World mit mehr Details: 26 Objektarten, Tiere, Inseln, Schneegipfel

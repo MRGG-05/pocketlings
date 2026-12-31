@@ -172,8 +172,10 @@ export function terrainHeight(x: number, z: number): number {
 
   const des = desertMask(x, z);
   if (des > 0) {
-    const warp = fbm(x / 90, z / 90, 3) * 2.6;
-    const dune = Math.pow(1 - Math.abs(Math.sin(x * 0.045 + z * 0.018 + warp)), 2.2) * 6;
+    // Sanfte Dünen mit weichem Grat; steile Zacken würden sonst wie Fels wirken.
+    const warp = fbm(x / 120, z / 120, 2) * 1.8;
+    const s = Math.sin(x * 0.03 + z * 0.012 + warp);
+    const dune = Math.pow(Math.max(0, 1 - Math.sqrt(s * s + 0.04)) / 0.8, 1.6) * 4.2;
     h = lerp(h, 5.4 + dune + fbm(x / 40, z / 40, 2) * 0.8, des);
   }
 

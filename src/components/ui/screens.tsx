@@ -58,14 +58,6 @@ export function TitleScreen() {
   const saves = useUI((s) => s.saves);
   const overlay = useUI((s) => s.overlay);
   const backend = useUI((s) => s.backend);
-  const [hasBackup, setHasBackup] = useState(false);
-  useEffect(() => {
-    try {
-      setHasBackup(!!localStorage.getItem("pocketlings.backup.v1"));
-    } catch {
-      setHasBackup(false);
-    }
-  }, []);
   const latest = saves[0];
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between py-[5vh]">
@@ -76,17 +68,15 @@ export function TitleScreen() {
       </div>
       {!overlay && (
         <div className="pointer-events-auto flex w-[min(340px,86vw)] flex-col gap-3 pop-in">
-          {(latest || hasBackup) && (
+          {latest && (
             <button type="button" className="btn btn-primary btn-big" onClick={() => void engine?.continueGame()}>
               ▶ Weiterspielen
-              {latest && (
-                <span className="block text-xs font-bold opacity-85">
-                  {latest.playerName} · {latest.dexCaught} Arten · {latest.badges}/4 Siegel
-                </span>
-              )}
+              <span className="block text-xs font-bold opacity-85">
+                {latest.playerName} · {latest.dexCaught} Arten · {latest.badges}/4 Siegel
+              </span>
             </button>
           )}
-          <button type="button" className={`btn btn-big ${latest || hasBackup ? "" : "btn-primary"}`} onClick={() => engine?.openOverlay("newgame")}>
+          <button type="button" className={`btn btn-big ${latest ? "" : "btn-primary"}`} onClick={() => engine?.openOverlay("newgame")}>
             ✨ Neues Abenteuer
           </button>
           {saves.length > 0 && (
@@ -142,15 +132,19 @@ export function NewGameOverlay() {
   const [name, setName] = useState("Aki");
   const [look, setLook] = useState<Appearance>({ hair: HAIR[1], jacket: OUTFIT[1], cap: OUTFIT[0], skin: SKIN[0] });
   const free = [1, 2, 3].find((n) => !saves.some((s) => s.slot === n)) ?? 1;
-  const [slot, setSlot] = useState(free);
+  const [picked, setPicked] = useState<number | null>(null);
+  const slot = picked ?? free;
   const occupied = saves.find((s) => s.slot === slot);
+  // Belegte Plätze erst nach einem zweiten Klick überschreiben.
+  const [confirmSlot, setConfirmSlot] = useState<number | null>(null);
   return (
     <Modal title="Wer bist du?" onClose={() => engine?.closeOverlay()}>
       <form
         className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
-          void engine?.newGame(name, look, slot);
+          if (occupied && confirmSlot !== slot) setConfirmSlot(slot);
+          else void engine?.newGame(name, look, slot);
         }}
       >
         <label className="text-sm font-extrabold text-indigo-950">
@@ -164,7 +158,7 @@ export function NewGameOverlay() {
           <p className="mb-1.5 text-sm font-extrabold text-indigo-950">Speicherplatz</p>
           <div className="grid grid-cols-3 gap-2">
             {[1, 2, 3].map((n) => (
-              <button key={n} type="button" onClick={() => setSlot(n)} className={`btn text-sm ${slot === n ? "btn-primary" : ""}`}>
+              <button key={n} type="button" onClick={() => setPicked(n)} className={`btn text-sm ${slot === n ? "btn-primary" : ""}`}>
                 Platz {n}
                 <span className="block truncate text-[11px] font-bold opacity-75">{slotLabel(saves.find((s) => s.slot === n))}</span>
               </button>
@@ -173,7 +167,7 @@ export function NewGameOverlay() {
           {occupied && <p className="mt-1.5 text-xs font-bold text-rose-600">⚠ Der Spielstand auf Platz {slot} wird überschrieben.</p>}
         </div>
         <button type="submit" className="btn btn-primary btn-big">
-          Abenteuer beginnen
+          {occupied && confirmSlot === slot ? "Wirklich überschreiben?" : "Abenteuer beginnen"}
         </button>
       </form>
     </Modal>

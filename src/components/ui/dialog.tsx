@@ -12,9 +12,14 @@ export function DialogBox() {
   const text = dialog?.text ?? "";
   const done = chars >= text.length;
 
-  useEffect(() => {
+  const [lastText, setLastText] = useState(text);
+  if (text !== lastText) {
+    setLastText(text);
     setChars(0);
     setChoice(0);
+  }
+
+  useEffect(() => {
     if (!text) return;
     const id = setInterval(() => {
       setChars((c) => {

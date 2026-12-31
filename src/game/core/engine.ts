@@ -22,7 +22,7 @@ import { Input } from "./input";
 import { renderWorldMap } from "./map";
 import { Portraits } from "./portraits";
 import { PostFx } from "./postfx";
-import { fetchSave, listSaves, putSave, readBackup, removeSave, writeBackup } from "./saves";
+import { deleteSlot, hasServer, listSaves, loadSave, storeSave } from "./saves";
 import { autoPreset, applyPreset, loadSettings, saveSettings, type GameSettings } from "./settings";
 import { store, toast, type MenuTab, type Overlay } from "./store";
 import { creatureView } from "./views";
@@ -154,7 +154,7 @@ export class Engine {
     });
     await renderer.init();
     this.renderer = renderer;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+     
     const backend = renderer.backend as any;
     this.webgpu = !!backend.isWebGPUBackend;
     let gpu = "";
@@ -231,7 +231,7 @@ export class Engine {
     this.world.csm?.updateFrustums();
   }
 
-  private applyWorldSettings() {
+  private applyWorldSettings(rebuild = true) {
     const g = this.settings.graphics;
     setOutlines(g.outlines);
     this.world.vegetation.setDensity(g.grassDensity);
@@ -240,8 +240,10 @@ export class Engine {
     this.world.flora.distanceScale = g.detailDistance;
     this.wildlife.maxCount = g.preset === "low" ? 10 : 16;
     this.contact.mesh.visible = g.contactShadows;
-    this.world.terrain.update(this.camPos.x, this.camPos.z, true);
-    this.world.flora.update(this.player.position.x, this.player.position.z, true);
+    if (rebuild) {
+      this.world.terrain.update(this.camPos.x, this.camPos.z, true);
+      this.world.flora.update(this.player.position.x, this.player.position.z, true);
+    }
   }
 
   private buildPostFx() {
@@ -265,7 +267,8 @@ export class Engine {
     if (a === g) return;
     this.applyResolution();
     this.world.csm?.updateFrustums();
-    this.applyWorldSettings();
+    // Gelände und Pflanzen nur neu aufbauen, wenn sich die Detailweite ändert.
+    this.applyWorldSettings(a.detailDistance !== g.detailDistance);
     if (a.anisotropy !== g.anisotropy) {
       const value = Math.min(g.anisotropy, this.renderer.getMaxAnisotropy() || 1);
       for (const t of this.world.textures) {
@@ -292,7 +295,11 @@ export class Engine {
   // Main loop
   // ---------------------------------------------------------------------------
 
+  /** Zählt gerenderte Bilder (für automatische Tests). */
+  frameNo = 0;
+
   private frame() {
+    this.frameNo++;
     if (this.disposed) return;
     const now = performance.now();
     const dt = Math.min(0.05, Math.max(0.001, (now - this.last) / 1000));
@@ -553,6 +560,7 @@ export class Engine {
         const defeated = this.save?.defeated.includes(npc.def.id);
         const show =
           this.mode !== "battle" &&
+          this.mode !== "title" &&
           !(npc.def.role === "trainer" && defeated) &&
           !(npc.def.role === "professor" && this.save?.flags.starter);
         npc.marker.visible = show && d < 70;
@@ -713,7 +721,7 @@ export class Engine {
     if (!s.flags.starter) return "Sprich mit Professorin Ume (gelber Marker).";
     if (s.caught.length < 2) return "Fange dein erstes wildes Pocketling!";
     if (!s.visited.includes("moewenkap")) return "Besuche den Leuchtturm am Möwenkap (Süden).";
-    if (s.badges.length < 4) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
+    if (s.badges.length < 4 && !s.flags.ignaron) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
     if (!s.flags.ignaron) return "Wecke den Wächter am Glutschrein.";
     if (s.caught.length < 15) return `Fülle deinen Pocketdex (${s.caught.length}/26).`;
     return "Du bist Meister von Hanami! Erkunde frei die Welt.";
@@ -799,11 +807,7 @@ export class Engine {
   // ---------------------------------------------------------------------------
 
   async refreshSaves() {
-    try {
-      store.set({ saves: await listSaves() });
-    } catch {
-      store.set({ saves: [] });
-    }
+    store.set({ saves: await listSaves() });
   }
 
   openOverlay(overlay: Overlay) {
@@ -881,46 +885,28 @@ export class Engine {
   async continueGame(id?: string) {
     this.audio.unlock();
     this.audio.play("confirm");
-    let data: SaveData | null = null;
-    let slot = 1;
-    const backup = readBackup();
-    try {
-      const target = id ?? store.get().saves[0]?.id;
-      if (target) {
-        const loaded = await fetchSave(target);
-        data = loaded.data;
-        slot = loaded.slot;
-        // The local backup wins if it is newer for the same slot.
-        if (backup && backup.slot === slot && backup.data.playSeconds > data.playSeconds && backup.data.playerName === data.playerName) {
-          data = backup.data;
-        }
-      }
-    } catch {
-      toast("Server nicht erreichbar – lade lokale Sicherung.", "warn");
-    }
-    if (!data && backup) {
-      data = backup.data;
-      slot = backup.slot;
-    }
-    if (!data) {
-      toast("Kein Spielstand gefunden.", "warn");
+    const saves = await listSaves();
+    store.set({ saves });
+    const target = id ? saves.find((s) => s.id === id) : saves[0];
+    const data = target ? await loadSave(target) : null;
+    if (!target || !data) {
+      toast("Kein gültiger Spielstand gefunden.", "warn");
       return;
     }
     await this.fade(true);
-    this.slot = slot;
+    this.slot = target.slot;
     this.save = data;
     this.playTimer = 0;
     this.startPlaying();
     await this.fade(false);
     toast(`Willkommen zurück, ${data.playerName}!`, "good");
+    await this.checkEvolutions();
   }
 
   async deleteSaveSlot(id: string) {
-    try {
-      await removeSave(id);
-    } catch {
-      toast("Löschen fehlgeschlagen.", "warn");
-    }
+    const target = store.get().saves.find((s) => s.id === id);
+    if (!target) return;
+    if (!(await deleteSlot(target.slot))) toast("Auf dem Server nicht gelöscht.", "warn");
     await this.refreshSaves();
   }
 
@@ -939,18 +925,21 @@ export class Engine {
     if (!this.save || this.mode === "title") return;
     this.autosaveTimer = 0;
     const data = this.serialize();
-    writeBackup(this.slot, data);
     store.set({ saveStatus: "Speichere …" });
-    try {
-      await putSave(this.slot, data);
-      store.set({ saveStatus: `Gespeichert um ${new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" })}` });
+    const result = await storeSave(this.slot, data);
+    const at = new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    if (result.server || (result.local && !hasServer())) {
+      store.set({ saveStatus: `Gespeichert um ${at}` });
       if (manual) {
         toast("💾 Spielstand gespeichert!", "good");
         this.audio.play("confirm");
       }
-    } catch {
+    } else if (result.local) {
       store.set({ saveStatus: "Nur lokal gesichert (Server nicht erreichbar)" });
       if (manual) toast("Server nicht erreichbar – lokal gesichert.", "warn");
+    } else {
+      store.set({ saveStatus: "Speichern fehlgeschlagen (Browser-Speicher voll?)" });
+      toast("Speichern fehlgeschlagen.", "warn");
     }
   }
 
@@ -1609,7 +1598,6 @@ export class Engine {
       this.openDialog(npc?.def.name ?? "Glutschrein", lines, {
         focus: npc?.position,
         onDone: () => {
-          if (npc?.def.badge) this.audio.play("badge");
           void this.checkEvolutions();
         },
       });

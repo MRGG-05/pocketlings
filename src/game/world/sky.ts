@@ -1,6 +1,7 @@
 import {
   Fn,
   dot,
+  exp,
   float,
   floor,
   fract,
@@ -22,21 +23,31 @@ import {
 import { BackSide, Mesh, MeshBasicNodeMaterial, Scene, SphereGeometry, Texture } from "three/webgpu";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
-/** Sky radiance without clouds or sun disk. Used for the dome, water and lighting. */
+/**
+ * Sky radiance without clouds or sun disk (dome, water, image based lighting).
+ * Approximates atmospheric scattering: a longer optical path near the horizon
+ * (haze), a Rayleigh phase term and a Henyey-Greenstein Mie halo around the sun.
+ * The art directed zenith/horizon colours still drive time of day and weather.
+ */
 export const skyGradient = /*@__PURE__*/ Fn(([dirIn]: [N]) => {
   const dir: N = normalize(dirIn);
   const y: N = dir.y;
-  const t: N = pow(saturate(y), 0.55);
-  let col: N = mix(U.horizon, U.zenith, t);
+  const cosS: N = dot(dir, U.sunDir);
+  // optical air mass: about 1 overhead, about 8 at the horizon
+  const airmass: N = float(1).div(max(y, 0).add(0.12));
+  const haze: N = saturate(float(1).sub(exp(airmass.sub(0.89).mul(-0.42))));
+  const rayleigh: N = cosS.mul(cosS).mul(0.16).add(0.92);
+  let col: N = mix(U.zenith, U.horizon, haze).mul(mix(rayleigh, float(1), haze));
   col = mix(col, U.groundColor, smoothstep(-0.3, 0.0, y).oneMinus());
-  const cosS: N = max(dot(dir, U.sunDir), 0);
-  const glow: N = pow(cosS, 7).mul(0.22).add(pow(cosS, 80).mul(0.5));
-  col = col.add(U.sunColor.mul(glow).mul(U.sunStrength));
+  const g = 0.76;
+  const mie: N = float((1 - g * g) / (4 * Math.PI)).div(pow(float(1 + g * g).sub(cosS.mul(2 * g)).max(0.02), 1.5));
+  const halo: N = mie.mul(haze.mul(0.11).add(0.09)).add(pow(max(cosS, 0), 420).mul(0.3));
+  col = col.add(U.sunColor.mul(halo).mul(U.sunStrength));
   // Warm band along the horizon towards the sun.
-  const band: N = pow(float(1).sub(saturate(y.abs().mul(3))), 3).mul(pow(cosS, 2)).mul(0.28);
+  const band: N = pow(float(1).sub(saturate(y.abs().mul(3))), 3).mul(pow(max(cosS, 0), 2)).mul(0.24);
   return col.add(U.sunColor.mul(band).mul(U.sunStrength));
 });
 

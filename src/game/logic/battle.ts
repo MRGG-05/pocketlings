@@ -86,7 +86,8 @@ export class Battle {
         return ev;
       }
       this.runAttempts += 1;
-      const chance = 0.55 + (statValue(this.active, "spd") - statValue(this.foe, "spd")) / 100 + this.runAttempts * 0.2;
+      const raw = 0.55 + (statValue(this.active, "spd") - statValue(this.foe, "spd")) / 100 + this.runAttempts * 0.2;
+      const chance = Math.min(0.95, Math.max(0.15, raw));
       if (Math.random() < chance) {
         ev.push({ t: "message", text: "Du bist entkommen!" });
         this.finish("fled", ev);
@@ -144,7 +145,13 @@ export class Battle {
       if (side === "foe" && this.foeIndex !== startFoe) continue;
       if (side === "player" && this.activeIndex !== startActive) continue;
       if (this.creature(side).hp <= 0) continue;
-      if (side === "player" && slot.pp > 0 && move.id === slot.id) slot.pp -= 1;
+      if (side === "player") {
+        if (slot.pp > 0 && move.id === slot.id) slot.pp -= 1;
+      } else {
+        // Auch Gegner verbrauchen AP (vorher unbegrenzt).
+        const used = this.foe.moves.find((m) => m.id === move.id);
+        if (used && used.pp > 0) used.pp -= 1;
+      }
       this.performMove(side, move, ev);
     }
     this.endOfTurn(ev);

@@ -198,13 +198,15 @@ export async function createTerrainTextures(
     {
       // layered red canyon rock
       strength: 2.6,
-      fn: (p, _x, y, o) => {
+      fn: (p, x0, y, o) => {
         const v = y / s + (n8[p] - 0.5) * 0.045 + (n32[p] - 0.5) * 0.012;
         const band = Math.sin(v * Math.PI * 2 * 6) * 0.6 + Math.sin(v * Math.PI * 2 * 15) * 0.4;
         mixRGB([170, 76, 44], [224, 136, 80], band * 0.55 + 0.5, o.color);
         if (Math.sin(v * Math.PI * 2 * 9 + 1.3) > 0.82) mixRGB(o.color, [236, 180, 128], 0.7, o.color);
-        const crack = smoothstep(0.07, 0.01, wA.f2[p] - wA.f1[p] + (n64[p] - 0.5) * 0.05);
-        mixRGB(o.color, [110, 48, 32], crack * 0.65 + (n64[p] - 0.5) * 0.4, o.color);
+        // Schmale, unterbrochene senkrechte Klüfte statt eines Wabenmusters.
+        const joint = at(wA.f2, x0 * 3 + n16[p] * 40, y) - at(wA.f1, x0 * 3 + n16[p] * 40, y);
+        const crack = smoothstep(0.06, 0.01, joint + (n64[p] - 0.5) * 0.05) * smoothstep(0.5, 0.68, n8[p]);
+        mixRGB(o.color, [110, 48, 32], crack * 0.45 + (n64[p] - 0.5) * 0.4, o.color);
         o.height = 0.35 + band * 0.22 + fbmAt(p) * 0.45 - crack * 0.3;
         o.rough = 0.84;
       },
@@ -238,12 +240,13 @@ export async function createTerrainTextures(
     {
       // grey cliff rock
       strength: 3.1,
-      fn: (p, _x, y, o) => {
+      fn: (p, x0, y, o) => {
         const f = fbmAt(p);
         const strata = at(n16, n8[p] * s * 0.2, y * 3 + n32[p] * 30);
         mixRGB([110, 104, 98], [170, 158, 140], f * 1.2 - 0.2 + (strata - 0.5) * 0.7, o.color);
-        const crack = smoothstep(0.08, 0.01, wA.f2[p] - wA.f1[p] + (n32[p] - 0.5) * 0.09);
-        mixRGB(o.color, [66, 60, 58], crack * 0.8, o.color);
+        const joint = at(wA.f2, x0 * 2 + n16[p] * 30, y) - at(wA.f1, x0 * 2 + n16[p] * 30, y);
+        const crack = smoothstep(0.07, 0.01, joint + (n32[p] - 0.5) * 0.09) * smoothstep(0.42, 0.62, n8[p]);
+        mixRGB(o.color, [66, 60, 58], crack * 0.6, o.color);
         if (n8[p] > 0.64 && n64[p] > 0.5) mixRGB(o.color, [118, 136, 82], (n8[p] - 0.64) * 2.2, o.color);
         o.height = f * 0.45 + wA.f1[p] * 0.25 + strata * 0.3 - crack * 0.35;
         o.rough = 0.8 + n16[p] * 0.12;

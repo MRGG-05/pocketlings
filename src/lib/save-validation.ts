@@ -1,3 +1,4 @@
+import { MOVES } from "@/game/data/moves";
 import { SPECIES } from "@/game/data/species";
 import type { CreatureInstance, SaveData } from "@/game/types";
 
@@ -8,6 +9,7 @@ export const isUuid = (value: unknown): value is string =>
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
 const isFiniteNumber = (v: unknown) => typeof v === "number" && Number.isFinite(v);
+const isCount = (v: unknown) => isFiniteNumber(v) && (v as number) >= 0 && (v as number) < 1e9;
 const isStringList = (v: unknown) => Array.isArray(v) && v.length <= 500 && v.every((x) => typeof x === "string" && x.length < 64);
 
 function isCreature(v: unknown): v is CreatureInstance {
@@ -19,10 +21,11 @@ function isCreature(v: unknown): v is CreatureInstance {
     isFiniteNumber(v.level) &&
     (v.level as number) >= 1 &&
     (v.level as number) <= 100 &&
-    isFiniteNumber(v.hp) &&
-    isFiniteNumber(v.xp) &&
+    isCount(v.hp) &&
+    isCount(v.xp) &&
     Array.isArray(v.moves) &&
-    v.moves.length <= 4
+    v.moves.length <= 4 &&
+    v.moves.every((m) => isObject(m) && typeof m.id === "string" && Object.hasOwn(MOVES, m.id) && isCount(m.pp))
   );
 }
 
@@ -36,8 +39,8 @@ export function parseSaveData(value: unknown): SaveData | null {
   if (!Array.isArray(box) || box.length > 400 || !box.every(isCreature)) return null;
   if (!isObject(position) || !isFiniteNumber(position.x) || !isFiniteNumber(position.z)) return null;
   if (!isObject(world) || !isFiniteNumber(world.time)) return null;
-  if (!isObject(inventory) || !Object.values(inventory).every(isFiniteNumber)) return null;
-  if (!isFiniteNumber(value.money) || !isFiniteNumber(value.playSeconds)) return null;
+  if (!isObject(inventory) || !Object.values(inventory).every(isCount)) return null;
+  if (!isCount(value.money) || !isCount(value.playSeconds)) return null;
   for (const key of ["seen", "caught", "badges", "defeated", "visited", "collected"] as const) {
     if (!isStringList(value[key])) return null;
   }

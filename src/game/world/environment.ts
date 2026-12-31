@@ -14,7 +14,7 @@ import { clamp, lerp, smoothstep } from "./noise";
 import { createEnvScene } from "./sky";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
 interface WeatherParams {

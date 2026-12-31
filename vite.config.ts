@@ -16,6 +16,6 @@ export default defineConfig({
   resolve: { alias: { "@": path.resolve(root, "src") } },
   define: {
     // Merkt dem Spiel an, dass es keinen Server für Spielstände gibt.
-    "import.meta.env.STANDALONE": JSON.stringify(true),
+    __STANDALONE__: JSON.stringify(true),
   },
 });

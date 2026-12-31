@@ -40,7 +40,7 @@ import { tube } from "../world/flora";
 import { simplex2 } from "../world/noise";
 import { U } from "../world/uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 export type V3 = [number, number, number];
 

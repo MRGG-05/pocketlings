@@ -42,7 +42,7 @@ import { HALF } from "./layout";
 import { LAYER, type DetailTextures, type TerrainTextures } from "./textures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
 export function createSplatTexture(data: Uint8Array<ArrayBuffer>) {
@@ -77,7 +77,8 @@ export function createTerrainMaterial(
   // layer samples so inactive layers can skip their texture fetches entirely.
   const rocky: N = smoothstep(0.17, 0.34, slope.add(macro2.g.sub(0.5).mul(0.14)));
   const ownRock: N = saturate(wb.g.add(wb.b));
-  const cliffW: N = rocky.mul(float(1).sub(ownRock));
+  // Sand bleibt Sand: auf Dünen und Stränden kein grauer Klippenfels.
+  const cliffW: N = rocky.mul(float(1).sub(ownRock)).mul(float(1).sub(saturate(wb.r.mul(1.1))));
   const keep: N = float(1).sub(cliffW);
   const weights: N[] = [
     wa.r.mul(keep),

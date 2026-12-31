@@ -69,10 +69,12 @@ export function BattleScreen() {
   const [panel, setPanel] = useState<Panel>("root");
   const mode = battle?.mode ?? "wait";
 
-  useEffect(() => {
-    if (mode !== "action") setPanel(mode === "switch" ? "team" : "root");
-    else setPanel("root");
-  }, [mode]);
+  // Bei Moduswechsel das passende Untermenü wählen (während des Renderns, ohne Effekt).
+  const [lastMode, setLastMode] = useState(mode);
+  if (mode !== lastMode) {
+    setLastMode(mode);
+    setPanel(mode === "switch" ? "team" : "root");
+  }
 
   useEffect(() => {
     if (!battle || mode !== "action") return;

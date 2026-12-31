@@ -283,7 +283,7 @@ function QuestTab() {
     ["Wächter des Glutbergs", !!flags.ignaron, "Mit drei Siegeln kannst du den Glutschrein wecken."],
     ["Wolkendrache", !!flags.nimbara, "Ein Geheimnis am Möwenkap bei Regen (ab zwei Siegeln)."],
     ["Pocketdex-Forscher", caught.length >= 15, `Fange 15 Arten. ${Math.min(caught.length, 15)}/15`],
-    ["Weltentdecker", visited.length >= 9, `Entdecke alle Orte. ${Math.min(visited.length, 10)}/10`],
+    ["Weltentdecker", visited.length >= 9, `Entdecke alle Orte. ${Math.min(visited.length, 9)}/9`],
   ];
   return (
     <div className="flex flex-col gap-4">

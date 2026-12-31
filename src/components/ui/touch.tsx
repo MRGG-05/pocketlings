@@ -6,14 +6,13 @@ import { useEngine } from "./common";
 /** Virtual joystick and buttons for touch devices. */
 export function TouchControls() {
   const engine = useEngine();
-  const [touch, setTouch] = useState(false);
+  const [touch] = useState(() => typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches);
   const [run, setRun] = useState(false);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
   const origin = useRef<{ id: number; x: number; y: number } | null>(null);
 
-  useEffect(() => {
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
+  // Beim Ausblenden (Menü, Dialog, Kampf) den Joystick loslassen.
+  useEffect(() => () => engine?.touchMove(0, 0, false), [engine]);
 
   if (!touch) return null;
 

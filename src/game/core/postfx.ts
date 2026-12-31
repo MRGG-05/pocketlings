@@ -62,7 +62,7 @@ import type { DetailTextures } from "../world/textures";
 import { U } from "../world/uniforms";
 import type { GraphicsSettings, ToneMappingId } from "./settings";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
 const TONE: Record<ToneMappingId, number> = {

@@ -21,7 +21,7 @@ import type { Heightfield } from "../world/heightfield";
 import { PICKUPS, type Pickup } from "../world/structures";
 import { Character } from "./character";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
 export interface Npc {

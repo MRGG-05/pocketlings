@@ -39,7 +39,7 @@ import { worldToUV } from "./terrain";
 import type { DetailTextures } from "./textures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+ 
 type N = any;
 
 interface Maps {
@@ -106,7 +106,8 @@ function grassMaterial(maps: Maps, tile: number) {
   const sn: N = sin(angle);
   const rx: N = p.x.mul(c).sub(p.z.mul(sn));
   const rz: N = p.x.mul(sn).add(p.z.mul(c));
-  const tall: N = float(0.25).add(rnd.y.mul(0.2)).add(clump.mul(clump).mul(0.3)).mul(float(1).sub(U.snowCover.mul(0.45)));
+  // Knöchel- bis halbe Schienbeinhöhe, passend zur Figurengröße.
+  const tall: N = float(0.16).add(rnd.y.mul(0.14)).add(clump.mul(clump).mul(0.2)).mul(float(1).sub(U.snowCover.mul(0.45)));
 
   const gust: N = sin(U.time.mul(1.1).add(w.x.mul(0.047)).add(w.y.mul(0.031))).mul(0.5).add(0.5);
   const sway: N = sin(U.time.mul(2.1).add(w.x.mul(0.31)).add(w.y.mul(0.23)).add(rnd.z.mul(2)))
@@ -154,10 +155,10 @@ function tuftGeometry() {
     const c = Math.cos(angle);
     const s = Math.sin(angle);
     const pt = (x: number, y: number, z: number) => [ox + x * c - z * s, y, oz + x * s + z * c];
-    const a = pt(-0.036, 0, 0);
-    const b = pt(0.036, 0, 0);
-    const d = pt(-0.026, 0.55 * h, lean * 0.35);
-    const e = pt(0.026, 0.55 * h, lean * 0.35);
+    const a = pt(-0.029, 0, 0);
+    const b = pt(0.029, 0, 0);
+    const d = pt(-0.021, 0.55 * h, lean * 0.35);
+    const e = pt(0.021, 0.55 * h, lean * 0.35);
     const t = pt(0, h, lean);
     pos.push(...a, ...b, ...d, ...d, ...b, ...e, ...d, ...e, ...t);
   };

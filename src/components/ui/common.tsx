@@ -1,5 +1,6 @@
 "use client";
 
+import { useUI } from "@/game/core/store";
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import type { Engine } from "@/game/core/engine";
 import { ELEMENTS, STATUS_INFO } from "@/game/data/elements";
@@ -67,18 +68,19 @@ export function Portrait({
   silhouette?: boolean;
 }) {
   const engine = useEngine();
-  const [url, setUrl] = useState<string | null>(null);
+  const key = `${species}:${shiny}`;
+  const [loaded, setLoaded] = useState<{ key: string; url: string } | null>(null);
   useEffect(() => {
     let alive = true;
-    setUrl(null);
     engine
       ?.portrait(species, shiny)
-      .then((u) => alive && setUrl(u))
+      .then((u) => alive && setLoaded({ key, url: u }))
       .catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [engine, species, shiny]);
+  }, [engine, species, shiny, key]);
+  const url = loaded?.key === key ? loaded.url : null;
   return (
     <div className="grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       {url ? (
@@ -111,9 +113,19 @@ export function Modal({
   onClose?: () => void;
   wide?: boolean;
 }) {
+  const phase = useUI((s) => s.phase);
+  // Im Titelbild behandelt die Engine Escape nicht, deshalb hier.
+  useEffect(() => {
+    if (!onClose || phase !== "title") return;
+    const key = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", key);
+    return () => window.removeEventListener("keydown", key);
+  }, [onClose, phase]);
   return (
     <div className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-[3px]">
-      <div className={`panel pop-in flex max-h-full w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
+      <div role="dialog" aria-modal="true" aria-label={title} className={`panel pop-in flex max-h-full w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
         <div className="flex items-center justify-between gap-3 px-5 pt-4">
           <h2 className="font-display text-2xl font-bold text-indigo-950">{title}</h2>
           {onClose && (

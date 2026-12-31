@@ -28,6 +28,7 @@ export class Game {
   player = new THREE.Vector3(0, 8, 40);
   pYaw = Math.PI; human!: Human; humanG = new THREE.Group();
   camYaw = 0; camPitch = 0.34; camDist = 7.5; camPos = new THREE.Vector3(); camLook = new THREE.Vector3();
+  touchMove = { x: 0, y: 0 }; touchRun = false;
   keys = new Set<string>(); drag = false; lastPtr = [0, 0];
   running = false; last = 0; fps = 60; frame = 0; hudT = 0; saveT = 0;
   unsub: (() => void) | null = null;
@@ -122,6 +123,10 @@ export class Game {
     });
     container.addEventListener('wheel', e => { this.camDist = clamp(this.camDist + e.deltaY * 0.01, 3, 16); }, { passive: true });
   }
+  // ------------------------------------------------------------ touch input (virtual joystick + buttons)
+  setTouchMove(x: number, y: number) { this.touchMove.x = x; this.touchMove.y = y; }
+  setTouchRun(on: boolean) { this.touchRun = on; }
+  touchInteract() { if (this.mode === 'title' || ui.get().screen !== 'play') return; this.interact(); }
   toggleMenu() {
     if (this.mode === 'explore') { this.mode = 'menu'; ui.set({ menu: 'party' }); }
     else if (this.mode === 'menu') { this.mode = 'explore'; ui.set({ menu: null }); this.save(); }
@@ -507,15 +512,18 @@ export class Game {
 
   movePlayer(dt: number) {
     const k = this.keys;
-    const f = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
-    const r = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
+    let f = (k.has('KeyW') || k.has('ArrowUp') ? 1 : 0) - (k.has('KeyS') || k.has('ArrowDown') ? 1 : 0);
+    let r = (k.has('KeyD') || k.has('ArrowRight') ? 1 : 0) - (k.has('KeyA') || k.has('ArrowLeft') ? 1 : 0);
+    let analog = 1;
+    const tm = this.touchMove, tmMag = Math.hypot(tm.x, tm.y);
+    if (tmMag > 0.05) { f = tm.y; r = tm.x; analog = Math.min(1, tmMag); }
     let speed = 0;
-    if ((f || r) && this.mode === 'explore') {
+    if ((Math.abs(f) > 0.01 || Math.abs(r) > 0.01) && this.mode === 'explore') {
       const fx = -Math.sin(this.camYaw), fz = -Math.cos(this.camYaw), rx = -fz, rz = fx;
       let dx = fx * f + rx * r, dz = fz * f + rz * r; const l = Math.hypot(dx, dz); dx /= l; dz /= l;
-      const run = k.has('ShiftLeft') || k.has('ShiftRight');
+      const run = k.has('ShiftLeft') || k.has('ShiftRight') || this.touchRun;
       const inWater = this.map.waterDepth(this.player.x, this.player.z) > 0.15;
-      speed = (run ? 8 : 4.6) * (inWater ? 0.6 : 1);
+      speed = (run ? 8 : 4.6) * analog * (inWater ? 0.6 : 1);
       const tryMove = (mx: number, mz: number) => {
         const nx = this.player.x + mx * speed * dt, nz = this.player.z + mz * speed * dt;
         if (Math.abs(nx) > HALF - 20 || Math.abs(nz) > HALF - 20) return false;

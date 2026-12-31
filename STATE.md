@@ -17,9 +17,11 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 1
+**Session Number:** 2
 
 **Goal:** Build "Pocketlings", a Pokemon-style 3D anime-look creature-collecting game (React+Vite+Tailwind, three.js WebGPU renderer with WebGL2 fallback, HQ PBR/post-process stack, biomes, weather, seasons, battles, docs).
+
+**Session 2 addition:** Touch controls for phones/tablets (virtual joystick with analog movement, action button, run toggle, menu button), verified headless; then targeted visual polish and documentation refresh.
 
 **Scope and exclusions:** Browser game only, procedural assets (no external art). Excluded: multiplayer, audio assets, mobile-native packaging. Task heading says "Podracer Rennspiel" but the Auftrag text defines Pocketlings; Auftrag followed.
 
@@ -41,28 +43,35 @@ Part of the Skill: arena-wa-state
    - [x] *3B: Battle, catching, party, HUD and menus*
 4. [x] *Part 4: Docs and release*
    - [x] *4A: Documentation, final build, PR*
+5. [ ] *Part 5: Session 2 – Touch input, polish, docs*
+   - [ ] *5A: Touch controls (joystick, action, run, menu) for touch devices*
+   - [ ] *5B: Targeted visual polish (colour/lighting readability) if verified by screenshots*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 4A
+**Step:** 5A
 
-**Status:** `FINAL_REVIEW`
+**Status:** `PENDING_CHECKS`
 
-All steps verified; final code revision is the grass-fix commit. Remaining release action: pull request.
+Touch controls implemented; build passes locally. Awaiting checks on the pushed SHA.
 
 ### NEXT STEP
 
-Open a pull request from arena_dev_claude-A9 into arena_dev for review (not authorized in this session).
+Run the clean-worktree checks for 5A: `npm run build`, `tools/smoke.sh` (low, WebGL2), `tools/touch.mjs` (touch joystick + menu round trip) and the scripted `tools/e2e.js` gameplay test; then record the receipt.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/game/world/props.ts`** (4A): Grass gradient and sway use positionGeometry.
-- **`src/game/engine/engine.ts`** (4A): Softer godrays, roughness-gated and clamped SSR.
-- **`STATE.md`** (4A): Track the task, recovery point and checks.
+- **`src/ui/TouchControls.tsx`** (5A, new): touch overlay – analog joystick (`setPointerCapture` with synthetic-pointer fallback), SVG icon buttons for action/run/menu, visibility rules (hidden while dialog/battle/menu open), `isTouchUI()` detection incl. `?touch=1|0`.
+- **`src/game/game.ts`** (5A): `touchMove`/`touchRun` state, analog movement blended into `movePlayer`, API `setTouchMove/setTouchRun/touchInteract`.
+- **`src/App.tsx`** (5A): mounts `TouchControls` on the play screen, `touch-none` on the 3D container.
+- **`src/ui/Screens.tsx`** (5A): HUD hint switches to the touch legend on touch devices.
+- **`tools/touch.mjs`** (5A, new): headless touch test (joystick moves the player, release stops, menu opens/closes, no console errors).
+- **`.gitignore`** (5A): ignore `.shots/` (sandbox screenshots).
+- **`STATE.md`** (5A): step tracking and checks.
 
 #### COMPLETED STEPS
 
@@ -80,6 +89,7 @@ Open a pull request from arena_dev_claude-A9 into arena_dev for review (not auth
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 00:22Z | 5A | `THIS` | clean worktree npm run build; tools/smoke.sh low WebGL2; tools/touch.mjs; tools/e2e.js | PENDING | — |
 | 2026-12-28 20:24Z | 4A | `f84f1b010dffe4a0553a57debf250d6a76142191` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix |
 | 2026-12-28 20:20Z | 1A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:20Z | 4A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
@@ -96,10 +106,12 @@ Open a pull request from arena_dev_claude-A9 into arena_dev for review (not auth
 - e2e run on affa9fad3f failed because tools/e2e.js left the starter dialog open; fixed in the following commit.
 - Task heading says "Podracer Rennspiel" but the Auftrag asks for a Pokemon-style game (Pocketlings); Auftrag followed.
 - WebGPU cannot be exercised in the headless sandbox (no GPU); only the WebGL2 fallback path can be smoke-tested here.
+- Session 2: touch overlay is hidden behind dialogs/battles/menus; interaction during those is handled by the existing UI buttons. Emoji glyphs in the HUD depend on system fonts (unchanged behaviour).
 
 ## COMMITS
 
-- **`THIS`:** 4A: final review receipt after grass fix (FINAL_REVIEW)
+- **`THIS`:** 5A: touch controls (joystick, action, run, menu) for touch devices
+- **`4fa1d14dde7ec248db585b5b0900ec41c397e5f6`:** 4A: final review receipt after grass fix (FINAL_REVIEW)
 - **`f84f1b010dffe4a0553a57debf250d6a76142191`:** 4A: fix grass/tree shader (positionGeometry), soften godrays and SSR
 - **`fea08c544d8eeb9fc2de5bc9c0c83bac7ec5707e`:** 4A: final review receipt (all steps passed)
 - **`d5682fd1fbc8eb978a5a5eeb21f932efc577279a`:** 4A: final documentation and handoff

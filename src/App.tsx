@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Game } from "./game/game";
 import { ui, useUI } from "./game/store";
 import { Title, Hud, Dialog, Starter, Shop, BattleUI, Menu } from "./ui/Screens";
+import { TouchControls } from "./ui/TouchControls";
 
 export default function App() {
   const ref = useRef<HTMLDivElement>(null);
@@ -24,14 +25,15 @@ export default function App() {
   }, []);
 
   return (
-    <div className="fixed inset-0 bg-slate-900 text-white overflow-hidden select-none" style={{ fontFamily: "'Trebuchet MS','Segoe UI',system-ui,sans-serif" }}>
-      <div ref={ref} className="absolute inset-0" />
+    <div className="fixed inset-0 bg-slate-900 text-white overflow-hidden select-none touch-none" style={{ fontFamily: "'Trebuchet MS','Segoe UI',system-ui,sans-serif" }}>
+      <div ref={ref} className="absolute inset-0 touch-none" />
       {s.screen === "title" && <Title />}
       {s.screen === "play" && (
         <>
           <Hud />
           <Dialog />
           <BattleUI />
+          <TouchControls />
           <Starter />
           <Shop />
           <Menu />

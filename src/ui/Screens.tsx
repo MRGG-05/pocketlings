@@ -1,3 +1,4 @@
+import { isTouchUI } from "./TouchControls";
 import { useState } from "react";
 import { ui, useUI, ref, type MiniMon } from "../game/store";
 import { settings, PRESETS, type GfxSettings } from "../game/settings";
@@ -180,7 +181,9 @@ export function Hud() {
         {hud.party.map(mon)}
       </div>
       {hud.prompt && <div className="absolute bottom-24 left-1/2 -translate-x-1/2 bg-slate-900/85 text-white font-extrabold px-5 py-2 rounded-full border-2 border-amber-300 pointer-events-none">{hud.prompt}</div>}
-      <div className="absolute left-3 bottom-3 text-[11px] text-white/90 bg-black/35 rounded-lg px-2 py-1 pointer-events-none">WASD laufen · Shift rennen · Maus ziehen: Kamera · Rad: Zoom · E: sprechen · Esc: Menü</div>
+      {isTouchUI()
+        ? <div className="absolute left-1/2 -translate-x-1/2 bottom-1 text-[10px] text-white/85 bg-black/35 rounded-lg px-2 py-0.5 pointer-events-none">Joystick: laufen · Ziehen: Kamera · Aktion: sprechen · Menü</div>
+        : <div className="absolute left-3 bottom-3 text-[11px] text-white/90 bg-black/35 rounded-lg px-2 py-1 pointer-events-none">WASD laufen · Shift rennen · Maus ziehen: Kamera · Rad: Zoom · E: sprechen · Esc: Menü</div>}
       {toast && <div className="absolute top-20 left-1/2 -translate-x-1/2 bg-emerald-600 text-white font-bold px-5 py-2 rounded-xl border-2 border-slate-900 shadow-lg pointer-events-none">{toast}</div>}
       <div className="absolute inset-0 bg-white pointer-events-none transition-opacity duration-500" style={{ opacity: flash }} />
     </>

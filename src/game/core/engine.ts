@@ -238,6 +238,7 @@ export class Engine {
     this.world.terrain.lodBias = g.detailDistance;
     this.world.terrain.drawDistance = 500 + 420 * g.detailDistance;
     this.world.flora.distanceScale = g.detailDistance;
+    this.world.decor.setDistanceScale(g.detailDistance);
     this.wildlife.maxCount = g.preset === "low" ? 10 : 16;
     this.contact.mesh.visible = g.contactShadows;
     this.world.terrain.update(this.camPos.x, this.camPos.z, true);
@@ -340,6 +341,8 @@ export class Engine {
     terrain.update(camera.position.x, camera.position.z);
     flora.update(U.playerPos.value.x, U.playerPos.value.z);
     flora.setSeason(env.season, false, dt);
+    this.world.decor.update(U.playerPos.value.x, U.playerPos.value.z);
+    this.world.ambient.update(U.time.value);
     water.update(camera.position.x, camera.position.z);
     structures.update(dt);
     const biome = hf.biome(player.position.x, player.position.z);

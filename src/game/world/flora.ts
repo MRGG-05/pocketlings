@@ -15,6 +15,9 @@ import {
   positionGeometry,
   positionLocal,
   positionWorld,
+  interleavedGradientNoise,
+  length,
+  screenCoordinate,
   pow,
   saturate,
   sin,
@@ -309,7 +312,10 @@ export class Flora {
     let color: N = tex.rgb.mul(this.leafColor[kind]).mul(attribute("color", "vec3") as N);
     const snow: N = U.snowCover.mul(smoothstep(0.35, 0.9, (normalViewGeometry as N).y.add(0.2)));
     color = mix(color, vec3(0.86, 0.9, 0.97), saturate(snow.mul(0.9)));
-    mat.colorNode = vec4(color, tex.a.mul(visible));
+    // Dithered fade so the camera can look through a crown it moves into.
+    const near: N = smoothstep(1.6, 4.2, length((positionWorld as N).sub(cameraPosition)));
+    const keep: N = step(interleavedGradientNoise((screenCoordinate as N).xy), near);
+    mat.colorNode = vec4(color, tex.a.mul(visible).mul(keep));
     mat.normalNode = normalViewGeometry;
     mat.positionNode = this.sway(0.09);
     const view: N = normalize((positionWorld as N).sub(cameraPosition));

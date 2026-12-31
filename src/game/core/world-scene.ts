@@ -1,11 +1,14 @@
 import { PCFShadowMap, PerspectiveCamera, Scene, type Texture, WebGPURenderer } from "three/webgpu";
 import { CSMShadowNode } from "three/addons/csm/CSMShadowNode.js";
+import { Ambient } from "../world/ambient";
 import { Colliders } from "../world/colliders";
 import { Environment } from "../world/environment";
 import { Flora } from "../world/flora";
 import { Heightfield } from "../world/heightfield";
+import { createHorizon } from "../world/horizon";
 import { VOLCANO } from "../world/layout";
 import { ParticleSystems } from "../world/particles";
+import { Props } from "../world/props";
 import { skyBackground } from "../world/sky";
 import { Structures } from "../world/structures";
 import { createSplatTexture, createTerrainMaterial, Terrain } from "../world/terrain";
@@ -33,6 +36,8 @@ export interface World {
   flora: Flora;
   structures: Structures;
   particles: ParticleSystems;
+  decor: Props;
+  ambient: Ambient;
   detail: DetailTextures;
   props: PropTextures;
   terrainTextures: TerrainTextures;
@@ -142,6 +147,9 @@ export async function buildWorld(
   ]);
   flora.populate();
   scene.add(flora.group);
+  const decor = new Props(hf, colliders);
+  const ambient = new Ambient(heightTex);
+  scene.add(decor.group, ambient.group, createHorizon());
 
   onProgress(0.9, "Säe Gras, Blumen und Wetter …");
   await nextFrame();
@@ -172,6 +180,8 @@ export async function buildWorld(
     flora,
     structures,
     particles,
+    decor,
+    ambient,
     detail,
     props,
     terrainTextures,

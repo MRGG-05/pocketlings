@@ -38,7 +38,7 @@ import {
   Vector3,
 } from "three/webgpu";
 import { CELL, RES, type Heightfield } from "./heightfield";
-import { HALF } from "./layout";
+import { HALF, VOLCANO } from "./layout";
 import { LAYER, type DetailTextures, type TerrainTextures } from "./textures";
 import { U } from "./uniforms";
 
@@ -200,6 +200,17 @@ export function createTerrainMaterial(
   );
   albedo = mix(albedo, vec3(0.84, 0.89, 0.97), snow.mul(0.92));
   rough = mix(rough, float(0.55), snow);
+
+  // Layered rock and permanent snow caps on the high peaks (not on the volcano).
+  const awayFromVolcano: N = smoothstep(190, 250, length(wp.xz.sub(vec2(VOLCANO.x, VOLCANO.z))));
+  const band: N = sin(wp.y.mul(0.21).add(macro.b.mul(6))).mul(0.5).add(0.5);
+  const highRock: N = rockBlend.mul(smoothstep(18, 40, wp.y));
+  albedo = mix(albedo, albedo.mul(mix(vec3(0.78, 0.74, 0.72), vec3(1.2, 1.12, 1.0), band)), highRock);
+  albedo = mix(albedo, albedo.mul(vec3(0.7, 0.92, 0.55)), smoothstep(0.62, 0.86, macro2.g).mul(highRock).mul(smoothstep(40, 70, wp.y).oneMinus()));
+  const alpine: N = smoothstep(56, 80, wp.y.add(macro2.g.sub(0.5).mul(18)).add(macro.r.sub(0.5).mul(24)));
+  const cap: N = alpine.mul(smoothstep(0.34, 0.7, gn.y.add(macro2.r.sub(0.5).mul(0.35)))).mul(awayFromVolcano);
+  albedo = mix(albedo, vec3(0.86, 0.91, 0.99), cap.mul(0.93));
+  rough = mix(rough, float(0.5), cap);
 
   // Wet shoreline, rain wetness and puddles.
   const shore: N = smoothstep(0.2, 1.0, wp.y).oneMinus().mul(smoothstep(-1.5, -0.2, wp.y));

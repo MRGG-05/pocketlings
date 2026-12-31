@@ -30,8 +30,8 @@ function pixel(kind: Kind, u: number, v: number): Px {
     case 'grass': {
       const big = fbmT(u, v, 14, 5), fine = fbmT(u, v, 96, 2), patch = fbmT(u, v, 2, 3);
       const h = big * 0.5 + fine * 0.5;
-      let c = mix3([0.07, 0.22, 0.04], [0.36, 0.6, 0.13], smoothstep(0.25, 0.78, h));
-      c = mix3(c, [0.58, 0.58, 0.2], smoothstep(0.58, 0.82, patch) * 0.25);
+      let c = mix3([0.05, 0.17, 0.03], [0.27, 0.5, 0.09], smoothstep(0.25, 0.78, h));
+      c = mix3(c, [0.5, 0.48, 0.15], smoothstep(0.58, 0.82, patch) * 0.2);
       return { h, c, r: 0.88 - h * 0.12 };
     }
     case 'rock': {

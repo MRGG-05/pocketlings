@@ -194,7 +194,9 @@ export class Engine {
         if (d) color = d.rgb;
       }
       if (s.bloom) {
-        const b = guard('bloom', () => bloom(vec4(color, 1), 0.28, 0.55, 0.95), null);
+        // Higher threshold + lower strength: only true highlights (sun disc, lamps, lava, magic) glow;
+        // bright plaster, sand and sky no longer veil the frame.
+        const b = guard('bloom', () => bloom(vec4(color, 1), 0.62, 0.42, 0.92), null);
         if (b) { this.bloomNode = b; color = color.add(b.rgb.mul(this.u.bloomBoost)); }
       }
       // grading (HDR, before tone mapping)
@@ -206,6 +208,12 @@ export class Engine {
       }, color);
       let out = renderOutput(vec4(color, 1), renderer.toneMapping, renderer.outputColorSpace);
       let rgb = out.rgb;
+      // Display-referred finish: a gentle S-curve deepens mid-tones so the palette keeps its
+      // punch under ACES. No glow, no added brightness in the highlights.
+      rgb = guard('finish-curve', () => {
+        const sc = saturate(rgb);
+        return saturate(mix(sc, sc.mul(sc).mul(float(3).sub(sc.mul(2))), float(0.2)));
+      }, rgb);
       if (s.vignette) {
         rgb = guard('vignette', () => {
           const v = smoothstep(0.95, 0.3, length(screenUV.sub(0.5)).mul(1.15));

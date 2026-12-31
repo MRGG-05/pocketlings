@@ -51,20 +51,23 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 5A
+**Step:** 5B
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
 Touch controls verified on `3400ac25e3764d88aa9c4afcb554804667375d27`.
 
 ### NEXT STEP
 
-Implement step 5B: targeted visual polish (richer ground/foliage colours, cleaner fog/lighting balance) and verify with before/after screenshots on a clean checkout.
+Run clean-checkout checks for 5B on the pushed SHA: `npm run build`, smoke low WebGL2, `tools/touch.mjs`, `tools/e2e.js`, HIGH-preset run (no console errors), then record the receipt and refresh HANDOFF/README/CLAUDE/DESIGN/TODO.
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`src/game/engine/engine.ts`** (5B): bloom threshold 0.28 -> 0.62 and strength 0.55 -> 0.42; new display-referred `finish-curve` (gentle S-curve, 20 %) after tone mapping.
+- **`src/game/world/textures.ts`** (5B): deeper grass albedo ramp.
+- **`src/game/world/environment.ts`** (5B): base fog density 0.00045 -> 0.0003.
 - **`STATE.md`** (5A receipt): verification evidence, 5A ticked, next step 5B.
 - **`src/ui/TouchControls.tsx`** (5A, new): touch overlay – analog joystick (`setPointerCapture` with synthetic-pointer fallback), SVG icon buttons for action/run/menu, visibility rules (hidden while dialog/battle/menu open), `isTouchUI()` detection incl. `?touch=1|0`.
 - **`src/game/game.ts`** (5A): `touchMove`/`touchRun` state, analog movement blended into `movePlayer`, API `setTouchMove/setTouchRun/touchInteract`.
@@ -91,6 +94,7 @@ Implement step 5B: targeted visual polish (richer ground/foliage colours, cleane
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 00:37Z | 5B | `THIS` | clean worktree npm run build; smoke low; tools/touch.mjs; e2e; HIGH preset title/gameplay no console errors; before/after screenshots | PENDING | — |
 | 2026-12-31 00:27Z | 5A | `3400ac25e3764d88aa9c4afcb554804667375d27` | clean worktree (detached at SHA) npm run build; smoke low WebGL2 640x360; tools/touch.mjs; tools/e2e.js | PASS | clean build OK (dist 1,291,542 bytes); smoke: WebGL2 fallback, 0 console errors, frame 45, screenshot 251 KB; touch: joystick+action+menu present, analog move 0.56 u, release -> 0, menu open/close round trip, no errors; e2e: all gameplay steps pass; worktree unchanged afterwards |
 | 2026-12-28 20:24Z | 4A | `f84f1b010dffe4a0553a57debf250d6a76142191` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix |
 | 2026-12-28 20:20Z | 1A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
@@ -105,6 +109,7 @@ Implement step 5B: targeted visual polish (richer ground/foliage colours, cleane
 
 ## PROBLEMS/LIMITS
 
+- WebGPU remains untestable in the sandbox; 5B visual checks ran on the WebGL2 fallback only. The finish curve is plain sRGB math, so it behaves identically on both backends.
 - e2e run on affa9fad3f failed because tools/e2e.js left the starter dialog open; fixed in the following commit.
 - Task heading says "Podracer Rennspiel" but the Auftrag asks for a Pokemon-style game (Pocketlings); Auftrag followed.
 - WebGPU cannot be exercised in the headless sandbox (no GPU); only the WebGL2 fallback path can be smoke-tested here.
@@ -112,7 +117,8 @@ Implement step 5B: targeted visual polish (richer ground/foliage colours, cleane
 
 ## COMMITS
 
-- **`THIS`:** 5A: verification receipt (touch controls verified on 3400ac25e3)
+- **`THIS`:** 5B: visual polish (bloom threshold, fog base, finish curve, grass palette)
+- **`05731c529b9c7b2882984bd6043e8655b193a45e`:** 5A: verification receipt (touch controls verified on 3400ac25e3)
 - **`3400ac25e3764d88aa9c4afcb554804667375d27`:** 5A: touch controls (joystick, action, run, menu) for touch devices
 - **`4fa1d14dde7ec248db585b5b0900ec41c397e5f6`:** 4A: final review receipt after grass fix (FINAL_REVIEW)
 - **`f84f1b010dffe4a0553a57debf250d6a76142191`:** 4A: fix grass/tree shader (positionGeometry), soften godrays and SSR

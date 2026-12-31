@@ -304,7 +304,7 @@ export class Environment {
     this.skyHorizon.copy(fc);
     this.U.fogColor.value.copy(fc);
     const volc = biome === Biome.Volcano ? 0.0007 : 0;
-    this.U.fogDensity.value = 0.00045 + this.cur.fog * 0.0042 + this.cur.rain * 0.0009 + volc + this.twilight * 0.0001;
+    this.U.fogDensity.value = 0.0003 + this.cur.fog * 0.0036 + this.cur.rain * 0.0008 + volc + this.twilight * 0.0001;
     this.U.fogBase.value = 4 + this.playerY * 0.1;
     this.U.fogFalloff.value = lerp(0.016, 0.006, this.cur.fog);
     (this.scene.background as THREE.Color).copy(fc);

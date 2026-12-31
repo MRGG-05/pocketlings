@@ -36,9 +36,13 @@ Für Spielstände auf dem Server eine `.env.local` anlegen:
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/app_db
 ```
 
-Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` zeigt
-`/api/saves` den Fehler 500 und das Spiel sichert nur lokal im Browser
-(`localStorage`, Schlüssel `pocketlings.backup.v1`).
+Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` läuft das Spiel
+trotzdem: `/api/saves` und `/api/health` antworten mit 503 („Datenbank nicht konfiguriert“),
+und das Spiel sichert nur lokal im Browser. Lokale Sicherungen liegen pro Spielplatz unter
+`pocketlings.backup.v1.1`, `.2` und `.3` in `localStorage`.
+
+**Spielstand löschen:** Der Eintrag auf dem Server und die lokale Sicherung dieses Platzes
+werden zusammen gelöscht. „Weiterspielen“ nimmt den neuesten Stand (Server oder Sicherung).
 
 ## Steuerung
 

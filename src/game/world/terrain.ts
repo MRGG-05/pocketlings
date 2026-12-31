@@ -63,6 +63,7 @@ export function createTerrainMaterial(
   tex: TerrainTextures,
   detail: DetailTextures,
   parallax: boolean,
+  micro = false,
 ) {
   const wp: N = positionWorld;
   const uvS = worldToUV(wp.xz);
@@ -201,6 +202,20 @@ export function createTerrainMaterial(
   );
   albedo = mix(albedo, vec3(0.84, 0.89, 0.97), snow.mul(0.92));
   rough = mix(rough, float(0.55), snow);
+
+  // Feindetails im Nahbereich: Körnung in Farbe, Rauheit und Normale (UHD-Eindruck).
+  if (micro) {
+    const near: N = smoothstep(6, 24, dist).oneMinus();
+    const uvA: N = wp.xz.div(1.9);
+    const n1: N = texture(detail.macro, uvA).g;
+    const n2: N = texture(detail.macro, wp.xz.div(0.62).add(0.37)).b;
+    const grain: N = n1.sub(0.5).add(n2.sub(0.5).mul(0.8)).mul(near);
+    albedo = albedo.mul(grain.mul(0.3).add(1));
+    rough = saturate(rough.add(grain.mul(0.2)));
+    const hx: N = texture(detail.macro, uvA.add(vec2(0.008, 0))).g.sub(n1);
+    const hz: N = texture(detail.macro, uvA.add(vec2(0, 0.008))).g.sub(n1);
+    perturb = perturb.add(vec3(hx, 0, hz).mul(near.mul(-3.5)));
+  }
 
   // Wet shoreline, rain wetness and puddles.
   const shore: N = smoothstep(0.2, 1.0, wp.y).oneMinus().mul(smoothstep(-1.5, -0.2, wp.y));

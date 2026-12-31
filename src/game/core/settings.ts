@@ -22,6 +22,7 @@ export interface GraphicsSettings {
   textureQuality: 512 | 1024 | 2048;
   anisotropy: number;
   parallax: boolean;
+  microDetail: boolean;
   grassDensity: number;
   detailDistance: number;
   planarReflections: boolean;
@@ -59,6 +60,7 @@ const base: GraphicsSettings = {
   textureQuality: 1024,
   anisotropy: 16,
   parallax: true,
+  microDetail: true,
   grassDensity: 0.8,
   detailDistance: 1,
   planarReflections: true,
@@ -89,6 +91,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
     textureQuality: 512,
     anisotropy: 4,
     parallax: false,
+    microDetail: false,
     grassDensity: 0.3,
     detailDistance: 0.65,
     planarReflections: false,
@@ -112,6 +115,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
     textureQuality: 1024,
     anisotropy: 8,
     parallax: false,
+    microDetail: false,
     grassDensity: 0.55,
     detailDistance: 0.85,
     planarReflections: false,
@@ -135,6 +139,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
     textureQuality: 1024,
     anisotropy: 16,
     parallax: true,
+    microDetail: true,
     grassDensity: 0.8,
     detailDistance: 1,
     planarReflections: true,
@@ -158,6 +163,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
     textureQuality: 2048,
     anisotropy: 16,
     parallax: true,
+    microDetail: true,
     grassDensity: 1,
     detailDistance: 1.35,
     planarReflections: true,

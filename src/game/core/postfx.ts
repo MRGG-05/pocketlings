@@ -188,7 +188,8 @@ export class PostFx {
         const jitter: N = fract(interleavedGradientNoise(screenCoordinate.xy));
         const cosA: N = dot(dir, U.sunDir);
         const g = 0.62;
-        const phase: N = float((1 - g * g) / 7).div(pow(float(1 + g * g).sub(cosA.mul(2 * g)).max(0.05), 1.5));
+        // Vorwärtsstreuung begrenzen, sonst wäscht Gegenlicht das ganze Bild aus.
+        const phase: N = float((1 - g * g) / 7).div(pow(float(1 + g * g).sub(cosA.mul(2 * g)).max(0.05), 1.5)).min(0.42);
         const light: N = U.skyLight.mul(0.3).add(U.sunColor.mul(U.sunStrength).mul(phase.add(0.08)));
         const transmittance: N = float(1).toVar();
         const scatter: N = vec3(0).toVar();
@@ -229,7 +230,7 @@ export class PostFx {
       })();
       const rayTex: N = rtt(rays, null, null, { resolutionScale: 0.5 });
       this.disposables.push(rayTex);
-      color = color.add(rayTex.sample(screenUV).r.mul(U.sunColor).mul(this.sunVisible).mul(1.15));
+      color = color.add(rayTex.sample(screenUV).r.mul(U.sunColor).mul(this.sunVisible).mul(0.6));
     }
 
     let graded: N = vec4(color, 1);
@@ -262,9 +263,9 @@ export class PostFx {
         depthSum = depthSum.add(linear(u));
         normalSum = normalSum.add(length(normalTex.sample(u).xyz.sub(centre)));
       }
-      const depthEdge: N = smoothstep(0.035, 0.09, abs(depthSum.sub(viewDist.mul(4))).div(viewDist));
-      const normalEdge: N = smoothstep(1.1, 2.0, normalSum);
-      const edge: N = saturate(depthEdge.add(normalEdge.mul(0.45))).mul(smoothstep(12, 55, viewDist).oneMinus()).mul(geometry);
+      const depthEdge: N = smoothstep(0.055, 0.13, abs(depthSum.sub(viewDist.mul(4))).div(viewDist));
+      const normalEdge: N = smoothstep(1.6, 2.6, normalSum);
+      const edge: N = saturate(depthEdge.add(normalEdge.mul(0.3))).mul(smoothstep(12, 55, viewDist).oneMinus()).mul(geometry);
       rgb = rgb.mul(mix(float(1), float(0.5), edge));
     }
 
@@ -300,7 +301,7 @@ export class PostFx {
     const facing = this.forward.dot(sun);
     this.tmp.copy(this.camPos.value).addScaledVector(sun, 1000).project(camera);
     this.sunUv.value.set(this.tmp.x * 0.5 + 0.5, 0.5 - this.tmp.y * 0.5);
-    const low = 1 + (1 - Math.min(1, Math.max(0, sun.y * 2.2))) * 0.8;
+    const low = 1 + (1 - Math.min(1, Math.max(0, sun.y * 2.2))) * 0.25;
     this.sunVisible.value = Math.max(0, Math.min(1, (facing - 0.15) * 2.2)) * (U.sunStrength.value as number) * low * (sun.y > -0.03 ? 1 : 0);
   }
 

@@ -190,7 +190,7 @@ export async function createTerrainTextures(
       fn: (p, _x, y, o) => {
         const f = fbmAt(p);
         const ripple = Math.sin((y / s) * Math.PI * 2 * 13 + n8[p] * 7 + n4[p] * 6);
-        mixRGB([222, 182, 118], [248, 218, 156], f * 1.6 - 0.3 + ripple * 0.14 + (n128[p] - 0.5) * 0.45, o.color);
+        mixRGB([210, 170, 108], [236, 204, 142], f * 1.6 - 0.3 + ripple * 0.14 + (n128[p] - 0.5) * 0.45, o.color);
         o.height = 0.45 + ripple * 0.26 + n128[p] * 0.16 + f * 0.1;
         o.rough = 0.78 + n64[p] * 0.14;
       },

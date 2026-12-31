@@ -276,8 +276,8 @@ export class Engine {
         t.needsUpdate = true;
       }
     }
-    if (a.parallax !== g.parallax) {
-      const material = this.world.buildTerrainMaterial(g.parallax);
+    if (a.parallax !== g.parallax || a.microDetail !== g.microDetail) {
+      const material = this.world.buildTerrainMaterial(g.parallax, g.microDetail);
       const old = this.world.terrain.material;
       this.world.terrain.material = material;
       this.world.terrain.group.traverse((o) => {
@@ -297,6 +297,8 @@ export class Engine {
 
   /** Zählt gerenderte Bilder (für automatische Tests). */
   frameNo = 0;
+  private viewDir = new Vector3();
+  private glare = 0;
 
   private frame() {
     this.frameNo++;
@@ -334,6 +336,9 @@ export class Engine {
     const focusPoint = this.mode === "title" ? this.camLook : player.position;
     const snap = this.world.shadowSnap;
     const sunFocus = new Vector3(Math.round(focusPoint.x / snap) * snap, focusPoint.y, Math.round(focusPoint.z / snap) * snap);
+    // Regen nur in Regenregionen: Wüste, Canyon und Vulkan bleiben trockener.
+    const rainBiome = hf.biome(focusPoint.x, focusPoint.z);
+    env.regionRainTarget = rainBiome === "desert" ? 0.08 : rainBiome === "canyon" || rainBiome === "volcano" ? 0.3 : 1;
     env.update(dt, sunFocus, this.renderer, !paused);
 
     // Shared uniforms that follow the camera and the player.
@@ -351,12 +356,16 @@ export class Engine {
     structures.update(dt);
     const biome = hf.biome(player.position.x, player.position.z);
     const green = !["desert", "volcano", "canyon", "sea"].includes(biome);
-    particles.update(env.season, U.nightFactor.value, env.params.rain, env.snowfall, green, env.time);
+    particles.update(env.season, U.nightFactor.value, env.params.rain * env.regionRain, env.snowfall, green, env.time);
     this.lanterns.update(dt, focusPoint, U.nightFactor.value);
     this.updateContactShadows();
     this.updateAudio(dt, green);
 
-    this.renderer.toneMappingExposure = env.exposure * this.settings.graphics.exposure;
+    // Blick in die Sonne: Belichtung etwas zurücknehmen (wie eine Kamera-Automatik).
+    const view = camera.getWorldDirection(this.viewDir);
+    const glare = Math.max(0, view.dot(U.sunDir.value as Vector3) - 0.6) * 2.5 * (U.sunStrength.value as number);
+    this.glare += (Math.min(1, glare) - this.glare) * Math.min(1, dt * 2);
+    this.renderer.toneMappingExposure = env.exposure * this.settings.graphics.exposure * (1 - this.glare * 0.22);
     this.renderer.info.reset();
     if (this.postfx) {
       this.postfx.update(camera.position.distanceTo(this.camLook));

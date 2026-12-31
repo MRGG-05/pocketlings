@@ -314,7 +314,8 @@ export class Flora {
     mat.positionNode = this.sway(0.09);
     const view: N = normalize((positionWorld as N).sub(cameraPosition));
     const back: N = pow(max(dot(view, U.sunDir), 0), 5).mul(U.sunStrength);
-    mat.emissiveNode = color.mul(back.mul(0.45).add(float(0.05).mul(float(1).sub(U.nightFactor))));
+    // Etwas Eigenlicht, damit Kronen im Anime-Stil auch von unten farbig bleiben.
+    mat.emissiveNode = color.mul(back.mul(0.45).add(float(0.16).mul(float(1).sub(U.nightFactor))));
     return mat;
   }
 

@@ -90,6 +90,9 @@ export class Environment {
   readonly lightDir = new Vector3(0.4, 0.8, 0.3).normalize();
   flash = 0;
   snowfall = 0;
+  /** 0..1, wie viel vom globalen Regen in der aktuellen Region ankommt. */
+  regionRain = 1;
+  regionRainTarget = 1;
   onThunder: (() => void) | null = null;
   onSeasonChange: ((s: Season) => void) | null = null;
 
@@ -249,11 +252,13 @@ export class Environment {
 
     // Precipitation: winter turns rain into snow (mild climate, soft flakes).
     const winter = this.season === "winter";
-    this.snowfall = winter ? Math.max(p.rain, 0.12) : 0;
-    U.rain.value = winter ? 0 : p.rain;
-    if (!winter && p.rain > 0.15) {
-      U.wetness.value = Math.min(1, U.wetness.value + dt * 0.055 * p.rain);
-      U.puddles.value = Math.min(1, U.puddles.value + dt * 0.028 * p.rain);
+    this.regionRain += (this.regionRainTarget - this.regionRain) * (1 - Math.exp(-dt * 0.8));
+    const rain = p.rain * this.regionRain;
+    this.snowfall = winter ? Math.max(p.rain, 0.12) * this.regionRain : 0;
+    U.rain.value = winter ? 0 : rain;
+    if (!winter && rain > 0.15) {
+      U.wetness.value = Math.min(1, U.wetness.value + dt * 0.055 * rain);
+      U.puddles.value = Math.min(1, U.puddles.value + dt * 0.028 * rain);
     } else {
       U.wetness.value = Math.max(0, U.wetness.value - dt * 0.011);
       U.puddles.value = Math.max(0, U.puddles.value - dt * 0.0062);

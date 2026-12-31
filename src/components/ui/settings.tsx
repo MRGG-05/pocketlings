@@ -109,11 +109,12 @@ export function GraphicsPanel() {
       <div className="grid gap-x-6 md:grid-cols-2">
         <section>
           <h3 className="section-title">Auflösung & Details</h3>
-          <Slider label="Render-Skalierung" value={g.renderScale} min={0.5} max={1.5} step={0.05} format={percent} onChange={(renderScale) => set({ renderScale })} />
+          <Slider label="Render-Skalierung" value={g.renderScale} min={0.5} max={2} step={0.05} format={percent} onChange={(renderScale) => set({ renderScale })} />
           <Select label="Max. Pixeldichte" value={g.maxPixelRatio} options={[[1, "1×"], [1.5, "1.5×"], [2, "2× (Retina)"]]} onChange={(maxPixelRatio) => set({ maxPixelRatio })} />
           <Select label="Texturauflösung" hint="Neuladen nötig" value={g.textureQuality} options={[[512, "512 px"], [1024, "1024 px (HQ)"], [2048, "2048 px (UHD)"]]} onChange={(textureQuality) => set({ textureQuality })} />
           <Select label="Anisotrope Filterung" value={g.anisotropy} options={[[1, "Aus"], [4, "4×"], [8, "8×"], [16, "16×"]]} onChange={(anisotropy) => set({ anisotropy })} />
           <Toggle label="Parallax-Mapping" hint="Tiefe in Pflaster, Wegen und Fels" value={g.parallax} onChange={(parallax) => set({ parallax })} />
+          <Toggle label="Feindetails (UHD-Nahbereich)" hint="Körnung und Relief direkt vor der Kamera" value={g.microDetail} onChange={(microDetail) => set({ microDetail })} />
           <Slider label="Grasdichte" value={g.grassDensity} min={0} max={1} step={0.05} format={percent} onChange={(grassDensity) => set({ grassDensity })} />
           <Slider label="Detailsichtweite" value={g.detailDistance} min={0.5} max={1.5} step={0.05} format={percent} onChange={(detailDistance) => set({ detailDistance })} />
           <Slider label="Partikeldichte" value={g.particles} min={0.25} max={1.5} step={0.05} format={percent} onChange={(particles) => set({ particles })} />

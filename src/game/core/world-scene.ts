@@ -38,7 +38,7 @@ export interface World {
   terrainTextures: TerrainTextures;
   csm: CSMShadowNode | null;
   shadowSnap: number;
-  buildTerrainMaterial: (parallax: boolean) => ReturnType<typeof createTerrainMaterial>;
+  buildTerrainMaterial: (parallax: boolean, micro: boolean) => ReturnType<typeof createTerrainMaterial>;
   textures: Texture[];
 }
 
@@ -100,9 +100,9 @@ export async function buildWorld(
   await nextFrame();
   const splatA = createSplatTexture(hf.splatA);
   const splatB = createSplatTexture(hf.splatB);
-  const buildTerrainMaterial = (parallax: boolean) =>
-    createTerrainMaterial(splatA, splatB, terrainTextures, detail, parallax);
-  const terrain = new Terrain(hf, buildTerrainMaterial(settings.parallax));
+  const buildTerrainMaterial = (parallax: boolean, micro: boolean) =>
+    createTerrainMaterial(splatA, splatB, terrainTextures, detail, parallax, micro);
+  const terrain = new Terrain(hf, buildTerrainMaterial(settings.parallax, settings.microDetail));
   scene.add(terrain.group);
   const heightTex = createHeightTexture(hf);
   const env = new Environment(scene);

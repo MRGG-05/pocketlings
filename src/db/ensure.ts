@@ -1,11 +1,12 @@
 import { sql } from "drizzle-orm";
-import { db } from "@/db";
+import { getDb } from "@/db";
 
 let ready: Promise<void> | null = null;
 
 /** Creates the save game table on fresh databases (idempotent, once per process). */
 export function ensureSchema(): Promise<void> {
   ready ??= (async () => {
+    const db = getDb();
     await db.execute(sql`
       create table if not exists save_games (
         id uuid primary key default gen_random_uuid(),

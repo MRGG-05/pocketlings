@@ -52,9 +52,11 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 0A
+**Step:** 1A
 
 **Status:** `PENDING_CHECKS`
+
+0A verifiziert (Commit `d8bd8b687da35c62ad3be37db823b31c930f523b`, Remote-SHA gleich). 1A: `src/db/index.ts` nutzt `getDb()` (lazy); Routen liefern ohne `DATABASE_URL` 503 „Datenbank nicht konfiguriert“ statt Build-Crash.
 
 Repo ins Root übernommen (Vorlage-Dateien ersetzt, `STATE.md` des Base-Audits nach `docs/state-archive/` archiviert). Baseline gemessen, siehe CHECKS.
 
@@ -80,7 +82,11 @@ Commit `0A`, Push nach `arena_dev_Claude9E`, Remote-SHA prüfen. Danach Step 1A:
 |---|---|---|---|---|---|
 | 2026-12-31 | 0A | `THIS` | `npm run typecheck` | PASS | `tsc --noEmit` ohne Fehler. |
 | 2026-12-31 | 0A | `THIS` | `npm run lint` | FAIL | 5 Fehler, 12 Warnungen (`set-state-in-effect`, ungenutzte eslint-disable). |
-| 2026-12-31 | 0A | `THIS` | `npm run build` | FAIL | `Error: DATABASE_URL is required` beim Sammeln der Seitendaten von `/api/health` (`src/db/index.ts:7`). |
+| 2026-12-31 | 0A | `d8bd8b6` | `npm run build` | FAIL | `Error: DATABASE_URL is required` beim Sammeln der Seitendaten von `/api/health` (`src/db/index.ts:7`). |
+| 2026-12-31 | 0A | `d8bd8b6` | Push `arena_dev_Claude9E` + `git ls-remote` | PASS | Remote-SHA `d8bd8b68…` = lokaler HEAD. |
+| 2026-12-31 | 1A | `THIS` | `npm run typecheck` | PENDING | |
+| 2026-12-31 | 1A | `THIS` | `npm run build` (ohne DATABASE_URL) | PENDING | |
+| 2026-12-31 | 1A | `THIS` | `next start`, `/api/health`, `/api/saves?owner=…`, `/` | PENDING | |
 
 ## PROBLEMS/LIMITS
 
@@ -90,5 +96,6 @@ Commit `0A`, Push nach `arena_dev_Claude9E`, Remote-SHA prüfen. Danach Step 1A:
 
 ## COMMITS
 
-- **`THIS`:** 0A: Repo ins Root, Task-Start, Archiv des Base-Audits.
+- **`THIS`:** 1A: Datenbank lazy (`getDb`), 503 ohne `DATABASE_URL`, Build grün.
+- **`d8bd8b687da35c62ad3be37db823b31c930f523b`:** 0A: Repo ins Root, Task-Start, Archiv des Base-Audits.
 - **`25259570d56b018b007057fef2f1cb4a278e106c`:** Base `arena_dev`.

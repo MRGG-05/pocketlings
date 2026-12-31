@@ -47,20 +47,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2J
+**Step:** 2I
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-2J: eine Sicherung pro Platz, Server- und Gerätestände werden zusammengeführt, Löschen entfernt beides, Stände werden vor dem Laden geprüft. Auf `7acf82e` geprüft, auch Ende-zu-Ende mit PostgreSQL.
+2I: `npm run build:play` erzeugt `play/pocketlings.html`; per Doppelklick-Datei komplett durchgespielt. Noch offen: Prüfung auf dem gepushten Stand.
 
 ### NEXT STEP
 
-Issues prüfen (`AN:AGENT 05`). Dann 2H (Doku, Abschlussprüfung, Antwort in Issue #2) und 2I (`play/pocketlings.html`, Issue #3).
+Auf dem 2I-Commit prüfen (Build, Datei identisch, Tests). Dann 2H: Doku, Screenshots, Antwort in Issue #2 und #3.
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`play/pocketlings.html`** (2I): Spielbare Einzeldatei (Issue #3).
+- **`package.json`** (2I): `npm run build:play`.
 - **`src/game/core/saves.ts`** (2J): Sicherung pro Platz, Migration der alten Sicherung, kaputte Stände beiseitelegen, Zusammenführen mit dem Server.
 - **`src/game/core/engine.ts, src/components/ui/screens.tsx`** (2J): Weiterspielen und Löschen pro Platz; Liste bleibt ohne Server erhalten.
 - **`src/lib/save-validation.ts`** (2J): Unbekannte Attacken und Zustände ablehnen.
@@ -91,6 +93,7 @@ Issues prüfen (`AN:AGENT 05`). Dann 2H (Doku, Abschlussprüfung, Antwort in Iss
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 07:06 | 2I | `THIS` | `npm run build:play` vergleichen, `npm test`, `npm run typecheck`, `npm run build` | PENDING | Nach dem Push prüfen. |
 | 2026-12-31 06:36 | 2J | `7acf82e` | `npm test` | PASS | 7 von 7 Tests. |
 | 2026-12-31 06:36 | 2J | `7acf82e` | `npm run typecheck`, `npm run build` | PASS | Ohne Fehler. |
 | 2026-12-31 06:36 | 2J | `7acf82e` | `npm run lint` | PASS | 4 Fehler, 12 Warnungen (besser als Ausgangsstand). |
@@ -135,7 +138,8 @@ Issues prüfen (`AN:AGENT 05`). Dann 2H (Doku, Abschlussprüfung, Antwort in Iss
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2J (nur `STATE.md`).
+- **`THIS`:** 2I: Spielbare Einzeldatei.
+- **`247b78f`:** Beleg 2J (nur `STATE.md`).
 - **`7acf82e`:** 2J: Speicher-Fehler 2–4 behoben, Tests.
 - **`c52418b`:** Beleg 2G (nur `STATE.md`).
 - **`c656adb`:** 2G: Licht, Himmel, Wasser.

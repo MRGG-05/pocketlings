@@ -8,7 +8,8 @@
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "test": "esbuild tests/saves.test.ts --bundle --platform=node --format=esm --alias:@=./src --log-level=warning --outfile=node_modules/.cache/tests/saves.test.mjs && node --test node_modules/.cache/tests/saves.test.mjs",
-    "build:preview": "vite build --config preview/vite.config.mts"
+    "build:preview": "vite build --config preview/vite.config.mts",
+    "build:play": "npm run build:preview && mkdir -p play && cp dist/index.html play/pocketlings.html"
   },
   "dependencies": {
     "@types/three": "^0.188.0",

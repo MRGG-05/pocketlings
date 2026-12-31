@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_claude-A9`
 
-**Last Successful Commit:** `f84f1b010dffe4a0553a57debf250d6a76142191`
+**Last Successful Commit:** `3400ac25e3764d88aa9c4afcb554804667375d27`
 
 **Remote:** `origin`
 
@@ -44,7 +44,7 @@ Part of the Skill: arena-wa-state
 4. [x] *Part 4: Docs and release*
    - [x] *4A: Documentation, final build, PR*
 5. [ ] *Part 5: Session 2 – Touch input, polish, docs*
-   - [ ] *5A: Touch controls (joystick, action, run, menu) for touch devices*
+   - [x] *5A: Touch controls (joystick, action, run, menu) for touch devices*
    - [ ] *5B: Targeted visual polish (colour/lighting readability) if verified by screenshots*
 
 ## DETAILS
@@ -53,18 +53,19 @@ Part of the Skill: arena-wa-state
 
 **Step:** 5A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Touch controls implemented; build passes locally. Awaiting checks on the pushed SHA.
+Touch controls verified on `3400ac25e3764d88aa9c4afcb554804667375d27`.
 
 ### NEXT STEP
 
-Run the clean-worktree checks for 5A: `npm run build`, `tools/smoke.sh` (low, WebGL2), `tools/touch.mjs` (touch joystick + menu round trip) and the scripted `tools/e2e.js` gameplay test; then record the receipt.
+Implement step 5B: targeted visual polish (richer ground/foliage colours, cleaner fog/lighting balance) and verify with before/after screenshots on a clean checkout.
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`STATE.md`** (5A receipt): verification evidence, 5A ticked, next step 5B.
 - **`src/ui/TouchControls.tsx`** (5A, new): touch overlay – analog joystick (`setPointerCapture` with synthetic-pointer fallback), SVG icon buttons for action/run/menu, visibility rules (hidden while dialog/battle/menu open), `isTouchUI()` detection incl. `?touch=1|0`.
 - **`src/game/game.ts`** (5A): `touchMove`/`touchRun` state, analog movement blended into `movePlayer`, API `setTouchMove/setTouchRun/touchInteract`.
 - **`src/App.tsx`** (5A): mounts `TouchControls` on the play screen, `touch-none` on the 3D container.
@@ -75,6 +76,7 @@ Run the clean-worktree checks for 5A: `npm run build`, `tools/smoke.sh` (low, We
 
 #### COMPLETED STEPS
 
+- **5A**: clean checkout of `3400ac25e3764d88aa9c4afcb554804667375d27`: npm run build OK (dist 1,291,542 bytes); smoke low WebGL2 PASS (no console errors, 251 KB screenshot); tools/touch.mjs PASS (joystick moved player 0.56 u at SwiftShader speed, release stops, menu opens/closes, no errors); tools/e2e.js PASS (starter, heal 20, shop, catch, dex, trainer badge "Wellen-Orden", save, menu party, run)
 - **4A**: Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix (f84f1b010d)
 - **4A**: Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete (d5682fd1fb)
 - **1A**: Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete (d5682fd1fb)
@@ -89,7 +91,7 @@ Run the clean-worktree checks for 5A: `npm run build`, `tools/smoke.sh` (low, We
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 00:22Z | 5A | `THIS` | clean worktree npm run build; tools/smoke.sh low WebGL2; tools/touch.mjs; tools/e2e.js | PENDING | — |
+| 2026-12-31 00:27Z | 5A | `3400ac25e3764d88aa9c4afcb554804667375d27` | clean worktree (detached at SHA) npm run build; smoke low WebGL2 640x360; tools/touch.mjs; tools/e2e.js | PASS | clean build OK (dist 1,291,542 bytes); smoke: WebGL2 fallback, 0 console errors, frame 45, screenshot 251 KB; touch: joystick+action+menu present, analog move 0.56 u, release -> 0, menu open/close round trip, no errors; e2e: all gameplay steps pass; worktree unchanged afterwards |
 | 2026-12-28 20:24Z | 4A | `f84f1b010dffe4a0553a57debf250d6a76142191` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix |
 | 2026-12-28 20:20Z | 1A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | Same tested revision as above | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
 | 2026-12-28 20:20Z | 4A | `d5682fd1fbc8eb978a5a5eeb21f932efc577279a` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack (gtao, ssr, volumetric-fog, godrays, bloom, grading, vignette, film-grain, fxaa) no console errors, frame rendered; docs complete |
@@ -110,7 +112,8 @@ Run the clean-worktree checks for 5A: `npm run build`, `tools/smoke.sh` (low, We
 
 ## COMMITS
 
-- **`THIS`:** 5A: touch controls (joystick, action, run, menu) for touch devices
+- **`THIS`:** 5A: verification receipt (touch controls verified on 3400ac25e3)
+- **`3400ac25e3764d88aa9c4afcb554804667375d27`:** 5A: touch controls (joystick, action, run, menu) for touch devices
 - **`4fa1d14dde7ec248db585b5b0900ec41c397e5f6`:** 4A: final review receipt after grass fix (FINAL_REVIEW)
 - **`f84f1b010dffe4a0553a57debf250d6a76142191`:** 4A: fix grass/tree shader (positionGeometry), soften godrays and SSR
 - **`fea08c544d8eeb9fc2de5bc9c0c83bac7ec5707e`:** 4A: final review receipt (all steps passed)

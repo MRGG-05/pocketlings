@@ -47,20 +47,21 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2I
+**Step:** 2H
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-2I: Auf `8ea6c26` war die Datei nicht reproduzierbar (Tailwind durchsuchte `play/` mit). Korrektur: nur `src/` durchsuchen. Auf `a6e5f12` reproduzierbar und geprüft.
+2H: `README.md`, `HANDOFF.md` und Screenshots unter `docs/screenshots/` aktualisiert. Offen: Antwort in Issue #2/#3 und Endprüfung der Spieldatei.
 
 ### NEXT STEP
 
-Issues prüfen, dann 2H: Doku, Screenshots und Antwort in Issue #2 und #3.
+Spieldatei auf dem 2H-Commit öffnen (`file://`), dann Antwort in Issue #2 und #3. Nach jeder Runde: `npm run build:play` (Issue #3).
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`README.md, HANDOFF.md, docs/screenshots/`** (2H): Stand und Bilder.
 - **`src/app/globals.css`** (2I): Tailwind durchsucht nur `src/`.
 - **`play/pocketlings.html`** (2I): Spielbare Einzeldatei (Issue #3).
 - **`package.json`** (2I): `npm run build:play`.
@@ -95,6 +96,7 @@ Issues prüfen, dann 2H: Doku, Screenshots und Antwort in Issue #2 und #3.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 07:14 | 2H | `THIS` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PENDING | Nach dem Push. |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm run build` + `cmp` mit `play/pocketlings.html` | PASS | Identisch. |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm test`, `npm run typecheck`, `npm run lint` | PASS | 7 von 7 Tests; 4 Fehler, 12 Warnungen. |
 | 2026-12-31 07:03 | 2I | `a6e5f12` | Spieldatei über `file://`: neues Spiel, Gespräch, Starter, Laufen, Speichern | PASS | Ohne Konsolenfehler (vor dem CSS-Fix, gleicher Spielcode). |
@@ -133,6 +135,7 @@ Issues prüfen, dann 2H: Doku, Screenshots und Antwort in Issue #2 und #3.
 ## PROBLEMS/LIMITS
 
 - Vorschau `dist/index.html` hat keine Server-API: Spielstände bleiben dort nur im Browser.
+- Tailwind durchsucht nur `src/` (`src/app/globals.css`).
 - Ist der Server beim Start nicht erreichbar, entfernt Löschen nur die Gerätekopie; der Server-Stand erscheint später wieder.
 - `npm run lint` ist rot: 4 Fehler `react-hooks/set-state-in-effect`, 12 Warnungen (`HANDOFF.md` Fund 8).
 - `next build` ändert `next-env.d.ts`. Vor dem Commit zurücksetzen: `git checkout -- next-env.d.ts`.
@@ -143,7 +146,8 @@ Issues prüfen, dann 2H: Doku, Screenshots und Antwort in Issue #2 und #3.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2I (nur `STATE.md`).
+- **`THIS`:** 2H: Doku und Screenshots.
+- **`a6b6211`:** Beleg 2I (nur `STATE.md`).
 - **`a6e5f12`:** 2I: Korrektur, reproduzierbarer Bau.
 - **`8ea6c26`:** 2I: Spielbare Einzeldatei.
 - **`247b78f`:** Beleg 2J (nur `STATE.md`).

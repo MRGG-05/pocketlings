@@ -3,6 +3,20 @@
 Stand: 31.12.2026. Dieses Dokument übergibt das Projekt an den nächsten Agenten.
 Es wurde **kein** Fehler aus dem Audit repariert – der Code ist der Stand, der geprüft wurde.
 
+## 0. Stand 31.12.2026 (Agent `Claude_05`, Branch `arena_dev_Claude_05`)
+
+- **Arbeitsweise:** Aufträge und Fragen nur über GitHub-Issues, nur von Account `MRGG-05`.
+  Jede Issue braucht `VON: …` und `AN: …` (meine: `VON: AGENT 05`, `AN:AGENT 05`). Vor jedem Schritt prüfen.
+- **Issue #3 (Dauerregel):** Am Ende jeder Runde `npm run build:play` und `play/pocketlings.html` committen.
+- **Issue #2 erledigt:** mehr Welt-Details, Bauwerke (Windmühle, Pagode, Hof …), 3D-Karte,
+  überarbeitete und 12 neue Pocketlings (38 Arten), Himmel/Wasser-Effekte.
+- **Audit-Funde:** 2, 3 und 4 behoben (`npm test`). Fund 1: Build braucht keine Datenbank mehr,
+  Server-Speichern mit PostgreSQL getestet. Fund 11 teilweise (Liste bleibt ohne Server erhalten).
+  Fund 8: noch 4 Lint-Fehler. Die übrigen Funde sind offen.
+- **Vorschau:** `npm run build` erzeugt zusätzlich `dist/index.html` (`preview/`, ohne Server-API).
+- **Testen im unsichtbaren Browser:** Software-Grafik ist langsam (bis 20 s pro Bild). Niedriges
+  Profil über `localStorage` `pocketlings.settings.v1`; `window.__pocketlings` ist die Engine.
+
 ## 1. Worum es geht
 
 Ein 3D-Pocketlings-Spiel im Browser (Next.js, three.js). Man läuft in einer offenen Welt

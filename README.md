@@ -1,8 +1,17 @@
 # Pocketlings – Die Abenteuer in Hanami
 
 Ein gemütliches 3D-Monstersammel-Abenteuer im Anime-Stil für den Browser.
-Man erkundet eine offene Welt mit Jahreszeiten und Wetter, fängt Pocketlings, kämpft gegen
-wilde Kreaturen und vier Siegel-Trainer und weckt den Wächter am Glutschrein.
+Man erkundet eine offene Welt mit Jahreszeiten und Wetter, fängt 38 Pocketlings-Arten, kämpft
+gegen wilde Kreaturen und vier Siegel-Trainer und weckt den Wächter am Glutschrein.
+
+![Regenbogen über dem Dorf](docs/screenshots/regenbogen.jpg)
+
+## Sofort spielen (ohne Installation)
+
+1. [`play/pocketlings.html`](play/pocketlings.html) öffnen und oben rechts auf **Download raw file** (↓) klicken.
+2. Die Datei doppelt anklicken (am besten Chrome oder Edge).
+
+Spielstände bleiben im Browser gespeichert (drei Plätze).
 
 ## Technik
 
@@ -11,7 +20,7 @@ wilde Kreaturen und vier Siegel-Trainer und weckt den Wächter am Glutschrein.
 - Tailwind CSS 4
 - PostgreSQL über Drizzle ORM (optional – ohne Datenbank speichert der Browser lokal)
 
-## Starten
+## Starten (Entwicklung)
 
 ```bash
 npm install
@@ -20,13 +29,13 @@ npm run dev
 
 Danach <http://localhost:3000> öffnen.
 
-Weitere Befehle:
-
-```bash
-npm run typecheck
-npm run lint
-npm run build
-```
+| Befehl | Wirkung |
+|---|---|
+| `npm test` | Tests für das Speichern |
+| `npm run typecheck` | TypeScript prüfen |
+| `npm run lint` | Code-Regeln prüfen (noch 4 bekannte Fehler) |
+| `npm run build` | Next.js-App und Vorschau `dist/index.html` bauen |
+| `npm run build:play` | Spielbare Datei `play/pocketlings.html` neu erzeugen |
 
 ## Datenbank (optional)
 
@@ -36,9 +45,9 @@ Für Spielstände auf dem Server eine `.env.local` anlegen:
 DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5432/app_db
 ```
 
-Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` zeigt
-`/api/saves` den Fehler 500 und das Spiel sichert nur lokal im Browser
-(`localStorage`, Schlüssel `pocketlings.backup.v1`).
+Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` antwortet
+`/api/saves` mit Fehler 500 und das Spiel sichert nur im Browser
+(`localStorage`, je Platz ein Schlüssel `pocketlings.backup.v1.<Platz>`).
 
 ## Steuerung
 
@@ -57,6 +66,7 @@ Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` zei
 
 ## Dokumentation
 
-- [`HANDOFF.md`](HANDOFF.md) – Übergabe: Stand, Aufbau, alle offenen Audit-Funde, nächste Schritte
+- [`HANDOFF.md`](HANDOFF.md) – Übergabe: Stand, Aufbau, offene Funde, nächste Schritte
 - [`STATE.md`](STATE.md) – Fortschrittsstand im Format der Skill `skills/arena-wa-state`
 - [`AGENTS.md`](AGENTS.md) – Hinweise für Next.js-Agenten (wird von `next dev` gepflegt)
+- Aufträge und Fragen laufen über [GitHub-Issues](https://github.com/MRGG-05/pocketlings/issues)

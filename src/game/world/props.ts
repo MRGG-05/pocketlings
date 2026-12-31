@@ -154,8 +154,31 @@ function flowerBush(rnd: Rnd, petal: number) {
     [-0.3, 0.22, -0.14, 0.27],
     [0.05, 0.22, -0.32, 0.24],
   ];
+  const leaves: number[] = [];
   for (const [x, y, z, r] of blobs) {
-    parts.push(piece(new IcosahedronGeometry(r, 1), (p) => (p.y > y + r * 0.35 ? 0x6cbf44 : p.y > y - r * 0.2 ? 0x4a9a36 : 0x2f6b2b), matrix(x, y, z, 0, rnd() * 6, 0, 1, 0.85, 1), 0.06));
+    // Lumpy core plus many small leaf tips, so the bush reads as foliage.
+    const core = new IcosahedronGeometry(r * 0.86, 2);
+    const pos = core.attributes.position;
+    const q = V();
+    for (let i = 0; i < pos.count; i++) {
+      q.fromBufferAttribute(pos, i);
+      q.multiplyScalar(1 + simplex2(q.x * 11 + x * 7, q.z * 11 + q.y * 9) * 0.2);
+      pos.setXYZ(i, q.x, q.y, q.z);
+    }
+    core.computeVertexNormals();
+    parts.push(piece(core, (p) => (p.y > y + r * 0.35 ? 0x5fae3c : p.y > y - r * 0.2 ? 0x438a32 : 0x2b5f27), matrix(x, y, z, 0, rnd() * 6, 0, 1, 0.85, 1), 0.06));
+    for (let i = 0; i < 46; i++) {
+      const u = rnd() * Math.PI * 2;
+      const v = Math.acos(1 - rnd() * 1.6);
+      const dx = Math.cos(u) * Math.sin(v);
+      const dy = Math.cos(v);
+      const dz = Math.sin(u) * Math.sin(v);
+      const cx = x + dx * r * 0.82;
+      const cy = y + dy * r * 0.7;
+      const cz = z + dz * r * 0.82;
+      const w = 0.05 + rnd() * 0.035;
+      leaves.push(cx - dz * w, cy, cz + dx * w, cx + dz * w, cy, cz - dx * w, cx + dx * 0.14, cy + dy * 0.12 + 0.03, cz + dz * 0.14);
+    }
     for (let i = 0; i < 9; i++) {
       const u = rnd() * Math.PI * 2;
       const v = rnd() * 1.25;
@@ -166,6 +189,7 @@ function flowerBush(rnd: Rnd, petal: number) {
       if (i % 3 === 0) parts.push(piece(new IcosahedronGeometry(0.024, 0), 0xffe066, matrix(fx, fy + 0.035, fz), 0.06));
     }
   }
+  parts.push(blades(leaves, (p) => (p.y > 0.45 ? 0x86d455 : p.y > 0.22 ? 0x5cae3e : 0x3c7d30), 0.07));
   return merge(parts);
 }
 

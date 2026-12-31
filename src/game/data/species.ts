@@ -182,6 +182,78 @@ const list: Species[] = [
     description: "Ein Wolkendrache aus alten Sagen. Er zeigt sich nur bei Regen über dem Möwenkap.",
     habitat: "Möwenkap bei Regen", height: 3.2, weight: 90, color: "#7fd6ff",
   },
+  {
+    id: "quakki", dex: 27, name: "Quakki", types: ["wasser"], base: { hp: 48, atk: 50, def: 46, spd: 58 }, xpYield: 62, catchRate: 170, evolvesTo: { id: "quakron", level: 18 },
+    learnset: [[1, "rempler"], [4, "blubberstrahl"], [9, "flitzer"], [13, "glitzerschrei"], [18, "wellenschlag"], [28, "sturmflut"]],
+    description: "Ein fröhlicher Laubfrosch. Sein Quaken kündigt den nächsten Regenschauer an.",
+    habitat: "Spiegelsee & Klarfluss", height: 0.4, weight: 3.2, color: "#74d24c",
+  },
+  {
+    id: "quakron", dex: 28, name: "Quakron", types: ["wasser", "pflanze"], base: { hp: 80, atk: 72, def: 68, spd: 66 }, xpYield: 145, catchRate: 75,
+    learnset: [[1, "rempler"], [1, "blubberstrahl"], [18, "rankenhieb"], [22, "wellenschlag"], [26, "blattklinge"], [32, "sturmflut"]],
+    description: "Trägt stolz ein Seerosenblatt mit Blüte. Man nennt es den König des Spiegelsees.",
+    habitat: "Entwickelt sich aus Quakki", height: 1.1, weight: 27, color: "#2f9e54",
+  },
+  {
+    id: "falterin", dex: 29, name: "Falterin", types: ["luft", "pflanze"], base: { hp: 52, atk: 58, def: 46, spd: 84 }, xpYield: 88, catchRate: 110, flying: true,
+    learnset: [[1, "windstoss"], [5, "rankenhieb"], [10, "traumstaub"], [15, "blattklinge"], [22, "wirbelsturm"], [28, "bluetensturm"]],
+    description: "Ihre bunten Flügel verstreuen Blütenstaub, aus dem neue Blumen wachsen.",
+    habitat: "Blumenwiesen & Wald", height: 0.6, weight: 1.1, color: "#ff6fae",
+  },
+  {
+    id: "eulina", dex: 30, name: "Eulina", types: ["mystik", "luft"], base: { hp: 62, atk: 66, def: 56, spd: 70 }, xpYield: 92, catchRate: 90, flying: true,
+    learnset: [[1, "geisterlicht"], [6, "windstoss"], [12, "traumstaub"], [18, "fluegelhieb"], [24, "mondschein"], [30, "sternenregen"]],
+    description: "Eine weise kleine Eule. Sie liest Träume und wacht nachts über den Wald.",
+    habitat: "Flüsterwald bei Nacht", height: 0.7, weight: 5.4, color: "#6c58a6",
+  },
+  {
+    id: "schildi", dex: 31, name: "Schildi", types: ["wasser", "gestein"], base: { hp: 54, atk: 54, def: 86, spd: 30 }, xpYield: 80, catchRate: 140,
+    learnset: [[1, "rempler"], [1, "panzern"], [6, "blubberstrahl"], [12, "kieselwurf"], [19, "wellenschlag"], [27, "felssturz"]],
+    description: "Auf ihrem Panzer wächst ein kleiner Garten. Sie hat es niemals eilig.",
+    habitat: "Strände & Spiegelsee", height: 0.5, weight: 16, color: "#2f8f7a",
+  },
+  {
+    id: "frostino", dex: 32, name: "Frostino", types: ["eis", "wasser"], base: { hp: 58, atk: 56, def: 60, spd: 50 }, xpYield: 82, catchRate: 130,
+    learnset: [[1, "rempler"], [4, "frosthauch"], [10, "blubberstrahl"], [16, "eiszapfen"], [22, "panzern"], [30, "schneesturm"]],
+    description: "Ein Pinguin mit rotem Schal, der die steilsten Hänge auf dem Bauch hinabrutscht.",
+    habitat: "Nebelgipfel-Gebirge", height: 0.6, weight: 9.5, color: "#2f4f86",
+  },
+  {
+    id: "buddl", dex: 33, name: "Buddl", types: ["gestein", "normal"], base: { hp: 50, atk: 68, def: 50, spd: 48 }, xpYield: 68, catchRate: 170,
+    learnset: [[1, "kratzer"], [5, "kieselwurf"], [10, "biss"], [16, "kopfnuss"], [22, "felssturz"], [30, "bergzorn"]],
+    description: "Ein Maulwurf mit Grubenhelm. Seine Tunnel reichen bis unter das Dorf.",
+    habitat: "Wiesen & Canyon", height: 0.5, weight: 11, color: "#7d5a48",
+  },
+  {
+    id: "skorpi", dex: 34, name: "Skorpi", types: ["gestein"], base: { hp: 48, atk: 74, def: 62, spd: 58 }, xpYield: 88, catchRate: 120,
+    learnset: [[1, "kratzer"], [6, "kieselwurf"], [11, "anfeuern"], [17, "biss"], [23, "felssturz"], [31, "bergzorn"]],
+    description: "Sein Stachel leuchtet in der Wüstennacht. Es ist wehrhaft, aber sehr treu.",
+    habitat: "Goldsand-Wüste & Canyon", height: 0.6, weight: 13, color: "#d5703c",
+  },
+  {
+    id: "wurzli", dex: 35, name: "Wurzli", types: ["pflanze", "mystik"], base: { hp: 70, atk: 58, def: 72, spd: 30 }, xpYield: 84, catchRate: 120,
+    learnset: [[1, "rempler"], [5, "rankenhieb"], [10, "panzern"], [14, "traumstaub"], [18, "sonnenkraft"], [24, "blattklinge"], [30, "bluetensturm"]],
+    description: "Ein wandelnder Baumstumpf. Wo es rastet, sprießen über Nacht Pilze.",
+    habitat: "Flüsterwald", height: 0.8, weight: 22, color: "#9a6b45",
+  },
+  {
+    id: "seesti", dex: 36, name: "Seesti", types: ["wasser", "mystik"], base: { hp: 52, atk: 52, def: 58, spd: 52 }, xpYield: 72, catchRate: 150,
+    learnset: [[1, "blubberstrahl"], [6, "glitzerschrei"], [11, "geisterlicht"], [17, "wellenschlag"], [23, "mondschein"], [30, "sternenregen"]],
+    description: "Ein Seestern, dessen Spitzen wie kleine Sterne funkeln, wenn er träumt.",
+    habitat: "Strände & Azurmeer", height: 0.5, weight: 4.8, color: "#ff7488",
+  },
+  {
+    id: "dracli", dex: 37, name: "Dracli", types: ["feuer", "luft"], base: { hp: 60, atk: 74, def: 56, spd: 68 }, xpYield: 110, catchRate: 60,
+    learnset: [[1, "kratzer"], [5, "glutfunke"], [10, "windstoss"], [15, "biss"], [20, "flammenwirbel"], [26, "fluegelhieb"], [34, "inferno"]],
+    description: "Ein junger Drache, der noch fliegen übt. Niest er, fliegen die Funken.",
+    habitat: "Glutberg", height: 0.9, weight: 19, color: "#ee5a32",
+  },
+  {
+    id: "waschi", dex: 38, name: "Waschi", types: ["normal"], base: { hp: 56, atk: 60, def: 50, spd: 70 }, xpYield: 72, catchRate: 160,
+    learnset: [[1, "kratzer"], [5, "flitzer"], [9, "glitzerschrei"], [14, "biss"], [20, "kopfnuss"], [26, "anfeuern"]],
+    description: "Ein neugieriger Waschbär. Nachts durchstöbert er die Marktstände.",
+    habitat: "Dörfer bei Nacht", height: 0.6, weight: 8.2, color: "#9698a8",
+  },
 ];
 
 export const SPECIES: Record<string, Species> = Object.fromEntries(list.map((s) => [s.id, s]));
@@ -198,6 +270,8 @@ export interface SpawnEntry {
 
 export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
   meadow: [
+    { species: "falterin", weight: 10, min: 4, max: 9, when: "day" },
+    { species: "buddl", weight: 9, min: 4, max: 9 },
     { species: "muemmel", weight: 30, min: 2, max: 7 },
     { species: "piepo", weight: 25, min: 2, max: 7 },
     { species: "woelkli", weight: 14, min: 4, max: 9, when: "day" },
@@ -206,14 +280,21 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "irrlumi", weight: 20, min: 6, max: 10, when: "night" },
   ],
   village: [
+    { species: "waschi", weight: 14, min: 3, max: 6, when: "night" },
     { species: "muemmel", weight: 30, min: 2, max: 4 },
     { species: "piepo", weight: 25, min: 2, max: 4 },
   ],
   town: [
+    { species: "waschi", weight: 10, min: 4, max: 7, when: "night" },
+    { species: "seesti", weight: 6, min: 4, max: 8 },
     { species: "piepo", weight: 30, min: 3, max: 6 },
     { species: "krabbix", weight: 8, min: 4, max: 7 },
   ],
   forest: [
+    { species: "wurzli", weight: 12, min: 6, max: 11 },
+    { species: "eulina", weight: 22, min: 8, max: 13, when: "night" },
+    { species: "falterin", weight: 7, min: 6, max: 10, when: "day" },
+    { species: "waschi", weight: 8, min: 5, max: 10 },
     { species: "pilzo", weight: 30, min: 5, max: 11 },
     { species: "muemmel", weight: 12, min: 5, max: 9 },
     { species: "voltigel", weight: 14, min: 6, max: 11 },
@@ -221,40 +302,54 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "irrlumi", weight: 30, min: 8, max: 13, when: "night" },
   ],
   coast: [
+    { species: "schildi", weight: 14, min: 6, max: 12 },
+    { species: "seesti", weight: 14, min: 5, max: 11 },
     { species: "krabbix", weight: 30, min: 4, max: 10 },
     { species: "piepo", weight: 15, min: 4, max: 9 },
     { species: "quallina", weight: 15, min: 7, max: 13 },
     { species: "quallina", weight: 20, min: 8, max: 14, when: "rain" },
   ],
-  sea: [{ species: "quallina", weight: 30, min: 8, max: 14 }],
+  sea: [
+    { species: "quallina", weight: 30, min: 8, max: 14 },
+    { species: "seesti", weight: 8, min: 8, max: 13 },
+  ],
   lake: [
+    { species: "quakki", weight: 20, min: 4, max: 9 },
+    { species: "schildi", weight: 7, min: 6, max: 11 },
+    { species: "quakki", weight: 14, min: 6, max: 11, when: "rain" },
     { species: "ottilo", weight: 25, min: 6, max: 11 },
     { species: "blubbi", weight: 6, min: 6, max: 10 },
     { species: "koikoi", weight: 8, min: 10, max: 15 },
     { species: "blubbi", weight: 15, min: 7, max: 11, when: "rain" },
   ],
   river: [
+    { species: "quakki", weight: 16, min: 4, max: 9 },
     { species: "ottilo", weight: 30, min: 5, max: 10 },
     { species: "blubbi", weight: 6, min: 5, max: 9 },
     { species: "piepo", weight: 10, min: 4, max: 8 },
   ],
   desert: [
+    { species: "skorpi", weight: 14, min: 11, max: 17 },
     { species: "sandino", weight: 30, min: 10, max: 17 },
     { species: "kaktini", weight: 30, min: 10, max: 17 },
     { species: "irrlumi", weight: 10, min: 12, max: 16, when: "night" },
   ],
   canyon: [
+    { species: "skorpi", weight: 9, min: 12, max: 18 },
+    { species: "buddl", weight: 10, min: 11, max: 17 },
     { species: "sandino", weight: 25, min: 12, max: 19 },
     { species: "kiesel", weight: 25, min: 11, max: 18 },
     { species: "schwingo", weight: 12, min: 15, max: 20, when: "day" },
   ],
   mountain: [
+    { species: "frostino", weight: 20, min: 13, max: 19 },
     { species: "kiesel", weight: 25, min: 13, max: 19 },
     { species: "flocki", weight: 25, min: 13, max: 20 },
     { species: "schwingo", weight: 10, min: 16, max: 22 },
     { species: "bergolem", weight: 4, min: 20, max: 24 },
   ],
   volcano: [
+    { species: "dracli", weight: 6, min: 20, max: 26 },
     { species: "magmolch", weight: 30, min: 18, max: 26 },
     { species: "kiesel", weight: 15, min: 16, max: 19 },
     { species: "flammi", weight: 8, min: 12, max: 15 },

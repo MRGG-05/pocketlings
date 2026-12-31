@@ -6,7 +6,7 @@ import { setOutlines } from "../creatures/rig";
 import { ITEMS } from "../data/items";
 import { MOVES } from "../data/moves";
 import { BADGES } from "../data/npcs";
-import { SPECIES } from "../data/species";
+import { DEX_ORDER, SPECIES } from "../data/species";
 import { ContactShadows, createNpcs, createPickups, LanternLights, type Npc, type PickupMesh } from "../entities/population";
 import { Player, turnTowards } from "../entities/player";
 import { Wildlife, type SpawnContext, type Wild } from "../entities/wildlife";
@@ -718,7 +718,7 @@ export class Engine {
     if (!s.visited.includes("moewenkap")) return "Besuche den Leuchtturm am Möwenkap (Süden).";
     if (s.badges.length < 4) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
     if (!s.flags.ignaron) return "Wecke den Wächter am Glutschrein.";
-    if (s.caught.length < 15) return `Fülle deinen Pocketdex (${s.caught.length}/26).`;
+    if (s.caught.length < 15) return `Fülle deinen Pocketdex (${s.caught.length}/${DEX_ORDER.length}).`;
     return "Du bist Meister von Hanami! Erkunde frei die Welt.";
   }
 
@@ -1142,7 +1142,7 @@ export class Engine {
           return;
         }
         say([
-          `Du hast ${s.caught.length} von 26 Arten erfasst.`,
+          `Du hast ${s.caught.length} von ${DEX_ORDER.length} Arten erfasst.`,
           "Manche Pocketlings zeigen sich nur nachts, andere nur bei Regen. Schau dich in allen Landschaften um!",
         ]);
         return;

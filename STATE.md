@@ -21,7 +21,7 @@ Part of the Skill: arena-wa-state
 
 **Goal:** Issue #2 „grafik update“: Spiel und Grafik verbessern, Map und Gebäude in 3D, mehr und schönere Pocketlings, Open World mit mehr Details.
 
-**Scope and exclusions:** Kommunikation nur über GitHub-Issues. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`. Eigene Issues mit Labels `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Agent-ID: `Claude_05`.
+**Scope and exclusions:** Kommunikation nur über GitHub-Issues. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`. Eigene Issues mit Labels `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei `play/pocketlings.html`. Agent-ID: `Claude_05`.
 
 **Acceptance criteria:** Sichtbar detailliertere Welt und Gebäude, überarbeitete und neue Pocketlings, Spiel startet ohne Fehler, Vorschau unter `dist/index.html`, Antwort in Issue #2.
 
@@ -40,30 +40,31 @@ Part of the Skill: arena-wa-state
    - [ ] *2F: Neue Pocketlings*
    - [ ] *2G: Licht, Himmel, Wasser*
    - [ ] *2H: Doku, Abschlussprüfung, Antwort in Issue #2*
+   - [ ] *2I: Spielbare Einzeldatei `play/pocketlings.html` (Issue #3), am Ende der Runde*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 2D
+**Step:** 2F
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; Windmühle mit Feldern und Scheune, Pagode, Siegel-Arenen, Zeltlager, Berghütte, Laternen; Weltkarte mit Höhenrelief, Bäumen und Gebäuden.
+38 Arten statt 26 (inkl. Entwicklung Quakki zu Quakron), mit Lebensräumen und Attacken; alle Pocketlings mit eingebackenem Licht, Glanzlicht und runderen Formen; buschigere Blütenbüsche.
 
 ### NEXT STEP
 
-2E: Aussehen der Pocketlings verbessern. Vor jedem Schritt Issues prüfen.
+2G: Licht, Himmel und Wasser verbessern, dann Doku und Abschluss. Vor jedem Schritt Issues prüfen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/game/world/landmarks.ts`** (2D): Neu: Windmühlenhof, Pagode, Arenen, Lager, Berghütte, Laternen.
-- **`src/game/world/structures.ts`** (2D): Häuser mit mehr 3D-Details und zweitem Stock, Kartenumrisse.
-- **`src/game/core/map.ts`** (2D): Karte mit Relief, Bäumen und Gebäuden.
-- **`src/game/world/flora.ts, props.ts, core/engine.ts`** (2D): Neue Bauplätze freihalten, Karte verdrahten.
-- **`STATE.md`** (2D): Fortschritt.
+- **`src/game/creatures/models-new.ts`** (2F): Neu: 12 Pocketling-Modelle.
+- **`src/game/data/species.ts`** (2F): 12 Arten mit Werten, Attacken und Spawns.
+- **`src/game/creatures/rig.ts, models.ts`** (2F): Schattierung, Glanz, feinere Geometrie.
+- **`src/game/core/engine.ts`** (2F): Pocketdex-Texte zählen alle Arten.
+- **`STATE.md`** (2F): Fortschritt.
 
 #### COMPLETED STEPS
 
@@ -77,6 +78,9 @@ Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; W
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 05:04 | 2F | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
+| 2026-12-31 05:04 | 2F | `THIS` | `npm run build` | PENDING | Nach dem Push. |
+| 2026-12-31 05:04 | 2F | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
 | 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
 | 2026-12-31 04:59 | 2D | `ca7bf91` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
@@ -107,7 +111,8 @@ Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; W
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2D (nur `STATE.md`).
+- **`THIS`:** 2F: 12 neue Pocketlings und schönere Darstellung aller Pocketlings
+- **`25ebf43`:** Beleg 2D (nur `STATE.md`).
 - **`ca7bf91`:** 2D: Gebäude in 3D: detaillierte Häuser, neue Bauwerke, 3D-Karte
 - **`df2d6c4`:** Beleg 2C (nur `STATE.md`).
 - **`fa30178`:** 2C: Lint-Warnungen aus 2C entfernt

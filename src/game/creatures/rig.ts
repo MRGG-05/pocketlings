@@ -1,6 +1,7 @@
 import {
   attribute,
   cameraPosition,
+  cameraViewMatrix,
   clamp,
   dot,
   float,
@@ -8,6 +9,8 @@ import {
   modelWorldMatrix,
   normalLocal,
   normalView,
+  normalize,
+  smoothstep,
   positionLocal,
   positionViewDirection,
   pow,
@@ -59,7 +62,13 @@ function createMaterials() {
   solid.gradientMap = gradient;
   solid.colorNode = vec4(vColor, 1);
   const rim: N = pow(float(1).sub(clamp(dot(normalView, positionViewDirection), 0, 1)), 3);
-  solid.emissiveNode = vColor.mul(rim.mul(U.skyLight.mul(0.75).add(U.sunColor.mul(U.sunStrength).mul(0.4))).add(0.045));
+  // A small glossy highlight towards the sun, like hand painted anime figures.
+  const sunView: N = (cameraViewMatrix as N).mul(vec4(U.sunDir, 0)).xyz;
+  const half: N = normalize(sunView.add(positionViewDirection));
+  const gloss: N = smoothstep(0.93, 0.975, dot(normalView, half)).mul(U.sunStrength).mul(0.16);
+  solid.emissiveNode = vColor
+    .mul(rim.mul(U.skyLight.mul(0.95).add(U.sunColor.mul(U.sunStrength).mul(0.55))).add(0.045))
+    .add((U.sunColor as N).mul(gloss));
 
   const glow = new MeshBasicNodeMaterial();
   glow.colorNode = vec4(vColor.mul(float(2.1).add(sin(U.time.mul(11).add((positionLocal as N).y.mul(23))).mul(0.3))), 1);
@@ -140,7 +149,17 @@ export class Rig {
     }
     const count = g.attributes.position.count;
     const colors = new Float32Array(count * 3);
-    for (let i = 0; i < count; i++) this.color.toArray(colors, i * 3);
+    const normals = g.attributes.normal;
+    const positions = g.attributes.position;
+    for (let i = 0; i < count; i++) {
+      this.color.toArray(colors, i * 3);
+      if (layer !== "solid" || !normals) continue;
+      // Baked soft light: brighter on top, darker underneath and near the ground.
+      const up = normals.getY(i);
+      const ground = Math.min(1, Math.max(0, positions.getY(i) / (0.16 * this.k)));
+      const shade = (1 + Math.max(0, up) * 0.14 - Math.max(0, -up) * 0.26) * (0.82 + 0.18 * ground);
+      for (let c = 0; c < 3; c++) colors[i * 3 + c] *= shade;
+    }
     g.setAttribute("color", new BufferAttribute(colors, 3));
     if (g.attributes.uv) g.deleteAttribute("uv");
     g.translate(-def.pivot[0], -def.pivot[1], -def.pivot[2]);
@@ -151,7 +170,7 @@ export class Rig {
   ball(part: string, hex: number, c: V3, radii: V3 | number, rot: V3 = [0, 0, 0], layer: Layer = "solid", detail = 1) {
     const r: V3 = typeof radii === "number" ? [radii, radii, radii] : radii;
     const big = Math.max(...r) * this.k;
-    const seg = big > 0.12 ? 28 : big > 0.04 ? 18 : 10;
+    const seg = big > 0.12 ? 36 : big > 0.04 ? 24 : 12;
     const g = new SphereGeometry(1, Math.round(seg * detail), Math.round(seg * 0.75 * detail));
     g.scale(r[0] * this.k, r[1] * this.k, r[2] * this.k);
     if (rot[0]) g.rotateX(rot[0]);
@@ -163,7 +182,7 @@ export class Rig {
     return this;
   }
 
-  cone(part: string, hex: number, base: V3, tip: V3, radius: number, layer: Layer = "solid", segments = 14, flatten = 1) {
+  cone(part: string, hex: number, base: V3, tip: V3, radius: number, layer: Layer = "solid", segments = 18, flatten = 1) {
     const a = this.v(base);
     const b = this.v(tip);
     const dir = b.clone().sub(a);
@@ -207,7 +226,7 @@ export class Rig {
     }
     fine.push(pts[pts.length - 1]);
     rad.push(radii[radii.length - 1] * this.k);
-    this.add(part, tube(fine, rad, 10), hex, layer);
+    this.add(part, tube(fine, rad, 14), hex, layer);
     for (const [p, r] of [
       [fine[0], rad[0]],
       [fine[fine.length - 1], rad[rad.length - 1]],

@@ -1,21 +1,22 @@
+import { NEW_BUILDERS } from "./models-new";
 import { Rig, type Model, type V3 } from "./rig";
 
-const BLACK = 0x1a1020;
-const WHITE = 0xffffff;
-const BLUSH = 0xff8fa6;
+export const BLACK = 0x1a1020;
+export const WHITE = 0xffffff;
+export const BLUSH = 0xff8fa6;
 
-const sides = [-1, 1] as const;
+export const sides = [-1, 1] as const;
 
-function mouth(r: Rig, part: string, c: V3, w: number) {
+export function mouth(r: Rig, part: string, c: V3, w: number) {
   r.tube(part, BLACK, [[c[0] - w, c[1] + w * 0.35, c[2]], [c[0], c[1] - w * 0.15, c[2] + 0.004], [c[0] + w, c[1] + w * 0.35, c[2]]], [w * 0.13, w * 0.16, w * 0.13]);
 }
 
-function cheeks(r: Rig, part: string, x: number, y: number, z: number, s: number) {
+export function cheeks(r: Rig, part: string, x: number, y: number, z: number, s: number) {
   for (const sx of sides) r.ball(part, BLUSH, [sx * x, y, z], [s, s * 0.62, s * 0.3], [0, sx * 0.5, 0]);
 }
 
 /** Four legs named legFL, legFR, legBL, legBR. */
-function quadLegs(r: Rig, color: number, paw: number, x: number, front: number, back: number, hip: number, radius: number) {
+export function quadLegs(r: Rig, color: number, paw: number, x: number, front: number, back: number, hip: number, radius: number) {
   for (const [name, sx, z] of [
     ["legFL", -1, front],
     ["legFR", 1, front],
@@ -28,7 +29,7 @@ function quadLegs(r: Rig, color: number, paw: number, x: number, front: number, 
   }
 }
 
-function flame(r: Rig, part: string, at: V3, s: number) {
+export function flame(r: Rig, part: string, at: V3, s: number) {
   const [x, y, z] = at;
   r.ball(part, 0xff7a10, [x, y + s * 0.35, z], [s * 0.55, s * 0.65, s * 0.55], [0, 0, 0], "glow");
   r.cone(part, 0xff5a08, [x, y + s * 0.5, z], [x + s * 0.15, y + s * 1.55, z - s * 0.2], s * 0.45, "glow", 8);
@@ -133,7 +134,7 @@ const wellaxo = (r: Rig) => {
   r.tube("head", 0x2f8fe6, [[0, 0.52, 0.1], [0, 0.6, 0.11], [0, 0.56, 0.16]], [0.025, 0.018, 0.012]);
 };
 
-function leaf(r: Rig, part: string, color: number, base: V3, dir: V3, width: number) {
+export function leaf(r: Rig, part: string, color: number, base: V3, dir: V3, width: number) {
   const mid: V3 = [base[0] + dir[0] * 0.5, base[1] + dir[1] * 0.5, base[2] + dir[2] * 0.5];
   const len = Math.hypot(...dir) * 0.55;
   const yaw = Math.atan2(dir[0], dir[2]);
@@ -851,10 +852,22 @@ const SCALES: Record<string, number> = {
   irrlumi: 0.95,
   ignaron: 1.05,
   nimbara: 1.05,
+  quakki: 1.05,
+  quakron: 1.65,
+  falterin: 1.0,
+  eulina: 1.1,
+  schildi: 1.15,
+  frostino: 1.15,
+  buddl: 1.1,
+  skorpi: 1.15,
+  wurzli: 1.2,
+  seesti: 1.05,
+  dracli: 1.25,
+  waschi: 1.05,
 };
 
 export function buildCreatureModel(species: string, shiny: boolean): Model {
   const rig = new Rig(SCALES[species] ?? 1, shiny ? 0.42 : 0);
-  (BUILDERS[species] ?? muemmel)(rig);
+  (BUILDERS[species] ?? NEW_BUILDERS[species] ?? muemmel)(rig);
   return rig.build();
 }

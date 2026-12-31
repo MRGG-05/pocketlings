@@ -47,19 +47,22 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2B
 
-**Status:** `IN_PROGRESS`
+**Status:** `PENDING_CHECKS`
 
-Auftrag angenommen. Als Nächstes Code lesen und Vorschau-Build anlegen.
+`npm run build` baut jetzt auch ohne Datenbank und erzeugt zusätzlich eine Einzeldatei-Vorschau.
 
 ### NEXT STEP
 
-Code für Welt, Gebäude und Pocketlings lesen, dann Vorschau-Build anlegen (2B). Vor jedem Schritt die Issues prüfen.
+2C: Open World mit mehr Details (neue Datei für Streu-Objekte, Tiere, Horizont). Vor jedem Schritt Issues prüfen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`STATE.md`** (2A): Auftrag und Kommunikationsregeln eingetragen.
+- **`src/db/index.ts`** (2B): Verbindung erst beim ersten Zugriff, Build ohne `DATABASE_URL`.
+- **`preview/`** (2B): Vite-Einstieg, der das Spiel als eine Datei `dist/index.html` baut.
+- **`package.json`** (2B): `build` baut Next.js und die Vorschau; Vite als Dev-Abhängigkeit.
+- **`STATE.md`** (2B): Fortschritt.
 
 #### COMPLETED STEPS
 
@@ -70,6 +73,9 @@ Code für Welt, Gebäude und Pocketlings lesen, dann Vorschau-Build anlegen (2B)
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 04:40 | 2B | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
+| 2026-12-31 04:40 | 2B | `THIS` | `npm run build` | PENDING | Nach dem Push. |
+| 2026-12-31 04:40 | 2B | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
 | 2026-12-31 04:34 | 2A | `f25260a` | GitHub API: Kommentar in Issue #2 | PASS | HTTP 201, Schreibrecht für Issues vorhanden. |
 | 2026-12-31 04:19 | 1A | `d8a166c` | `git push --dry-run origin arena_dev_Claude_05` | PASS | Push-Recht vorhanden. |
 | 2026-12-31 04:18 | 1A | `d8a166c` | `DATABASE_URL=<Platzhalter> npm run build` | PASS | Alle Seiten und API-Routen gebaut. |
@@ -79,8 +85,8 @@ Code für Welt, Gebäude und Pocketlings lesen, dann Vorschau-Build anlegen (2B)
 
 ## PROBLEMS/LIMITS
 
+- Vorschau `dist/index.html` hat keine Server-API: Spielstände bleiben dort nur im Browser.
 - `npm run lint` ist rot: 5 Fehler `react-hooks/set-state-in-effect`, 12 Warnungen (`HANDOFF.md` Fund 8).
-- `npm run build` scheitert ohne `DATABASE_URL` (`src/db/index.ts:7`). Wird in 2B behoben.
 - `next build` ändert `next-env.d.ts`. Vor dem Commit zurücksetzen: `git checkout -- next-env.d.ts`.
 - Umgebung kann zwischen Antworten zurückgesetzt werden: `.git`, Token und Ordner außerhalb des Projekts gehen verloren. Wiederherstellen: Branch nach `/tmp` klonen, `diff -rq` vergleichen, `.git` kopieren.
 - GitHub-Token liegt nur außerhalb des Repos (`~/.git-credentials`). Er stand im Chat: nach Projektende erneuern.
@@ -88,7 +94,8 @@ Code für Welt, Gebäude und Pocketlings lesen, dann Vorschau-Build anlegen (2B)
 
 ## COMMITS
 
-- **`THIS`:** 2A: Auftrag Issue #2 und Issue-Regeln (nur `STATE.md`).
+- **`THIS`:** 2B: Vorschau-Build (dist/index.html), Datenbank erst beim Zugriff
+- **`6cc3d11`:** 2A: Auftrag Issue #2 und Issue-Regeln (nur `STATE.md`).
 - **`f25260a`:** 1A: Einrichtung Session Claude_05.
 - **`d8a166c`:** Übergabe-Stand auf `arena_dev` (Audit-Session).
 - **`2525957`:** Basis-Upload.

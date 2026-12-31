@@ -59,12 +59,13 @@ Touch controls verified on `3400ac25e3764d88aa9c4afcb554804667375d27`.
 
 ### NEXT STEP
 
-Release wrap-up: documentation refresh (HANDOFF.md, README.md, CLAUDE.md, DESIGN.md, TODO.md) and final receipt; the branch is ready for a pull request into `arena_dev` (no PR tooling in this session, never merge directly).
+All Session-2 steps are verified and documented; nothing open in code. Remaining release action is a pull request from `arena_dev_claude-A9` into `arena_dev` for review (not authorized in this session; never merge directly).
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`HANDOFF.md`, `README.md`, `CLAUDE.md`, `DESIGN.md`, `TODO.md`** (release): Session-2 state, touch manual, touch API/notes, pipeline/finish-curve, open items.
 - **`src/game/engine/engine.ts`** (5B): bloom threshold 0.28 -> 0.62 and strength 0.55 -> 0.42; new display-referred `finish-curve` (gentle S-curve, 20 %) after tone mapping.
 - **`src/game/world/textures.ts`** (5B): deeper grass albedo ramp.
 - **`src/game/world/environment.ts`** (5B): base fog density 0.00045 -> 0.0003.
@@ -95,6 +96,7 @@ Release wrap-up: documentation refresh (HANDOFF.md, README.md, CLAUDE.md, DESIGN
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 00:44Z | 4A | `THIS` | final documentation receipt: npm run build; docs present; branch pushed and remote SHA verified | PENDING | — |
 | 2026-12-31 00:43Z | 5B | `983ed01ac2d783fe3026617a264d954e62a5b9b3` | clean worktree (detached at SHA) npm run build; smoke low WebGL2 640x360; tools/touch.mjs 960x540; HIGH preset title 960x540; tools/e2e.js 320x180 | PASS | build OK (1,291,638 bytes); smoke 0 console errors, frame 42, png 250,106 bytes; touch joystick/action/menu present, analog move 0.42 u, release->0, menu round trip, errors none; HIGH full effect stack incl. finish-curve, errors []; e2e all steps pass; screenshots before/after confirm higher contrast, less veil; worktree clean |
 | 2026-12-31 00:27Z | 5A | `3400ac25e3764d88aa9c4afcb554804667375d27` | clean worktree (detached at SHA) npm run build; smoke low WebGL2 640x360; tools/touch.mjs; tools/e2e.js | PASS | clean build OK (dist 1,291,542 bytes); smoke: WebGL2 fallback, 0 console errors, frame 45, screenshot 251 KB; touch: joystick+action+menu present, analog move 0.56 u, release -> 0, menu open/close round trip, no errors; e2e: all gameplay steps pass; worktree unchanged afterwards |
 | 2026-12-28 20:24Z | 4A | `f84f1b010dffe4a0553a57debf250d6a76142191` | clean worktree npm run build; headless Chromium preset=high WebGL2 smoke test with full post stack, no console errors | PASS | Clean worktree build OK; headless WebGL2 high preset with full post stack no console errors, two frames rendered after grass shader fix |
@@ -118,7 +120,8 @@ Release wrap-up: documentation refresh (HANDOFF.md, README.md, CLAUDE.md, DESIGN
 
 ## COMMITS
 
-- **`THIS`:** 5B: verification receipt (visual polish verified on 983ed01ac2)
+- **`THIS`:** release docs (HANDOFF, README, CLAUDE, DESIGN, TODO) + final STATE receipt
+- **`16df42c321cacc9a7f0cf5c32ac6cf572e0bf1b4`:** 5B: verification receipt (visual polish verified on 983ed01ac2)
 - **`983ed01ac2d783fe3026617a264d954e62a5b9b3`:** 5B: visual polish (bloom threshold, fog base, finish curve, grass palette)
 - **`05731c529b9c7b2882984bd6043e8655b193a45e`:** 5A: verification receipt (touch controls verified on 3400ac25e3)
 - **`3400ac25e3764d88aa9c4afcb554804667375d27`:** 5A: touch controls (joystick, action, run, menu) for touch devices

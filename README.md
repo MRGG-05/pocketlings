@@ -23,6 +23,16 @@ Empfohlen: aktueller Chrome/Edge (WebGPU). Safari/Firefox nutzen den WebGL2-Fall
 | Sprechen / Weiter im Dialog | `E`, `Enter` oder `Leertaste` (oder Klick auf die Dialogbox) |
 | Menü | `Esc`, `M` oder `Tab` |
 
+### Touch-Steuerung (Handy/Tablet)
+Auf Geräten mit Touch wird automatisch eine Touch-Oberfläche eingeblendet:
+- **Joystick** links unten: laufen (analog, Richtung relativ zur Kamera).
+- **Aktion** rechts unten: sprechen / Dialog weiter / interagieren.
+- **Rennen**: Schalter für schnelleres Laufen.
+- **Menü**: öffnet das Spielmenü und schließt es wieder.
+- Kamera: mit dem Finger über die Spielfläche ziehen.
+
+Erzwingen oder abschalten: `?touch=1` bzw. `?touch=0` (nützlich für Tests am Desktop).
+
 ## Spielablauf
 
 1. **Neues Spiel** – du startest im Dorf *Sakuraha*. Sprich mit **Professorin Sakura** (westlich vom Dorfplatz, gelbe Raute) und wähle **Sprouli** (Flora), **Embrix** (Flamme) oder **Plipp** (Aqua).
@@ -64,11 +74,13 @@ Menü → *Grafik* (auch im Titelbildschirm). Profile **LOW / MEDIUM / HIGH / UL
 Render-Skalierung, Pixeldichte, Sichtweite, Texturauflösung (512–2048), anisotrope Filterung (1–16×), Parallax-Mapping, Schatten (1024–4096), Vegetationsdichte, Gras, Partikel; Post-Processing: Ambient Occlusion (GTAO), Screen-Space-Reflexionen, volumetrischer Nebel, Godrays, Bloom, Tiefenunschärfe (im Kampf), FXAA, Vignette, Filmkorn; Tone-Mapping (ACES / AgX / Neutral / Cineon), automatische Belichtung, Sättigung, dynamische Himmelsbeleuchtung (IBL), Tages- und Jahreszeitenlänge, FPS-Anzeige.
 Texturauflösung, Filterung und „WebGL2 erzwingen" greifen nach einem Neuladen.
 
+Hinweis zur Bildwirkung: Der Bloom ist bewusst hoch angesetzt (nur Sonne, Lampen, Lava und Magie glühen), der Grundnebel ist leicht, und eine sanfte Display-S-Kurve gibt der Anime-Palette Tiefe, ohne Lichter auszuwaschen.
+
 Tipp bei geringer Leistung: Profil **LOW** oder Render-Skalierung 0,75.
 
 ## URL-Parameter (Debug / Teilen)
 
-`?preset=low|medium|high|ultra` · `?webgl=1` (WebGL2 erzwingen) · `?fps=1` · `?autostart=1&starter=embrix` · `?hour=22` · `?season=0..3` · `?weather=clear|cloudy|rain|fog`
+`?preset=low|medium|high|ultra` · `?webgl=1` (WebGL2 erzwingen) · `?fps=1` · `?autostart=1&starter=embrix` · `?hour=22` · `?season=0..3` · `?weather=clear|cloudy|rain|fog` · `?touch=1|0` (Touch-Oberfläche erzwingen/abschalten)
 
 ## Technik in Kürze
 

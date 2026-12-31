@@ -16,6 +16,7 @@ Pokémon-artiges 3D-Spiel „Pocketlings" im Anime-Stil (Browser, React+Vite+Tai
 ```
 src/App.tsx               React-Shell: Canvas-Container, Titel/HUD/Dialog/Kampf/Menü
 src/ui/Screens.tsx        Alle UI-Komponenten + Grafik-Panel
+src/ui/TouchControls.tsx  Touch-Overlay: Joystick, Aktion/Rennen/Menü, isTouchUI()
 src/game/store.ts         UI-State (useSyncExternalStore) + ref.game
 src/game/settings.ts      GfxSettings, Presets, localStorage (pocketlings.gfx.v1)
 src/game/data.ts          Typen, Attacken, 16 Arten, Spawns, Creature-Helfer
@@ -30,7 +31,7 @@ src/game/world/terrain.ts Chunk-LOD-Terrain, Splat-Material (TSL)
 src/game/world/water.ts   Meer/See/Fluss-Material (Tiefe aus Half-Float-Heighttextur)
 src/game/world/environment.ts Himmel, Zeit, Jahreszeiten, Wetter, Nebel, IBL, GPU-Partikel
 src/game/world/props.ts   Bäume, Felsen, Gras, Gebäude, Leuchtturm, Lava, Interaktionspunkte
-tools/                    Headless-Test-Werkzeuge (siehe unten)
+tools/                    Headless-Test-Werkzeuge: shot.mjs, touch.mjs, e2e.js, smoke.sh
 ```
 
 ## Wichtige Erkenntnisse (three r188 / TSL)
@@ -45,16 +46,27 @@ tools/                    Headless-Test-Werkzeuge (siehe unten)
 - Beim ersten Frame kompilieren viele Shader; im Software-Renderer dauert das Sekunden. Tests müssen auf `game.frame > 40` warten.
 - Wasser: `depthWrite` bleibt aus; Tiefe/Küstenschaum kommen aus einer Half-Float-Höhentextur.
 
+## Touch-Steuerung
+- `src/ui/TouchControls.tsx` wird in `App.tsx` auf dem Play-Screen gemountet; `isTouchUI()` erkennt Touch-Geräte, `?touch=1|0` erzwingt/abschaltet.
+- Das Overlay ist während Dialog/Kampf/Menü/Shop/Starterwahl ausgeblendet; diese UI bleibt regulär bedienbar.
+- `window.__game.setTouchMove(x, y)` (x = rechts, y = vorwärts, jeweils −1..1), `setTouchRun(bool)`, `touchInteract()`. Die Bewegung wird in `movePlayer` mit der Tastatur gemischt; die Vektorlänge bestimmt das Tempo.
+- Pointer Events mit `setPointerCapture`; synthetische Pointer (Tests) funktionieren, weil Captures in try/catch liegen.
+- Touch-Buttons nutzen Inline-SVGs statt Emoji (Schrift-Unabhängigkeit).
+
 ## Tests (headless, ohne GPU)
 Chromium ist nach `sudo apt-get install -y libnspr4 libnss3 libatk1.0-0 libatk-bridge2.0-0 libdbus-1-3 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libxkbcommon0 libasound2 libatspi2.0-0` und `npx playwright-core install chromium-headless-shell` nutzbar (WebGL2 via SwiftShader; **WebGPU ist headless nicht verfügbar**).
 
 ```bash
+# Sandbox ohne Root: nspr/nss nach ~/.local/chromelibs entpacken, @sparticuz/chromium als Browser nutzen
+# (tools/touch.mjs zeigt das Muster; LD_LIBRARY_PATH=~/.local/chromelibs/usr/lib/x86_64-linux-gnu)
 mkdir -p /tmp/pw && cd /tmp/pw && npm i playwright-core && cp <repo>/tools/shot.mjs .
 npm run build
 DIST=<repo>/dist W=640 H=360 node shot.mjs "preset=low&webgl=1&autostart=1&starter=embrix" /tmp/out "window.__game.debugBattle('bunnimo',4)"
 # Ende-zu-Ende-Spieltest:
 W=320 H=180 node shot.mjs "preset=low&webgl=1" /tmp/e "$(cat <repo>/tools/e2e.js)"
 ```
+Touch-Test: `node tools/touch.mjs` (960×540, `hasTouch`, `?touch=1`) prüft Joystick-Bewegung, Loslassen, Menü-Roundtrip und Fehlerfreiheit.
+
 `window.__game`, `window.__ui`, `window.__ready` werden von `App.tsx` gesetzt. Nützlich: `__game.debugCam(...)` (nur im alten Skelett), `__game.debugBattle(sp,lv)`, `__game.env.setHour/Season/Weather`.
 
 ## Konventionen
@@ -63,3 +75,4 @@ W=320 H=180 node shot.mjs "preset=low&webgl=1" /tmp/e "$(cat <repo>/tools/e2e.js
 - Neue Attacke: `MOVES` in data.ts; Effekt-Art `kind` ist `dmg|buffAtk|buffDef|debuffAtk|heal`.
 - Neue Gebäude/POIs: `POIS` in map.ts (Flattening automatisch) + Zweig in `Props.buildPOIs` (props.ts).
 - UI spricht mit dem Spiel über `ref.game`, das Spiel mit der UI über `ui.set(...)`.
+- Grafik-Finish: `finish-curve` in `engine.ts` ist eine display-referierte S-Kurve (20 %) nach `renderOutput`; Bloom-Schwelle 0,62. Beides ist absichtlich dezent – nicht ohne Screenshot-Vergleich ändern.

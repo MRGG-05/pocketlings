@@ -9,6 +9,7 @@ Freundlich, gemütlich, kräftige Farben, klare Linien: ein *Pokémon-Anime*-Loo
 | Figuren (Pocketlings, Trainer, NPCs) | `MeshToonNodeMaterial`, 4-stufige Gradient-Map, **Outline** per invertierter Hülle (`positionNode + normalLocal`), große Augen mit Glanzpunkt, gerundete Primitive |
 | Welt | PBR (`MeshStandardNodeMaterial`), prozedurale Albedo/Normal/Rauheit-Texturen, Höhen- und Vertex-Blending |
 | UI | Weiße Karten mit dicken dunkelblauen Rändern und hartem Schlagschatten, Pill-Buttons mit „3D"-Unterkante, Typ-Chips in Typfarbe |
+| Touch-UI | Halbtransparenter Joystick (links unten, blauer Ring, weißer Knopf) und runde Buttons mit dunkelblauer Kontur und 3D-Unterkante: Aktion (rot), Rennen (blau/amber als Toggle), Menü (grün); Inline-SVG-Icons statt Emoji |
 | Schrift | Trebuchet MS / Segoe UI (rund, freundlich), Titel mit Outline-Stroke |
 
 ### Typfarben
@@ -46,14 +47,14 @@ Japanisch inspiriert: Walmdächer mit doppelter Traufe (Schiefer-Kawara), weiße
 ## Render-Pipeline
 ```
 WebGPURenderer (WebGPU, sonst WebGL2) ─ Schatten (Sonne folgt Spieler, 70 m)
-  Szenen-Pass (MRT: color, normal, metal/rough, depth)
+  Szenen-Pass (MRT: color, normal, metal/rough, depth); Grundnebel 0,0003 + Wetteranteil
    → GTAO (Contact-/Ambient-Occlusion)
    → SSR (halbe Auflösung, Fresnel × Glätte)
    → Volumetrischer Nebel (Raymarch 14/22 Schritte, 3D-Noise, Höhenabfall, HG-Phase)
    → Godrays (Shadow-Map-Raymarch + Bilateral-Blur)
-   → Tiefenunschärfe (Kampf)  → Bloom (HDR, nachts stärker)
+   → Tiefenunschärfe (Kampf)  → Bloom (HDR, Schwelle 0,62 – nur echte Highlights, nachts stärker)
    → Grading (Sättigung, Dämmerungstönung) → Filmic Tone-Mapping (ACES/AgX/Neutral/Cineon)
-   → Vignette → Filmkorn → FXAA
+   → Display-S-Kurve (`finish-curve`, 20 %) → Vignette → Filmkorn → FXAA
 ```
 Ohne Post-Processing (LOW): Szene direkt + `scene.fogNode` (Höhennebel).
 

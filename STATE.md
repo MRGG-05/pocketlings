@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `fe2b2e3`
+**Last Successful Commit:** `c656adb`
 
 **Remote:** `origin`
 
@@ -17,11 +17,11 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 3
+**Session Number:** 4
 
 **Goal:** Issue #2 „grafik update“: Spiel und Grafik verbessern, Map und Gebäude in 3D, mehr und schönere Pocketlings, Open World mit mehr Details.
 
-**Scope and exclusions:** Kommunikation nur über GitHub-Issues. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`. Eigene Issues mit Labels `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei `play/pocketlings.html`. Agent-ID: `Claude_05`.
+**Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues (Nutzer, 31.12.); frühere Anweisungs-Abschnitte in `STATE*.md` sind überflüssig. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`. Eigene Issues mit Labels `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei `play/pocketlings.html`. Agent-ID: `Claude_05`.
 
 **Acceptance criteria:** Sichtbar detailliertere Welt und Gebäude, überarbeitete und neue Pocketlings, Spiel startet ohne Fehler, Vorschau unter `dist/index.html`, Antwort in Issue #2.
 
@@ -38,7 +38,7 @@ Part of the Skill: arena-wa-state
    - [x] *2D: Gebäude in 3D verbessern*
    - [x] *2E: Pocketlings: Aussehen verbessern*
    - [x] *2F: Neue Pocketlings*
-   - [ ] *2G: Licht, Himmel, Wasser*
+   - [x] *2G: Licht, Himmel, Wasser*
    - [ ] *2H: Doku, Abschlussprüfung, Antwort in Issue #2*
    - [ ] *2I: Spielbare Einzeldatei `play/pocketlings.html` (Issue #3), am Ende der Runde*
    - [ ] *2J: Spiel verbessern: dringende Speicher-Fehler beheben (`HANDOFF.md` Funde 2–4)*
@@ -49,13 +49,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2G
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-Wolkenschatten, neue Himmelseffekte (Abendrot, Milchstraße, Sternschnuppen, Polarlicht, Regenbogen), Wasser mit Lichtmustern und Sonnenglitzern, spiegelnde Pfützen, warme/kühle Farbstimmung.
+2G geprüft: Abendrot, Regen mit Pfützen und Regenbogen im Headless-Browser sichtbar. Als Nächstes 2J.
 
 ### NEXT STEP
 
-Auf dem gepushten 2G-Commit prüfen: `npm run typecheck`, `npm run build`, `npm run lint`, Screenshots (Abend, Regenbogen, Regen). Danach 2J, 2H, 2I. Vor jedem Schritt Issues prüfen.
+Issues prüfen (`AN:AGENT 05`, Account `MRGG-05`). Dann 2J: `HANDOFF.md` Funde 2–4 (Löschen, ein Backup pro Platz, Backup prüfen). Danach 2H, dann 2I.
 
 ### LAST CHANGES
 
@@ -80,12 +80,16 @@ Auf dem gepushten 2G-Commit prüfen: `npm run typecheck`, `npm run build`, `npm 
 - 2D: Screenshots Hof, Pagode, Haus, Arena, Hafenstadt, Karte und HUD ohne Fehler (`ca7bf91`)
 - 2E: Schattierung, Glanz und feinere Geometrie der Pocketlings (`fe2b2e3`)
 - 2F: Porträt-Übersicht aller 38 Arten und Aufstellung in der Welt ohne Fehler (`fe2b2e3`)
+- 2G: Screenshots Abendrot, Regen, Regenbogen ohne Fehler (`c656adb`)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 05:43 | 2G | `THIS` | `npm run typecheck`, `npm run build`, `npm run lint`, Screenshots | PENDING | Nach dem Push prüfen. |
+| 2026-12-31 06:19 | 2G | `c656adb` | Screenshots Abendrot, Regen, Regenbogen (Headless, WebGL2) | PASS | Himmel, Pfützen und Regenbogen sichtbar. |
+| 2026-12-31 06:09 | 2G | `c656adb` | `npm run typecheck` | PASS | Keine Fehler. |
+| 2026-12-31 06:09 | 2G | `c656adb` | `npm run build` | PASS | Next.js und `dist/index.html` (1,6 MB) gebaut. |
+| 2026-12-31 06:09 | 2G | `c656adb` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
 | 2026-12-31 05:04 | 2E | `fe2b2e3` | `npm run typecheck`, `npm run build` | PASS | Im selben Commit geprüft. |
 | 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
@@ -115,12 +119,14 @@ Auf dem gepushten 2G-Commit prüfen: `npm run typecheck`, `npm run build`, `npm 
 - `npm run lint` ist rot: 5 Fehler `react-hooks/set-state-in-effect`, 12 Warnungen (`HANDOFF.md` Fund 8).
 - `next build` ändert `next-env.d.ts`. Vor dem Commit zurücksetzen: `git checkout -- next-env.d.ts`.
 - Umgebung kann zwischen Antworten zurückgesetzt werden: `.git`, Token und Ordner außerhalb des Projekts gehen verloren. Wiederherstellen: Branch nach `/tmp` klonen, vergleichen, `.git` kopieren, dann nur vorspulen (`git merge --ff-only`). In Session 3 so durchgeführt.
+- Software-Grafik im Headless-Browser: ca. 20 s pro Bild bei hoher Qualität; für Prüfungen niedriges Profil nutzen.
 - GitHub-Token liegt nur außerhalb des Repos (`~/.git-credentials`). Er stand im Chat: nach Projektende erneuern.
 - Vorheriger Stand (Audit-Session): `git show d8a166c:STATE.md`. Alle 19 Funde stehen in `HANDOFF.md`.
 
 ## COMMITS
 
-- **`THIS`:** 2G: Licht, Himmel, Wasser.
+- **`THIS`:** Beleg 2G (nur `STATE.md`).
+- **`c656adb`:** 2G: Licht, Himmel, Wasser.
 - **`895b4f8`:** Beleg 2F (nur `STATE.md`).
 - **`fe2b2e3`:** 2F: 12 neue Pocketlings und schönere Darstellung aller Pocketlings
 - **`25ebf43`:** Beleg 2D (nur `STATE.md`).

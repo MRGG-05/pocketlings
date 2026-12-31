@@ -35,7 +35,9 @@ import {
   Vector3,
 } from "three/webgpu";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
+import type { Footprint } from "../core/map";
 import type { Colliders } from "./colliders";
+import { buildLandmarks, type HouseOptions } from "./landmarks";
 import type { Heightfield } from "./heightfield";
 import { PATHS, RIVER, RIVER_POINTS } from "./layout";
 import { mulberry32, simplex2 } from "./noise";
@@ -98,7 +100,7 @@ function cylinder(rTop: number, rBottom: number, h: number, segments = 12, open 
 }
 
 /** Collects geometry per material and merges it into as few draw calls as possible. */
-class Builder {
+export class Builder {
   private parts = new Map<Material, BufferGeometry[]>();
   frame = new Matrix4();
 
@@ -263,6 +265,8 @@ export class Structures {
   readonly lanterns: Vector3[] = [];
   readonly flames: Vector3[] = [];
   readonly chimneys: Vector3[] = [];
+  /** Building outlines for the world map. */
+  readonly footprints: Footprint[] = [];
   private beam = new Group();
   private fountainY = 0;
   private m: Record<string, Material>;
@@ -306,24 +310,54 @@ export class Structures {
       lantern: glowMaterial(0xffa640, 0.05, 4.2),
       orb: glowMaterial(0xff6a1f, 2.2, 4.5),
       water: surface(null, 0x2fb7c9, 0.04, 0.1),
+      straw: surface(null, 0xd9b354, 0.92),
+      soil: surface(null, 0x6b4a30, 0.95),
+      leafLight: surface(null, 0x9fd35a, 0.75),
+      pumpkin: surface(null, 0xef7a1a, 0.55),
     };
     this.buildVillage();
     this.buildTown();
     this.buildLighthouse();
     this.buildBridge();
     this.buildWilderness();
+    this.rotors = this.buildLandmarks();
+  }
+
+  private rotors: Group[] = [];
+
+  private buildLandmarks() {
+    const b = new Builder();
+    return buildLandmarks({
+      hf: this.hf,
+      colliders: this.colliders,
+      group: this.group,
+      b,
+      createBuilder: () => new Builder(),
+      m: this.m,
+      lanterns: this.lanterns,
+      flames: this.flames,
+      box,
+      cylinder,
+      roof: curvedRoof,
+      gable,
+      house: (o) => this.house(b, o),
+      fence: (points) => this.fence(b, points),
+      signpost: (x, z, title, text, ry) => this.signpost(b, x, z, title, text, ry),
+      footprint: (f) => this.footprints.push(f),
+    }).rotors;
   }
 
   private ground(x: number, z: number) {
     return this.hf.heightAt(x, z);
   }
 
-  private house(
-    b: Builder,
-    o: { x: number; z: number; ry: number; w: number; d: number; h: number; roof: string; walls?: string; chimney?: boolean; sign?: "heart" | "shop" | "lab" },
-  ) {
+  private house(b: Builder, o: HouseOptions) {
     const m = this.m;
-    const { w, d, h } = o;
+    const { w, d } = o;
+    const tall = o.floors === 2;
+    const h = o.h + (tall ? 2.3 : 0);
+    const shutterColors: Record<string, string> = { roofRed: "red", roofBlue: "blue", roofTeal: "green", roofPink: "flowerA", roofOrange: "yellow", roofSlate: "blue" };
+    const shutter = m[shutterColors[o.roof] ?? "green"];
     let base = -Infinity;
     for (const [cx, cz] of [
       [-1, -1],
@@ -336,6 +370,8 @@ export class Structures {
     }
     b.at(o.x, base, o.z, o.ry);
     this.colliders.addBox(o.x, o.z, w + 0.5, d + 0.5, o.ry);
+    const roofColors: Record<string, string> = { roofRed: "#d9503c", roofBlue: "#3f7fd6", roofTeal: "#2fa89a", roofPink: "#ef6f9a", roofOrange: "#ee8a35", roofSlate: "#5a6478" };
+    this.footprints.push({ x: o.x, z: o.z, w, d, ry: o.ry, color: roofColors[o.roof] ?? "#c96a4a" });
 
     b.add(m.stone, box(w + 0.35, 1.6, d + 0.35), 0, -0.45, 0);
     const wallBase = 0.35;
@@ -356,6 +392,38 @@ export class Structures {
       b.add(m.woodDark, cylinder(0.1, 0.16, 0.6, 8), sx * (roof.halfW - 0.15), wallBase + h + rise + 0.42, 0, 0, 0, -sx * 0.5);
     }
     b.add(m.woodDark, box(roof.halfW * 2 - 0.3, 0.24, 0.3), 0, wallBase + h + rise + 0.18, 0);
+    // Ridge tiles, rafter ends under the eaves and round gable windows.
+    for (let x = -roof.halfW + 0.3; x < roof.halfW - 0.2; x += 0.34) {
+      b.add(m[o.roof], cylinder(0.13, 0.15, 0.3, 8), x, wallBase + h + roof.height(0, x) + 0.27, 0, 0, 0, Math.PI / 2);
+    }
+    for (let x = -w / 2 + 0.3; x <= w / 2 - 0.25; x += 0.62) {
+      for (const sz of [-1, 1]) b.add(m.wood, box(0.1, 0.11, 0.5), x, wallBase + h - 0.03, sz * (d / 2 + 0.24));
+    }
+    for (const sx of [-1, 1]) {
+      const gx = sx * (w / 2 + 0.09);
+      const gy = wallBase + h + rise * 0.36;
+      b.add(m.glass, cylinder(0.3, 0.3, 0.08, 18), gx, gy, 0, 0, 0, Math.PI / 2);
+      b.add(m.woodDark, new TorusGeometry(0.32, 0.06, 8, 24), gx + sx * 0.03, gy, 0, 0, Math.PI / 2);
+      b.add(m.woodDark, box(0.05, 0.6, 0.05), gx + sx * 0.05, gy, 0);
+      b.add(m.woodDark, box(0.05, 0.05, 0.6), gx + sx * 0.05, gy, 0);
+      // Diagonal braces of the timber frame.
+      for (const sz of [-1, 1]) {
+        b.add(m.woodDark, box(0.07, Math.hypot(1, o.h - 0.4), 0.13), sx * (w / 2 + 0.02), wallBase + o.h / 2, sz * (d / 2 - 0.62), -sz * Math.atan2(1, o.h - 0.4));
+      }
+    }
+    // Flower pots beside the door and a rain barrel around the corner.
+    for (const sx of [-1, 1]) {
+      const px = sx * 1.45;
+      b.add(m.redstone, cylinder(0.24, 0.17, 0.42, 10), px, wallBase - 0.02, d / 2 + 0.42);
+      b.add(m.green, new IcosahedronGeometry(0.27, 1), px, wallBase + 0.34, d / 2 + 0.42);
+      for (let i = 0; i < 6; i++) {
+        const a = i * 1.05;
+        b.add(m[i % 2 ? "flowerA" : "flowerB"], new IcosahedronGeometry(0.06, 0), px + Math.cos(a) * 0.19, wallBase + 0.42 + (i % 3) * 0.07, d / 2 + 0.42 + Math.sin(a) * 0.19);
+      }
+    }
+    b.add(m.wood, cylinder(0.34, 0.3, 0.95, 14), -w / 2 - 0.42, wallBase + 0.14, d / 2 - 0.7);
+    for (const y of [-0.1, 0.4]) b.add(m.metal, cylinder(0.35, 0.35, 0.05, 14, true), -w / 2 - 0.42, wallBase + y, d / 2 - 0.7);
+    b.add(m.water, new CircleGeometry(0.3, 16), -w / 2 - 0.42, wallBase + 0.62, d / 2 - 0.7, -Math.PI / 2);
 
     // Door with porch roof and step.
     const front = d / 2;
@@ -381,6 +449,11 @@ export class Structures {
       part(m.wood, box(0.07, 1, 0.05), 0, 0, 0.09);
       part(m.wood, box(1.08, 0.07, 0.05), 0, 0, 0.09);
       part(m.woodDark, box(1.45, 0.1, 0.2), 0, -0.62, 0.08);
+      part(m.woodDark, box(1.45, 0.12, 0.16), 0, 0.64, 0.06);
+      for (const sx of [-1, 1]) {
+        part(shutter, box(0.32, 1.04, 0.07), sx * 0.81, 0, 0.05);
+        for (let k = -2; k <= 2; k++) part(m.woodDark, box(0.24, 0.03, 0.03), sx * 0.81, k * 0.18, 0.095);
+      }
       if (flowers) {
         part(m.wood, box(1.3, 0.22, 0.3), 0, -0.8, 0.18);
         const colors = ["flowerA", "flowerB", "flowerC"];
@@ -395,6 +468,23 @@ export class Structures {
     for (const sx of [-1, 1]) window((sx * w) / 2, wy, 0, (sx * Math.PI) / 2, false);
     window(-w / 4, wy, -front, Math.PI, false);
     window(w / 4, wy, -front, Math.PI, false);
+
+    if (tall) {
+      const upper = wallBase + o.h + 1.05;
+      b.add(m.woodDark, box(w + 0.18, 0.2, d + 0.18), 0, wallBase + o.h, 0);
+      for (const sx of [-1, 1]) {
+        window(sx * (w / 2 - 1.25), upper, front, 0, false);
+        window((sx * w) / 2, upper, 0, (sx * Math.PI) / 2, false);
+      }
+      window(0, upper, -front, Math.PI, true);
+      // Balcony above the porch.
+      const by = wallBase + o.h + 0.08;
+      b.add(m.wood, box(2.3, 0.12, 0.95), 0, by, front + 0.5);
+      for (let x = -1.05; x <= 1.06; x += 0.35) b.add(m.wood, box(0.07, 0.7, 0.07), x, by + 0.4, front + 0.93);
+      b.add(m.woodDark, box(2.3, 0.1, 0.12), 0, by + 0.78, front + 0.93);
+      b.add(m.woodDark, box(1, 1.9, 0.08), 0, by + 1.0, front + 0.02);
+      b.add(m.glass, box(0.8, 1.66, 0.1), 0, by + 0.96, front + 0.03);
+    }
 
     if (o.chimney !== false) {
       const cx = w * 0.28;
@@ -547,12 +637,12 @@ export class Structures {
 
     this.house(b, { x: 15, z: 41, ry: face(15, 41, 14, 60), w: 10.5, d: 7.4, h: 3.6, roof: "roofPink", walls: "plasterPink", sign: "heart" });
     this.house(b, { x: 28, z: 69, ry: face(28, 69, 0, 64), w: 8.6, d: 6.6, h: 3.4, roof: "roofBlue", walls: "plasterBlue", sign: "shop" });
-    this.house(b, { x: -31, z: 72, ry: face(-31, 72), w: 7.6, d: 6, h: 3, roof: "roofRed" });
+    this.house(b, { x: -31, z: 72, ry: face(-31, 72), w: 7.6, d: 6, h: 3, roof: "roofRed", floors: 2 });
     this.house(b, { x: -25, z: 91, ry: face(-25, 91), w: 7, d: 5.8, h: 3, roof: "roofOrange", walls: "plasterYellow" });
     this.house(b, { x: -8, z: 103, ry: face(-8, 103), w: 8, d: 6.2, h: 3.1, roof: "roofTeal" });
     this.house(b, { x: 23, z: 101, ry: face(23, 101), w: 7.4, d: 6, h: 3, roof: "roofRed", walls: "plasterPink" });
     this.house(b, { x: 36, z: 87, ry: face(36, 87), w: 6.8, d: 5.6, h: 3, roof: "roofOrange" });
-    this.house(b, { x: 35, z: 45, ry: face(35, 45), w: 7, d: 5.6, h: 3, roof: "roofSlate", walls: "plasterBlue" });
+    this.house(b, { x: 35, z: 45, ry: face(35, 45), w: 7, d: 5.6, h: 3, roof: "roofSlate", walls: "plasterBlue", floors: 2 });
 
     // Fountain at the village square.
     const fy = this.ground(0, 62);
@@ -610,10 +700,10 @@ export class Structures {
     const face = (x: number, z: number) => Math.atan2(-60 - x, 388 - z);
     this.house(b, { x: -84, z: 374, ry: 0.35, w: 9.6, d: 7, h: 3.5, roof: "roofPink", walls: "plasterPink", sign: "heart" });
     this.house(b, { x: -37, z: 372, ry: -0.45, w: 8.6, d: 6.6, h: 3.4, roof: "roofBlue", sign: "shop" });
-    this.house(b, { x: -97, z: 399, ry: face(-97, 399), w: 7.4, d: 6, h: 3, roof: "roofRed", walls: "plasterYellow" });
+    this.house(b, { x: -97, z: 399, ry: face(-97, 399), w: 7.4, d: 6, h: 3, roof: "roofRed", walls: "plasterYellow", floors: 2 });
     this.house(b, { x: -23, z: 396, ry: face(-23, 396), w: 7.4, d: 6, h: 3, roof: "roofTeal", walls: "plasterBlue" });
     this.house(b, { x: -74, z: 358, ry: 0.2, w: 7, d: 5.6, h: 3, roof: "roofOrange" });
-    this.house(b, { x: -41, z: 351, ry: -0.6, w: 7, d: 5.6, h: 3.2, roof: "roofBlue", walls: "plasterPink" });
+    this.house(b, { x: -41, z: 351, ry: -0.6, w: 7, d: 5.6, h: 3.2, roof: "roofBlue", walls: "plasterPink", floors: 2 });
     this.house(b, { x: -12, z: 376, ry: -1, w: 6.8, d: 5.4, h: 2.9, roof: "roofSlate", walls: "plasterYellow" });
     this.house(b, { x: -106, z: 372, ry: 0.9, w: 6.8, d: 5.4, h: 2.9, roof: "roofTeal" });
 
@@ -709,6 +799,7 @@ export class Structures {
     b.add(m.red, new ConeGeometry(2.3, 1.9, 28), 0, top + 3.6, 0);
     b.add(m.gold, new SphereGeometry(0.34, 16, 10), 0, top + 4.75, 0);
     this.colliders.addCircle(x, z, 5.4);
+    this.footprints.push({ x, z, w: 9, d: 9, ry: 0, color: "#d63a3a", kind: "tower" });
 
     const beamMat = new MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: DoubleSide, blending: AdditiveBlending, fog: false });
     const along: N = attribute("along", "float");
@@ -936,6 +1027,7 @@ export class Structures {
 
   update(dt: number) {
     this.beam.rotation.y += dt * 0.55;
+    for (const r of this.rotors) r.rotation.z += dt * (0.25 + U.windStrength.value * 0.9);
     this.beam.visible = U.nightFactor.value > 0.05 || U.cloudDark.value > 0.4;
   }
 }

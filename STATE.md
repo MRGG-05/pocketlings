@@ -45,22 +45,25 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2C
+**Step:** 2D
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seerosen, Muscheln, Kristalle), Schmetterlinge, Vogelschwärme, ferne Inseln, Schneekappen; Baumkronen werden vor der Kamera durchsichtig.
+Häuser mit Fachwerk, Fensterläden, Dachreitern, Balkonen und Obergeschossen; Windmühle mit Feldern und Scheune, Pagode, Siegel-Arenen, Zeltlager, Berghütte, Laternen; Weltkarte mit Höhenrelief, Bäumen und Gebäuden.
 
 ### NEXT STEP
 
-2D: Gebäude in 3D verbessern (Häuser detaillierter, neue Bauwerke). Vor jedem Schritt Issues prüfen.
+2E: Aussehen der Pocketlings verbessern. Vor jedem Schritt Issues prüfen.
 
 ### LAST CHANGES
 
 #### FILES
 
-- **`src/game/world/props.ts, ambient.ts, horizon.ts`** (2C): Ungenutzte eslint-disable-Kommentare entfernt.
-- **`STATE.md`** (2C): Fortschritt.
+- **`src/game/world/landmarks.ts`** (2D): Neu: Windmühlenhof, Pagode, Arenen, Lager, Berghütte, Laternen.
+- **`src/game/world/structures.ts`** (2D): Häuser mit mehr 3D-Details und zweitem Stock, Kartenumrisse.
+- **`src/game/core/map.ts`** (2D): Karte mit Relief, Bäumen und Gebäuden.
+- **`src/game/world/flora.ts, props.ts, core/engine.ts`** (2D): Neue Bauplätze freihalten, Karte verdrahten.
+- **`STATE.md`** (2D): Fortschritt.
 
 #### COMPLETED STEPS
 
@@ -73,6 +76,9 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 04:58 | 2D | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
+| 2026-12-31 04:58 | 2D | `THIS` | `npm run build` | PENDING | Nach dem Push. |
+| 2026-12-31 04:58 | 2D | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
 | 2026-12-31 04:49 | 2C | `fa30178` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 04:49 | 2C | `fa30178` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
 | 2026-12-31 04:49 | 2C | `fa30178` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
@@ -100,7 +106,8 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2C (nur `STATE.md`).
+- **`THIS`:** 2D: Gebäude in 3D: detaillierte Häuser, neue Bauwerke, 3D-Karte
+- **`df2d6c4`:** Beleg 2C (nur `STATE.md`).
 - **`fa30178`:** 2C: Lint-Warnungen aus 2C entfernt
 - **`efe55b0`:** 2C: Open World mit mehr Details: 26 Objektarten, Tiere, Inseln, Schneegipfel
 - **`4ba6dec`:** Beleg 2B (nur `STATE.md`).

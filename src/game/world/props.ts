@@ -23,6 +23,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { NPCS } from "../data/npcs";
 import type { Colliders } from "./colliders";
 import type { Heightfield } from "./heightfield";
+import { LANDMARK_AREAS } from "./landmarks";
 import { HALF, LAKE, RIVER, pathDistance } from "./layout";
 import { fbm, mulberry32, simplex2 } from "./noise";
 import { PICKUPS } from "./structures";
@@ -486,6 +487,7 @@ export class Props {
       Math.hypot(x - 268, z + 200) < 15 ||
       Math.hypot(x - 456, z - 6) < 15 ||
       Math.hypot(x - 388, z - 82) < 8 ||
+      LANDMARK_AREAS.some(([ax, az, r]) => Math.hypot(x - ax, z - az) < r) ||
       // Keep trainers, villagers and items free.
       NPCS.some((n) => Math.abs(n.x - x) < 6 && Math.abs(n.z - z) < 6) ||
       PICKUPS.some((n) => Math.abs(n.x - x) < 3 && Math.abs(n.z - z) < 3);

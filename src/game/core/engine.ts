@@ -194,7 +194,7 @@ export class Engine {
     progress(0.97, "Kompiliere Shader …");
     await new Promise((r) => setTimeout(r, 30));
     this.buildPostFx();
-    this.mapUrl = renderWorldMap(hf);
+    this.mapUrl = renderWorldMap(hf, structures.footprints, this.world.flora.instances);
 
     this.input.attach(this.canvas);
     this.input.onFirstGesture = () => {

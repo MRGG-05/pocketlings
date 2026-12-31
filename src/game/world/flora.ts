@@ -50,6 +50,7 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { Season } from "../types";
 import type { Colliders } from "./colliders";
 import type { Heightfield } from "./heightfield";
+import { LANDMARK_AREAS } from "./landmarks";
 import { HALF, LAKE, RIVER, biomeAt, pathDistance } from "./layout";
 import { fbm, mulberry32, simplex2 } from "./noise";
 import type { PropTextures, TerrainTextures } from "./textures";
@@ -659,7 +660,8 @@ export class Flora {
       Math.hypot(x, z - 62) < 55 ||
       Math.hypot(x + 60, z - 385) < 52 ||
       Math.hypot(x - 224, z - 468) < 20 ||
-      Math.hypot(x - 268, z + 200) < 17;
+      Math.hypot(x - 268, z + 200) < 17 ||
+      LANDMARK_AREAS.some(([ax, az, r]) => Math.hypot(x - ax, z - az) < r);
 
     for (let gz = -HALF + 20; gz < HALF - 20; gz += step) {
       for (let gx = -HALF + 20; gx < HALF - 20; gx += step) {

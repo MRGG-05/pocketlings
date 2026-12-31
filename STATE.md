@@ -59,12 +59,7 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 
 #### FILES
 
-- **`src/game/world/props.ts`** (2C): Neu: instanzierte Streu-Objekte je Landschaft mit Distanz-Culling.
-- **`src/game/world/ambient.ts`** (2C): Neu: Schmetterlinge und Vogelschwärme.
-- **`src/game/world/horizon.ts`** (2C): Neu: ferne Inseln mit Wäldern und Schnee.
-- **`src/game/world/terrain.ts`** (2C): Gesteinsschichten und Schneekappen im Gebirge.
-- **`src/game/world/flora.ts`** (2C): Blätter direkt vor der Kamera ausblenden.
-- **`src/game/core/world-scene.ts, engine.ts`** (2C): Neue Systeme einbinden und aktualisieren.
+- **`src/game/world/props.ts, ambient.ts, horizon.ts`** (2C): Ungenutzte eslint-disable-Kommentare entfernt.
 - **`STATE.md`** (2C): Fortschritt.
 
 #### COMPLETED STEPS
@@ -77,9 +72,12 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 04:48 | 2C | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
-| 2026-12-31 04:48 | 2C | `THIS` | `npm run build` | PENDING | Nach dem Push. |
-| 2026-12-31 04:48 | 2C | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
+| 2026-12-31 04:49 | 2C | `THIS` | `npm run typecheck` | PENDING | Nach dem Push. |
+| 2026-12-31 04:49 | 2C | `THIS` | `npm run build` | PENDING | Nach dem Push. |
+| 2026-12-31 04:49 | 2C | `THIS` | `npm run lint` | PENDING | Nach dem Push. |
+| 2026-12-31 04:49 | 2C | `efe55b0` | `npm run typecheck` | PASS | Keine Fehler. |
+| 2026-12-31 04:49 | 2C | `efe55b0` | `npm run build` | PASS | Gebaut. |
+| 2026-12-31 04:49 | 2C | `efe55b0` | `npm run lint` | FAIL | 15 statt 12 Warnungen (ungenutzte eslint-disable-Kommentare). |
 | 2026-12-31 04:40 | 2B | `5e71265` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 04:40 | 2B | `5e71265` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
 | 2026-12-31 04:40 | 2B | `5e71265` | `npm run lint` | PASS | 5 Fehler, 12 Warnungen (nicht schlechter als Ausgangsstand). |
@@ -101,7 +99,8 @@ Streu-Objekte je Landschaft (Farne, Pilze, Stämme, Blumenfelder, Schilf, Seeros
 
 ## COMMITS
 
-- **`THIS`:** 2C: Open World mit mehr Details: 26 Objektarten, Tiere, Inseln, Schneegipfel
+- **`THIS`:** 2C: Lint-Warnungen aus 2C entfernt
+- **`efe55b0`:** 2C: Open World mit mehr Details: 26 Objektarten, Tiere, Inseln, Schneegipfel
 - **`4ba6dec`:** Beleg 2B (nur `STATE.md`).
 - **`5e71265`:** 2B: Vorschau-Build (dist/index.html), Datenbank erst beim Zugriff
 - **`6cc3d11`:** 2A: Auftrag Issue #2 und Issue-Regeln (nur `STATE.md`).

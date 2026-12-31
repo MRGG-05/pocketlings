@@ -14,7 +14,6 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { fbm, mulberry32, simplex2 } from "./noise";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 
 const tmp = new Color();

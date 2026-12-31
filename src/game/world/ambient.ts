@@ -39,7 +39,6 @@ import { mulberry32 } from "./noise";
 import { worldToUV } from "./terrain";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 
 const BUTTERFLIES = 46;

@@ -28,7 +28,6 @@ import { fbm, mulberry32, simplex2 } from "./noise";
 import { PICKUPS } from "./structures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 type Rnd = () => number;
 type Paint = number | ((p: Vector3) => number);

@@ -202,6 +202,13 @@ export class Engine {
       this.audio.setVolumes(this.settings.music, this.settings.sfx);
     };
     window.addEventListener("resize", this.onResize);
+    // Donner kommt wie in echt etwas nach dem Blitz; Jahreszeiten kündigen sich an.
+    this.world.env.onThunder = () => {
+      window.setTimeout(() => this.audio.play("thunder"), 300 + Math.random() * 1400);
+    };
+    this.world.env.onSeasonChange = (season) => {
+      if (this.mode !== "title") toast(`Eine neue Jahreszeit beginnt: ${SEASON_NAMES[season]}!`, "good");
+    };
     this.wildlife.populate(this.player.position, this.spawnContext());
     this.world.env.time = 10.4;
     this.world.env.weather = "partly";

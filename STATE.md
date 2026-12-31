@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude9E_2` (angefordert war `arena_dev_Claude9E`; siehe PROBLEMS/LIMITS)
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `3c168af`
 
 **Remote:** `origin`
 
@@ -35,8 +35,8 @@ Part of the Skill: arena-wa-state
    - [x] *2A: Speichern lokal pro Platz, Server optional (Funde 1–5, 7, 11)*
    - [x] *2B: Funde 8 (Lint), 9, 10, 12, 13, 14, 16, 18*
 3. [ ] *Part 3: Grafik*
-   - [ ] *3A: Dünen, kein Fels auf Sand, Canyon-Klüfte, Grasgröße, atmosphärische Streuung (umgesetzt, Sichtprüfung offen)*
-   - [ ] *3B: Erweiterte Grafikoptionen, Titelbild (Fund 19)*
+   - [ ] *3A: Dünen, Fels, Gras, Himmel (Wüste/Canyon geprüft; Gegenlicht- und Laub-Fix noch nicht angesehen)*
+   - [ ] *3B: Feindetails, 200 % Skalierung, Regenregionen, Donner, Titelbild (umgesetzt, Sichtprüfung offen)*
 4. [ ] *Part 4: Doku und Abschluss*
    - [ ] *4A: HANDOFF, README, CLAUDE, DESIGN, TODO; Endprüfung*
 
@@ -44,20 +44,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3A
+**Step:** 3B
 
 **Status:** `PENDING_CHECKS`
 
-2A/2B geprüft (Speichertest 5/5, lint/typecheck/build grün). 3A umgesetzt.
+3B umgesetzt; typecheck, lint, build grün. Sichtprüfung der letzten Grafik-Änderungen fehlt.
 
 ### NEXT STEP
 
-Regionen-Tour neu rendern und Wüste/Canyon/Gras/Himmel vergleichen.
+User entscheidet, welcher Branch das Aussehen der Pocketlings umsetzt (Issue #7). Unabhängig davon: HANDOFF.md, CLAUDE.md, TODO.md schreiben.
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`engine.ts`, `environment.ts`** (3B): Donner, Meldung und 1 Spieltag je Jahreszeit.
+- **`README.md`, `DESIGN.md`** (4A, teilweise): Handbuch und Design-Schema.
 - **`src/game/core/saves.ts`, `platform.ts`, `lib/save-validation.ts`** (2A): lokal pro Platz, geprüft, Server optional.
 - **`engine.ts`, `screens.tsx`, `battle.ts`, `touch.tsx`, `common.tsx`, `dialog.tsx`, `battle.tsx`, `menu.tsx`** (2A/2B): Audit-Fixes.
 - **`layout.ts`, `terrain.ts`, `textures.ts`, `vegetation.ts`, `sky.ts`** (3A): Grafik.
@@ -72,17 +74,23 @@ Regionen-Tour neu rendern und Wüste/Canyon/Gras/Himmel vergleichen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 | 2A | `THIS` | Headless-Speichertest | PASS | 5/5, 0 API-Anfragen, 0 Fehler. |
-| 2026-12-31 | 2B | `THIS` | `npm run lint && npm run typecheck && npm run build` | PASS | 0 Probleme. |
+| 2026-12-31 | 3B | `THIS` | `npm run typecheck`, `lint`, `build` | PASS | Keine Fehler; dist/index.html 1,9 MB. |
+| 2026-12-31 | 2A | `88bdf04` | Headless-Speichertest | PASS | 5/5, 0 API-Anfragen, 0 Fehler. |
+| 2026-12-31 | 2B | `88bdf04` | `npm run lint && npm run typecheck && npm run build` | PASS | 0 Probleme. |
 | 2026-12-31 | 1A | `8e1b66a` | Build + Screenshots | PASS | 8 Regionen gerendert. |
 
 ## PROBLEMS/LIMITS
 
+- Zwei Agenten nutzen die ID Claude9E (`arena_dev_Claude9E`, `_2`). Priorität (Issues #5, #6, #7): Speichern, dann Aussehen, dann neue Arten.
+- `HANDOFF.md` ist veraltet (Stand Audit); `CLAUDE.md` und `TODO.md` fehlen, README verlinkt sie bereits.
+- Sandbox-Reset am 31.12.: `.git` verloren und aus dem Remote wiederhergestellt; Arbeitsdateien blieben erhalten.
 - `arena_dev_Claude9E` gehört einem parallel laufenden Agenten; nicht überschreiben.
 - Headless-Browser kann WebGPU nicht anzeigen; Tests laufen mit WebGL2.
 - GitHub-Token wurde im Chat geteilt; nicht im Repo. Nach der Session erneuern.
 
 ## COMMITS
 
-- **`THIS`:** 2A/2B/3A: Speichern repariert, Audit-Fixes, Grafik-Korrekturen.
-- **`THIS`:** 1A: Vite-Standalone-Build, STATE Session 2.
+- **`THIS`:** 3B: Donner, Jahreszeiten, README, DESIGN.
+- **`3c168af`:** 3A/3B: Gegenlicht, Laub, Regenregionen, Feindetails, Titelbild.
+- **`88bdf04`:** 2A/2B/3A: Speichern repariert, Audit-Fixes, Grafik-Korrekturen.
+- **`8e1b66a`:** 1A: Vite-Standalone-Build, STATE Session 2.

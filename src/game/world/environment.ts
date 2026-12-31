@@ -152,7 +152,7 @@ export class Environment {
       this.weatherTimer -= dt;
     }
     if (this.seasonMode !== "auto") this.setSeason(this.seasonMode);
-    else this.setSeason(SEASONS[Math.floor((this.day - 1) / 2) % 4]);
+    else this.setSeason(SEASONS[(this.day - 1) % 4]); // jeder Spieltag (22 min) eine neue Jahreszeit
 
     if (this.weatherMode !== "auto") this.weather = this.weatherMode;
     else if (this.weatherTimer <= 0) {

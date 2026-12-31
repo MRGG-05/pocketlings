@@ -12,6 +12,11 @@ export const U = {
   moonDir: uniform(new Vector3(-0.4, 0.6, -0.5).normalize()),
   sunColor: uniform(new Color(1, 0.95, 0.85)),
   sunStrength: uniform(1),
+  /** Directional light radiance (colour times intensity), used with cloud shadows. */
+  sunLight: uniform(new Color(3, 2.85, 2.55)),
+  twilight: uniform(0),
+  rainbow: uniform(0),
+  aurora: uniform(0),
   zenith: uniform(new Color(0.16, 0.42, 0.93)),
   horizon: uniform(new Color(0.62, 0.82, 1)),
   groundColor: uniform(new Color(0.32, 0.36, 0.34)),

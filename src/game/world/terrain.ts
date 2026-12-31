@@ -231,8 +231,12 @@ export function createTerrainMaterial(
     .mul(float(1).sub(wb.r.mul(0.85)))
     .mul(float(1).sub(wa.r.mul(0.45)))
     .mul(porous);
-  albedo = albedo.mul(mix(float(1), float(0.46), puddle));
+  albedo = albedo.mul(mix(float(1), float(0.6), puddle));
   rough = mix(rough, float(0.015), puddle);
+  // Puddles mirror the sky, stronger at flat viewing angles (also without screen reflections).
+  const toEye: N = normalize((cameraPosition as N).sub(wp));
+  const grazing: N = float(1).sub(saturate(toEye.y));
+  const mirrored: N = U.skyLight.mul(puddle).mul(grazing.mul(grazing).mul(grazing).mul(0.6).add(0.12));
 
   // Rain ripples: expanding rings in a jittered grid.
   const ripple = (scale: number, offset: number): N => {
@@ -257,6 +261,7 @@ export function createTerrainMaterial(
   material.roughnessNode = saturate(rough);
   material.normalNode = transformNormalByViewMatrix(worldN, cameraViewMatrix);
   material.aoNode = mix(float(1), ao, 0.85);
+  material.emissiveNode = mirrored;
   return material;
 }
 

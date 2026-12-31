@@ -20,6 +20,7 @@ import {
   vec4,
 } from "three/tsl";
 import { BackSide, Mesh, MeshBasicNodeMaterial, Scene, SphereGeometry, Texture } from "three/webgpu";
+import { skyPhenomena } from "./sky-effects";
 import { U } from "./uniforms";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -31,10 +32,13 @@ export const skyGradient = /*@__PURE__*/ Fn(([dirIn]: [N]) => {
   const y: N = dir.y;
   const t: N = pow(saturate(y), 0.55);
   let col: N = mix(U.horizon, U.zenith, t);
+  // Rose-pink layer above the horizon during sunrise and sunset.
+  const rose: N = smoothstep(0.02, 0.14, y).mul(smoothstep(0.16, 0.5, y).oneMinus());
+  col = mix(col, vec3(0.95, 0.36, 0.58), rose.mul(U.twilight).mul(0.6));
   col = mix(col, U.groundColor, smoothstep(-0.3, 0.0, y).oneMinus());
   const cosS: N = max(dot(dir, U.sunDir), 0);
   const glow: N = pow(cosS, 7).mul(0.22).add(pow(cosS, 80).mul(0.5));
-  col = col.add(U.sunColor.mul(glow).mul(U.sunStrength));
+  col = col.add(U.sunColor.mul(glow).mul(U.sunStrength).mul(float(1).sub(U.twilight.mul(0.5))));
   // Warm band along the horizon towards the sun.
   const band: N = pow(float(1).sub(saturate(y.abs().mul(3))), 3).mul(pow(cosS, 2)).mul(0.28);
   return col.add(U.sunColor.mul(band).mul(U.sunStrength));
@@ -55,6 +59,7 @@ export function skyBackground(clouds: Texture): N {
     .mul(smoothstep(0.02, 0.2, dir.y));
   const twinkle: N = hash(cell.x.add(U.time.mul(2).floor())).mul(0.5).add(0.75);
   col = col.add(vec3(1.3, 1.4, 1.7).mul(star).mul(twinkle));
+  col = col.add(skyPhenomena(dir, clouds));
 
   // Moon.
   const moonDot: N = dot(dir, U.moonDir);
@@ -65,7 +70,7 @@ export function skyBackground(clouds: Texture): N {
 
   // Sun disk (HDR, picks up bloom).
   const sunDisk: N = smoothstep(0.99915, 0.99955, dot(dir, U.sunDir));
-  col = col.add(U.sunColor.mul(sunDisk).mul(14).mul(U.sunStrength));
+  col = col.add(U.sunColor.mul(sunDisk).mul(mix(float(14), float(4), U.twilight)).mul(U.sunStrength));
 
   // Two layered anime style cumulus clouds with lit rims.
   const up: N = max(dir.y, 0);
@@ -81,14 +86,16 @@ export function skyBackground(clouds: Texture): N {
   const towardSun: N = texture(clouds, uv1.add(U.sunDir.xz.mul(0.022))).r.mul(0.76).add(detail.mul(0.24));
   const rim: N = saturate(density.sub(towardSun).mul(7).add(0.55));
   const thick: N = smoothstep(threshold.add(0.02), threshold.add(0.34), density);
-  const bright: N = mix(vec3(1.08, 1.06, 1.05), U.sunColor.mul(1.15), 0.34).mul(day).mul(float(1).sub(U.cloudDark.mul(0.52)));
-  const shade: N = mix(U.horizon, U.zenith, 0.35).mul(0.78).add(vec3(0.2, 0.2, 0.24).mul(day)).mul(float(1).sub(U.cloudDark.mul(0.42)));
+  const bright: N = mix(vec3(1.08, 1.06, 1.05), U.sunColor.mul(1.15), U.twilight.mul(0.55).add(0.34)).mul(day).mul(float(1).sub(U.cloudDark.mul(0.52)));
+  const shade: N = mix(mix(U.horizon, U.zenith, 0.35).mul(0.78).add(vec3(0.2, 0.2, 0.24).mul(day)), vec3(0.55, 0.24, 0.45), U.twilight.mul(0.5)).mul(
+    float(1).sub(U.cloudDark.mul(0.42)),
+  );
   const cloudCol: N = mix(shade, bright, rim.mul(float(1).sub(thick.mul(0.38))));
 
   // High wispy veil.
   const wisp: N = texture(clouds, proj.mul(vec2(0.05, 0.17)).add(wind.mul(0.4))).g;
   const veil: N = smoothstep(0.55, 0.95, wisp).mul(horizonFade).mul(0.32).mul(day);
-  col = mix(col, vec3(1.0, 0.98, 0.98), veil.mul(float(1).sub(U.cloudDark)));
+  col = mix(col, mix(vec3(1.0, 0.98, 0.98), vec3(1.0, 0.55, 0.5), U.twilight), veil.mul(float(1).sub(U.cloudDark)));
   col = mix(col, cloudCol, alpha.mul(0.96));
 
   // Overcast haze.

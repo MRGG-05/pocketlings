@@ -10,6 +10,7 @@ import { VOLCANO } from "../world/layout";
 import { ParticleSystems } from "../world/particles";
 import { Props } from "../world/props";
 import { skyBackground } from "../world/sky";
+import { shadowedSunColor } from "../world/sky-effects";
 import { Structures } from "../world/structures";
 import { createSplatTexture, createTerrainMaterial, Terrain } from "../world/terrain";
 import {
@@ -112,6 +113,8 @@ export async function buildWorld(
   const heightTex = createHeightTexture(hf);
   const env = new Environment(scene);
   scene.backgroundNode = skyBackground(detail.clouds);
+  // Drifting cloud shadows: the sun light colour depends on the world position.
+  (env.sun as unknown as { colorNode: unknown }).colorNode = shadowedSunColor(detail.clouds);
   const shadows = setupShadows(renderer, env, settings);
   const structures = new Structures(hf, colliders, props);
   scene.add(structures.group);

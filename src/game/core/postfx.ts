@@ -229,7 +229,8 @@ export class PostFx {
       })();
       const rayTex: N = rtt(rays, null, null, { resolutionScale: 0.5 });
       this.disposables.push(rayTex);
-      color = color.add(rayTex.sample(screenUV).r.mul(U.sunColor).mul(this.sunVisible).mul(1.15));
+      const rayStrength: N = float(0.9).sub(U.twilight.mul(0.5));
+      color = color.add(rayTex.sample(screenUV).r.mul(U.sunColor).mul(this.sunVisible).mul(rayStrength));
     }
 
     let graded: N = vec4(color, 1);
@@ -271,6 +272,9 @@ export class PostFx {
     // Colour grading: vivid anime palette with a soft vignette.
     const luma: N = dot(rgb, vec3(0.2126, 0.7152, 0.0722));
     rgb = max(mix(vec3(luma), rgb, this.saturation), 0);
+    // Warm golden hour, cool blue nights.
+    rgb = rgb.mul(mix(vec3(1), vec3(1.07, 0.985, 0.9), U.twilight));
+    rgb = rgb.mul(mix(vec3(1), vec3(0.9, 0.97, 1.13), U.nightFactor.mul(0.7)));
     const vignette: N = float(1).sub(smoothstep(0.45, 1.0, length(screenUV.sub(0.5))).mul(0.24));
     rgb = rgb.mul(vignette);
 

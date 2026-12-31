@@ -48,6 +48,7 @@ import {
 import { RES, type Heightfield } from "./heightfield";
 import { HALF, LAKE, RIVER_HALF_WIDTH, RIVER_POINTS, VOLCANO } from "./layout";
 import { skyGradient } from "./sky";
+import { causticLines, cloudShadow } from "./sky-effects";
 import { worldToUV } from "./terrain";
 import type { DetailTextures } from "./textures";
 import { U } from "./uniforms";
@@ -165,7 +166,8 @@ export function createWaterMaterial(opts: WaterOptions) {
     reflection = mix(opts.reflection.rgb, reflection, smoothstep(150, 420, dist));
   }
 
-  const light: N = lightOnWater();
+  const shade: N = cloudShadow(wp, opts.detail.clouds);
+  const light: N = lightOnWater().mul(shade.mul(0.55).add(0.45));
   const depthMix: N = float(1).sub(exp(max(depth, 0).mul(-0.24)));
   let body: N = mix(vec3(0.075, 0.62, 0.56), vec3(0.006, 0.095, 0.27), depthMix).mul(light);
   body = body.add(vec3(0.05, 0.3, 0.3).mul(light).mul(saturate(waveHeight.mul(2.6))));
@@ -181,13 +183,26 @@ export function createWaterMaterial(opts: WaterOptions) {
     .mul(smoothstep(0.3, 0.6, foamCells));
   const foam: N = saturate(shoreFoam.add(bands.mul(0.6))).mul(opts.flow ? 0.55 : 1);
 
+  // Sun glitter path and caustic light patterns in clear shallow water.
+  const flicker: N = nm(wp.xz.div(1.6).add(vec2(t.mul(0.09), t.mul(-0.07))));
+  const glitter: N = pow(max(dot(refl, U.sunDir), 0), 48)
+    .mul(smoothstep(0.35, 0.7, abs(flicker.x).add(abs(flicker.y))))
+    .mul(U.sunStrength)
+    .mul(shade);
+  const shallow: N = smoothstep(0.03, 0.4, depth).mul(smoothstep(0.9, 3.2, depth).oneMinus());
+  const caustic: N = causticLines(
+    nm(wp.xz.div(5.3).add(vec2(t.mul(0.045), t.mul(0.021)))),
+    nm(wp.xz.div(3.7).sub(vec2(t.mul(0.033), t.mul(0.052)))),
+  ).mul(shallow).mul(smoothstep(40, 110, dist).oneMinus());
+
   let color: N = mix(body, reflection, fresnel);
-  color = color.add(U.sunColor.mul(sparkle)).add(vec3(0.6, 0.72, 1).mul(moonGlint));
+  color = color.add(vec3(0.7, 1.0, 0.85).mul(light).mul(caustic).mul(0.6));
+  color = color.add(U.sunColor.mul(sparkle.add(glitter.mul(2.4)))).add(vec3(0.6, 0.72, 1).mul(moonGlint));
   color = mix(color, vec3(0.92, 0.96, 1).mul(light.mul(1.05)), foam);
 
-  const alpha: N = saturate(float(1).sub(exp(max(depth, 0).mul(-0.95))).add(fresnel.mul(0.55)).add(foam)).mul(
-    smoothstep(-0.03, 0.07, depth),
-  );
+  const alpha: N = saturate(
+    float(1).sub(exp(max(depth, 0).mul(-0.95))).add(fresnel.mul(0.55)).add(foam).add(caustic.mul(0.4)),
+  ).mul(smoothstep(-0.03, 0.07, depth));
 
   // Distant ocean outside the island fades into the fog.
   material.colorNode = vec4(color, 1);

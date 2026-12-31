@@ -17,7 +17,7 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 2
+**Session Number:** 3
 
 **Goal:** Issue #2 „grafik update“: Spiel und Grafik verbessern, Map und Gebäude in 3D, mehr und schönere Pocketlings, Open World mit mehr Details.
 
@@ -41,25 +41,30 @@ Part of the Skill: arena-wa-state
    - [ ] *2G: Licht, Himmel, Wasser*
    - [ ] *2H: Doku, Abschlussprüfung, Antwort in Issue #2*
    - [ ] *2I: Spielbare Einzeldatei `play/pocketlings.html` (Issue #3), am Ende der Runde*
+   - [ ] *2J: Spiel verbessern: dringende Speicher-Fehler beheben (`HANDOFF.md` Funde 2–4)*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 2F
+**Step:** 2G
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-38 Arten statt 26 (inkl. Entwicklung Quakki zu Quakron), mit Lebensräumen und Attacken; alle Pocketlings mit eingebackenem Licht, Glanzlicht und runderen Formen; buschigere Blütenbüsche.
+Wolkenschatten, neue Himmelseffekte (Abendrot, Milchstraße, Sternschnuppen, Polarlicht, Regenbogen), Wasser mit Lichtmustern und Sonnenglitzern, spiegelnde Pfützen, warme/kühle Farbstimmung.
 
 ### NEXT STEP
 
-2G: Licht, Himmel und Wasser verbessern, dann Doku und Abschluss. Vor jedem Schritt Issues prüfen.
+Auf dem gepushten 2G-Commit prüfen: `npm run typecheck`, `npm run build`, `npm run lint`, Screenshots (Abend, Regenbogen, Regen). Danach 2J, 2H, 2I. Vor jedem Schritt Issues prüfen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- **`src/game/world/sky-effects.ts`** (2G): Neu: Wolkenschatten, Milchstraße, Sternschnuppen, Polarlicht, Regenbogen, Lichtmuster.
+- **`src/game/world/sky.ts, environment.ts, uniforms.ts`** (2G): Abendrot, Sonne, Wolkenfarben, neue Werte.
+- **`src/game/world/water.ts, terrain.ts`** (2G): Sonnenglitzern, Lichtmuster, spiegelnde Pfützen.
+- **`src/game/core/postfx.ts, world-scene.ts`** (2G): Farbstimmung, Sonnenstrahlen, Wolkenschatten am Sonnenlicht.
 - **`src/game/creatures/models-new.ts`** (2F): Neu: 12 Pocketling-Modelle.
 - **`src/game/data/species.ts`** (2F): 12 Arten mit Werten, Attacken und Spawns.
 - **`src/game/creatures/rig.ts, models.ts`** (2F): Schattierung, Glanz, feinere Geometrie.
@@ -73,12 +78,14 @@ Part of the Skill: arena-wa-state
 - 2B: Build ohne Datenbank grün, Vorschau im Headless-Browser gestartet (Titel, Dorf, See, Porträts) (`5e71265`)
 - 2C: Screenshots Titel, Wald, See, Wiese, Küste, Nacht ohne Shader-Fehler (`fa30178`)
 - 2D: Screenshots Hof, Pagode, Haus, Arena, Hafenstadt, Karte und HUD ohne Fehler (`ca7bf91`)
+- 2E: Schattierung, Glanz und feinere Geometrie der Pocketlings (`fe2b2e3`)
 - 2F: Porträt-Übersicht aller 38 Arten und Aufstellung in der Welt ohne Fehler (`fe2b2e3`)
 
 ### CHECKS
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2026-12-31 05:43 | 2G | `THIS` | `npm run typecheck`, `npm run build`, `npm run lint`, Screenshots | PENDING | Nach dem Push prüfen. |
 | 2026-12-31 05:04 | 2E | `fe2b2e3` | `npm run typecheck`, `npm run build` | PASS | Im selben Commit geprüft. |
 | 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run typecheck` | PASS | Keine Fehler. |
 | 2026-12-31 05:04 | 2F | `fe2b2e3` | `npm run build` | PASS | Next.js und `dist/index.html` gebaut. |
@@ -107,13 +114,14 @@ Part of the Skill: arena-wa-state
 - Vorschau `dist/index.html` hat keine Server-API: Spielstände bleiben dort nur im Browser.
 - `npm run lint` ist rot: 5 Fehler `react-hooks/set-state-in-effect`, 12 Warnungen (`HANDOFF.md` Fund 8).
 - `next build` ändert `next-env.d.ts`. Vor dem Commit zurücksetzen: `git checkout -- next-env.d.ts`.
-- Umgebung kann zwischen Antworten zurückgesetzt werden: `.git`, Token und Ordner außerhalb des Projekts gehen verloren. Wiederherstellen: Branch nach `/tmp` klonen, `diff -rq` vergleichen, `.git` kopieren.
+- Umgebung kann zwischen Antworten zurückgesetzt werden: `.git`, Token und Ordner außerhalb des Projekts gehen verloren. Wiederherstellen: Branch nach `/tmp` klonen, vergleichen, `.git` kopieren, dann nur vorspulen (`git merge --ff-only`). In Session 3 so durchgeführt.
 - GitHub-Token liegt nur außerhalb des Repos (`~/.git-credentials`). Er stand im Chat: nach Projektende erneuern.
 - Vorheriger Stand (Audit-Session): `git show d8a166c:STATE.md`. Alle 19 Funde stehen in `HANDOFF.md`.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2F (nur `STATE.md`).
+- **`THIS`:** 2G: Licht, Himmel, Wasser.
+- **`895b4f8`:** Beleg 2F (nur `STATE.md`).
 - **`fe2b2e3`:** 2F: 12 neue Pocketlings und schönere Darstellung aller Pocketlings
 - **`25ebf43`:** Beleg 2D (nur `STATE.md`).
 - **`ca7bf91`:** 2D: Gebäude in 3D: detaillierte Häuser, neue Bauwerke, 3D-Karte

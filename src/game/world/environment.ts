@@ -187,13 +187,15 @@ export class Environment {
     const twilight = smoothstep(-0.2, 0.02, sy) * (1 - smoothstep(0.04, 0.46, sy));
     const night = 1 - smoothstep(-0.14, 0.08, sy);
     U.nightFactor.value = night;
+    // Golden hour: starts earlier than twilight and carries the sunset colours.
+    const golden = smoothstep(-0.2, 0.02, sy) * (1 - smoothstep(0.1, 0.55, sy));
 
     const zenith = U.zenith.value as Color;
     const horizon = U.horizon.value as Color;
     mixColor(zenith, [0.006, 0.014, 0.05], this.season === "winter" ? [0.2, 0.44, 0.82] : [0.105, 0.38, 0.93], dayAmount);
-    towards(zenith, [0.2, 0.22, 0.52], twilight * 0.8);
+    towards(zenith, [0.22, 0.18, 0.5], golden * 0.8);
     mixColor(horizon, [0.028, 0.05, 0.11], this.season === "autumn" ? [0.72, 0.8, 0.92] : [0.54, 0.8, 1.0], dayAmount);
-    towards(horizon, [1.0, 0.48, 0.3], twilight * 0.85);
+    towards(horizon, [1.0, 0.42, 0.22], golden * 0.85);
     const grey = lerp(0.04, 0.52, dayAmount);
     towards(zenith, [grey * 0.62, grey * 0.72, grey * 0.9], p.dark * 0.9);
     towards(horizon, [grey * 0.98, grey * 1.05, grey * 1.16], p.dark * 0.85);
@@ -201,7 +203,7 @@ export class Environment {
     (U.skyLight.value as Color).copy(horizon).lerp(zenith, 0.3);
 
     const sunColor = U.sunColor.value as Color;
-    mixColor(sunColor, [1.0, 0.94, 0.83], [1.0, 0.5, 0.2], twilight);
+    mixColor(sunColor, [1.0, 0.94, 0.83], [1.0, 0.52, 0.22], golden * 0.9);
     U.sunStrength.value = smoothstep(-0.04, 0.14, sy) * (1 - p.dark * 0.9);
 
     // Lightning.
@@ -247,6 +249,15 @@ export class Environment {
     U.fogDensity.value = 0.00052 + p.fog * 0.0075 + p.rain * 0.0017 + morningMist * 0.0006 + night * 0.00025;
     this.scene.environmentIntensity = 0.36 + p.dark * 0.16;
 
+    // Sky phenomena: golden hour tint, rainbow after rain, northern lights.
+    (U.sunLight.value as Color).copy(this.sun.color).multiplyScalar(this.sun.intensity);
+    U.twilight.value = golden * (1 - p.dark);
+    const rainbowWeather = U.wetness.value > 0.15 && p.rain < 0.2 && this.season !== "winter";
+    const rainbowTarget = rainbowWeather && sy > 0.02 && sy < 0.62 ? clamp(1 - p.dark * 1.2, 0, 1) : 0;
+    U.rainbow.value += (rainbowTarget - U.rainbow.value) * (1 - Math.exp(-dt * 0.25));
+    const auroraSeason = this.season === "winter" ? 1 : this.season === "autumn" ? 0.6 : 0;
+    U.aurora.value = night * auroraSeason * clamp(1.15 - p.cloud, 0, 1);
+
     // Precipitation: winter turns rain into snow (mild climate, soft flakes).
     const winter = this.season === "winter";
     this.snowfall = winter ? Math.max(p.rain, 0.12) : 0;
@@ -273,7 +284,7 @@ export class Environment {
     U.flowerAmount.value += (FLOWERS[this.season] - U.flowerAmount.value) * tk;
 
     // Physically plausible auto exposure.
-    const exposureTarget = 0.96 + night * 0.34 + p.dark * 0.13 - twilight * 0.04;
+    const exposureTarget = 0.96 + night * 0.34 + p.dark * 0.13 - golden * 0.18;
     this.exposure += (exposureTarget - this.exposure) * (1 - Math.exp(-dt * 0.9));
 
     this.updateEnvironmentMap(dt, renderer);

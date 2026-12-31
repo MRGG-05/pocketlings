@@ -22,7 +22,7 @@ import { Input } from "./input";
 import { renderWorldMap } from "./map";
 import { Portraits } from "./portraits";
 import { PostFx } from "./postfx";
-import { fetchSave, listSaves, putSave, readBackup, removeSave, writeBackup } from "./saves";
+import { fetchSave, listSaves, putSave, readBackup, readBackups, removeBackup, removeSave, writeBackup } from "./saves";
 import { autoPreset, applyPreset, loadSettings, saveSettings, type GameSettings } from "./settings";
 import { store, toast, type MenuTab, type Overlay } from "./store";
 import { creatureView } from "./views";
@@ -852,6 +852,8 @@ export class Engine {
     this.audio.play("confirm");
     await this.fade(true);
     this.slot = slot;
+    // Ein neues Spiel auf diesem Platz darf keine alte Sicherung dieses Platzes übernehmen.
+    removeBackup(slot);
     this.save = {
       version: 1,
       playerName: name.trim().slice(0, 16) || "Aki",
@@ -883,29 +885,35 @@ export class Engine {
     this.audio.play("confirm");
     let data: SaveData | null = null;
     let slot = 1;
-    const backup = readBackup();
-    try {
-      const target = id ?? store.get().saves[0]?.id;
-      if (target) {
-        const loaded = await fetchSave(target);
-        data = loaded.data;
-        slot = loaded.slot;
-        // The local backup wins if it is newer for the same slot.
-        if (backup && backup.slot === slot && backup.data.playSeconds > data.playSeconds && backup.data.playerName === data.playerName) {
-          data = backup.data;
-        }
+    // Kandidaten: Serverstand (mit Zeitstempel der Liste) und lokale Sicherungen.
+    // Gewonnen hat der jeweils neueste Stand, unabhängig davon, wo er liegt.
+    const known = store.get().saves;
+    const targetId = id ?? known[0]?.id;
+    const summary = known.find((s) => s.id === targetId);
+    const cands: { slot: number; data: SaveData; time: number }[] = [];
+    let serverSlot: number | undefined;
+    if (targetId) {
+      try {
+        const loaded = await fetchSave(targetId);
+        serverSlot = loaded.slot;
+        cands.push({ slot: loaded.slot, data: loaded.data, time: Date.parse(summary?.updatedAt ?? "") || 0 });
+      } catch {
+        toast("Server nicht erreichbar – lade lokale Sicherung.", "warn");
       }
-    } catch {
-      toast("Server nicht erreichbar – lade lokale Sicherung.", "warn");
     }
-    if (!data && backup) {
-      data = backup.data;
-      slot = backup.slot;
+    const slotHint = serverSlot ?? summary?.slot;
+    const backups = id ? [slotHint ? readBackup(slotHint) : null] : readBackups();
+    for (const b of backups) {
+      if (b) cands.push({ slot: b.slot, data: b.data, time: Date.parse(b.savedAt) || 0 });
     }
-    if (!data) {
+    cands.sort((a, b) => b.time - a.time);
+    const pick = cands[0];
+    if (!pick) {
       toast("Kein Spielstand gefunden.", "warn");
       return;
     }
+    data = pick.data;
+    slot = pick.slot;
     await this.fade(true);
     this.slot = slot;
     this.save = data;
@@ -916,8 +924,12 @@ export class Engine {
   }
 
   async deleteSaveSlot(id: string) {
+    // Die lokale Sicherung dieses Platzes gehört zum Spielstand und wird mit gelöscht,
+    // sonst käme der gelöschte Stand über „Weiterspielen“ wieder zurück.
+    const slot = store.get().saves.find((s) => s.id === id)?.slot;
     try {
       await removeSave(id);
+      if (slot) removeBackup(slot);
     } catch {
       toast("Löschen fehlgeschlagen.", "warn");
     }

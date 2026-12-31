@@ -52,9 +52,11 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 1A
+**Step:** 1B–1D (gebündelt in einem Checkpoint: Speicher-Schicht und Engine hängen zusammen)
 
 **Status:** `PENDING_CHECKS`
+
+Umgesetzt: Sicherung pro Platz (`pocketlings.backup.v1.<slot>`, altes Format wird übernommen), Lesen mit `parseSaveData` (beschädigte Sicherung wird verworfen), „Weiterspielen“ wählt den neuesten Stand aus Server und Sicherungen, Löschen entfernt die Sicherung des Platzes, neues Spiel räumt die Sicherung des Platzes ab, Titelbildschirm liest den Sicherungsstatus bei jedem Render.
 
 0A verifiziert (Commit `d8bd8b687da35c62ad3be37db823b31c930f523b`, Remote-SHA gleich). 1A: `src/db/index.ts` nutzt `getDb()` (lazy); Routen liefern ohne `DATABASE_URL` 503 „Datenbank nicht konfiguriert“ statt Build-Crash.
 

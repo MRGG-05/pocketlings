@@ -1,7 +1,11 @@
+import { parseSaveData } from "@/lib/save-validation";
 import type { SaveData, SaveSummary } from "../types";
 
 const TOKEN_KEY = "pocketlings.owner.v1";
-const BACKUP_KEY = "pocketlings.backup.v1";
+/** Eine Sicherung pro Spielplatz: `pocketlings.backup.v1.<slot>`. */
+const BACKUP_PREFIX = "pocketlings.backup.v1.";
+/** Altes, gemeinsames Format (ein Schlüssel für alle Plätze). Wird beim Lesen übernommen. */
+const LEGACY_BACKUP_KEY = "pocketlings.backup.v1";
 
 /** Anonymous device identity used to group save slots on the server. */
 export function ownerToken(): string {
@@ -19,26 +23,77 @@ export function ownerToken(): string {
   }
 }
 
-interface Backup {
+export interface Backup {
   slot: number;
   savedAt: string;
   data: SaveData;
 }
 
-export function readBackup(): Backup | null {
+const isSlot = (v: unknown): v is number => typeof v === "number" && [1, 2, 3].includes(v);
+
+/** Liest und prüft eine Sicherung. Beschädigte Einträge werden verworfen. */
+function parseBackup(raw: string | null, key: string): Backup | null {
+  if (!raw) return null;
   try {
-    const raw = localStorage.getItem(BACKUP_KEY);
-    return raw ? (JSON.parse(raw) as Backup) : null;
+    const obj = JSON.parse(raw) as { slot?: unknown; savedAt?: unknown; data?: unknown };
+    const data = parseSaveData(obj.data);
+    if (!isSlot(obj.slot) || typeof obj.savedAt !== "string" || !data) throw new Error("invalid backup");
+    return { slot: obj.slot, savedAt: obj.savedAt, data };
+  } catch {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // Storage disabled: nothing to clean up.
+    }
+    return null;
+  }
+}
+
+/** Sicherung eines Spielplatzes (geprüft). */
+export function readBackup(slot: number): Backup | null {
+  try {
+    const key = BACKUP_PREFIX + slot;
+    const backup = parseBackup(localStorage.getItem(key), key);
+    if (backup) return backup;
+    // Altes Format übernehmen, falls es zu diesem Platz gehört.
+    const legacy = parseBackup(localStorage.getItem(LEGACY_BACKUP_KEY), LEGACY_BACKUP_KEY);
+    return legacy && legacy.slot === slot ? legacy : null;
   } catch {
     return null;
   }
 }
 
+/** Alle gültigen Sicherungen, neueste zuerst. */
+export function readBackups(): Backup[] {
+  const found: Backup[] = [];
+  try {
+    for (const slot of [1, 2, 3]) {
+      const b = readBackup(slot);
+      if (b) found.push(b);
+    }
+  } catch {
+    return [];
+  }
+  return found.sort((a, b) => Date.parse(b.savedAt) - Date.parse(a.savedAt));
+}
+
 export function writeBackup(slot: number, data: SaveData) {
   try {
-    localStorage.setItem(BACKUP_KEY, JSON.stringify({ slot, savedAt: new Date().toISOString(), data } satisfies Backup));
+    const value = JSON.stringify({ slot, savedAt: new Date().toISOString(), data } satisfies Backup);
+    localStorage.setItem(BACKUP_PREFIX + slot, value);
   } catch {
     // Storage full or disabled: the server copy is still attempted.
+  }
+}
+
+/** Entfernt die lokale Sicherung eines Platzes (inkl. altem Format, falls es zu diesem Platz gehört). */
+export function removeBackup(slot: number) {
+  try {
+    localStorage.removeItem(BACKUP_PREFIX + slot);
+    const legacy = parseBackup(localStorage.getItem(LEGACY_BACKUP_KEY), LEGACY_BACKUP_KEY);
+    if (legacy && legacy.slot === slot) localStorage.removeItem(LEGACY_BACKUP_KEY);
+  } catch {
+    // Storage disabled: nothing to remove.
   }
 }
 

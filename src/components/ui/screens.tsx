@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { readBackups } from "@/game/core/saves";
 import { useUI } from "@/game/core/store";
 import type { Appearance, SaveSummary } from "@/game/types";
 import { formatTime, Modal, useEngine } from "./common";
@@ -58,14 +59,8 @@ export function TitleScreen() {
   const saves = useUI((s) => s.saves);
   const overlay = useUI((s) => s.overlay);
   const backend = useUI((s) => s.backend);
-  const [hasBackup, setHasBackup] = useState(false);
-  useEffect(() => {
-    try {
-      setHasBackup(!!localStorage.getItem("pocketlings.backup.v1"));
-    } catch {
-      setHasBackup(false);
-    }
-  }, []);
+  // Wird bei jedem Render neu gelesen, damit der Knopf nach Löschen oder Speichern stimmt.
+  const hasBackup = readBackups().length > 0;
   const latest = saves[0];
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between py-[5vh]">

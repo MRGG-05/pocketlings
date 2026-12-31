@@ -7,27 +7,28 @@ import { useEngine } from "./common";
 export function DialogBox() {
   const engine = useEngine();
   const dialog = useUI((s) => s.dialog);
-  const [chars, setChars] = useState(0);
-  const [choice, setChoice] = useState(0);
+  // Tippfortschritt und Auswahl gehören zu einem Dialog (Objekt); bei neuem Dialog im Render zurücksetzen.
+  const [anim, setAnim] = useState({ src: dialog, chars: 0, choice: 0 });
+  if (anim.src !== dialog) setAnim({ src: dialog, chars: 0, choice: 0 });
+  const chars = anim.chars;
+  const choice = anim.choice;
   const text = dialog?.text ?? "";
   const done = chars >= text.length;
 
   useEffect(() => {
-    setChars(0);
-    setChoice(0);
     if (!text) return;
     const id = setInterval(() => {
-      setChars((c) => {
-        if (c >= text.length) clearInterval(id);
-        return c + 2;
-      });
+      setAnim((a) => {
+          if (a.chars >= text.length) clearInterval(id);
+          return { ...a, chars: a.chars + 2 };
+        });
     }, 22);
     return () => clearInterval(id);
   }, [text, dialog]);
 
   const next = useCallback(
     (picked = choice) => {
-      if (!done) setChars(text.length);
+      if (!done) setAnim((a) => ({ ...a, chars: text.length }));
       else engine?.advanceDialog(picked);
     },
     [done, engine, text.length, choice],
@@ -43,7 +44,7 @@ export function DialogBox() {
       }
       if (dialog.choices && ["ArrowUp", "ArrowDown", "KeyW", "KeyS"].includes(e.code)) {
         const dir = e.code === "ArrowUp" || e.code === "KeyW" ? -1 : 1;
-        setChoice((c) => (c + dir + dialog.choices!.length) % dialog.choices!.length);
+        setAnim((a) => ({ ...a, choice: (a.choice + dir + dialog.choices!.length) % dialog.choices!.length }));
       }
     };
     window.addEventListener("keydown", onKey);
@@ -57,7 +58,7 @@ export function DialogBox() {
         {dialog.choices && done && (
           <div className="absolute -top-2 right-2 flex -translate-y-full flex-col items-stretch gap-2">
             {dialog.choices.map((c, i) => (
-              <button key={c} type="button" className={`btn pop-in ${i === choice ? "btn-primary" : ""}`} onMouseEnter={() => setChoice(i)} onClick={() => next(i)}>
+              <button key={c} type="button" className={`btn pop-in ${i === choice ? "btn-primary" : ""}`} onMouseEnter={() => setAnim((a) => ({ ...a, choice: i }))} onClick={() => next(i)}>
                 {c}
               </button>
             ))}

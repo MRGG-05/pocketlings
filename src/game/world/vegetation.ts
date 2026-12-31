@@ -39,7 +39,6 @@ import { worldToUV } from "./terrain";
 import type { DetailTextures } from "./textures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 
 interface Maps {

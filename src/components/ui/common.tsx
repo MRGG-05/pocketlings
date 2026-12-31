@@ -67,18 +67,20 @@ export function Portrait({
   silhouette?: boolean;
 }) {
   const engine = useEngine();
-  const [url, setUrl] = useState<string | null>(null);
+  // Das Portrait gilt nur für genau diese Art/Variante; ältere Ergebnisse werden ignoriert.
+  const key = `${species}|${shiny ? 1 : 0}`;
+  const [entry, setEntry] = useState<{ key: string; url: string } | null>(null);
+  const url = entry?.key === key ? entry.url : null;
   useEffect(() => {
     let alive = true;
-    setUrl(null);
     engine
       ?.portrait(species, shiny)
-      .then((u) => alive && setUrl(u))
+      .then((u) => alive && setEntry({ key, url: u }))
       .catch(() => undefined);
     return () => {
       alive = false;
     };
-  }, [engine, species, shiny]);
+  }, [engine, species, shiny, key]);
   return (
     <div className="grid shrink-0 place-items-center" style={{ width: size, height: size }}>
       {url ? (

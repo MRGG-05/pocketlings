@@ -42,7 +42,6 @@ import { mulberry32, simplex2 } from "./noise";
 import type { PropTextures, Surface } from "./textures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 
 const V = (x = 0, y = 0, z = 0) => new Vector3(x, y, z);

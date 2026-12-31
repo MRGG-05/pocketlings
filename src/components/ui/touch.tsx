@@ -1,19 +1,23 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { useEngine } from "./common";
+
+const COARSE = "(pointer: coarse)";
+const subscribeCoarse = (cb: () => void) => {
+  const mq = window.matchMedia(COARSE);
+  mq.addEventListener("change", cb);
+  return () => mq.removeEventListener("change", cb);
+};
+const isCoarse = () => window.matchMedia(COARSE).matches;
 
 /** Virtual joystick and buttons for touch devices. */
 export function TouchControls() {
   const engine = useEngine();
-  const [touch, setTouch] = useState(false);
+  const touch = useSyncExternalStore(subscribeCoarse, isCoarse, () => false);
   const [run, setRun] = useState(false);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
   const origin = useRef<{ id: number; x: number; y: number } | null>(null);
-
-  useEffect(() => {
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
 
   if (!touch) return null;
 

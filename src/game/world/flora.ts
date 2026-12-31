@@ -52,7 +52,6 @@ import { fbm, mulberry32, simplex2 } from "./noise";
 import type { PropTextures, TerrainTextures } from "./textures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 type Rnd = () => number;
 

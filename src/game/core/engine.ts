@@ -154,7 +154,6 @@ export class Engine {
     });
     await renderer.init();
     this.renderer = renderer;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const backend = renderer.backend as any;
     this.webgpu = !!backend.isWebGPUBackend;
     let gpu = "";

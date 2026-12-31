@@ -42,7 +42,6 @@ import { HALF } from "./layout";
 import { LAYER, type DetailTextures, type TerrainTextures } from "./textures";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
 
 export function createSplatTexture(data: Uint8Array<ArrayBuffer>) {

@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude9E` (vom Nutzer vorgegeben; kein Branch vorher vorhanden, daher neuer Start)
 
-**Last Successful Commit:** `none`
+**Last Successful Commit:** `134d689198684dd8388d5ad5667418af315d792f` (1A, verifiziert)
 
 **Remote:** `origin` (Credential-frei gespeichert; Token nur beim Push per URL)
 
@@ -84,9 +84,9 @@ Commit `0A`, Push nach `arena_dev_Claude9E`, Remote-SHA prüfen. Danach Step 1A:
 | 2026-12-31 | 0A | `THIS` | `npm run lint` | FAIL | 5 Fehler, 12 Warnungen (`set-state-in-effect`, ungenutzte eslint-disable). |
 | 2026-12-31 | 0A | `d8bd8b6` | `npm run build` | FAIL | `Error: DATABASE_URL is required` beim Sammeln der Seitendaten von `/api/health` (`src/db/index.ts:7`). |
 | 2026-12-31 | 0A | `d8bd8b6` | Push `arena_dev_Claude9E` + `git ls-remote` | PASS | Remote-SHA `d8bd8b68…` = lokaler HEAD. |
-| 2026-12-31 | 1A | `THIS` | `npm run typecheck` | PENDING | |
-| 2026-12-31 | 1A | `THIS` | `npm run build` (ohne DATABASE_URL) | PENDING | |
-| 2026-12-31 | 1A | `THIS` | `next start`, `/api/health`, `/api/saves?owner=…`, `/` | PENDING | |
+| 2026-12-31 | 1A | `134d689` | `npm run typecheck` | PASS | `tsc --noEmit` ohne Fehler. |
+| 2026-12-31 | 1A | `134d689` | `npm run build` (ohne DATABASE_URL) | PASS | Route-Liste vollständig, Exit 0. |
+| 2026-12-31 | 1A | `134d689` | `next start`, `/api/health`, `/api/saves?owner=…`, `/` | PASS | 503 “not-configured”, 503 “Datenbank nicht konfiguriert.”, Startseite 200. |
 
 ## PROBLEMS/LIMITS
 
@@ -96,6 +96,6 @@ Commit `0A`, Push nach `arena_dev_Claude9E`, Remote-SHA prüfen. Danach Step 1A:
 
 ## COMMITS
 
-- **`THIS`:** 1A: Datenbank lazy (`getDb`), 503 ohne `DATABASE_URL`, Build grün.
+- **`134d689198684dd8388d5ad5667418af315d792f`:** 1A: Datenbank lazy (`getDb`), 503 ohne `DATABASE_URL`, Build grün.
 - **`d8bd8b687da35c62ad3be37db823b31c930f523b`:** 0A: Repo ins Root, Task-Start, Archiv des Base-Audits.
 - **`25259570d56b018b007057fef2f1cb4a278e106c`:** Base `arena_dev`.

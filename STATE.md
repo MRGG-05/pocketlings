@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `a6e5f12`
+**Last Successful Commit:** `b0935e2`
 
 **Remote:** `origin`
 
@@ -17,21 +17,21 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 4
+**Session Number:** 5
 
-**Goal:** Issue #2 „grafik update“: Spiel und Grafik verbessern, Map und Gebäude in 3D, mehr und schönere Pocketlings, Open World mit mehr Details.
+**Goal:** Issues #11 „perfomens updata“ und #13 „performens plus“: mehr FPS, mehr Kontrast und Schärfe, Speicherstände überleben Updates, Fehlersuche, einmaliges „Neu im Spiel“-Fenster mit Bildern. (#2 erledigt, #3 gilt dauerhaft.)
 
 **Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues (Nutzer, 31.12.); frühere Anweisungs-Abschnitte in `STATE*.md` sind überflüssig. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`. Eigene Issues mit Labels `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei `play/pocketlings.html`. Agent-ID: `Claude_05`.
 
-**Acceptance criteria:** Sichtbar detailliertere Welt und Gebäude, überarbeitete und neue Pocketlings, Spiel startet ohne Fehler, Vorschau unter `dist/index.html`, Antwort in Issue #2.
+**Acceptance criteria:** Messbar weniger Draw Calls/Dreiecke, Performance-Modus im Menü, Fenster erscheint genau einmal pro Version, Spielstände lassen sich exportieren/importieren, keine Konsolenfehler im Testlauf, Antworten in den Issues, neue `play/pocketlings.html`.
 
-**Required checks:** `npm run typecheck`, `npm run build`, Sichtprüfung im Headless-Browser, `npm run lint` nicht schlechter als Ausgangsstand (5 Fehler, 12 Warnungen).
+**Required checks:** `npm test`, `npm run typecheck`, `npm run build`, Testlauf im Headless-Browser, `npm run lint` nicht schlechter als 4 Fehler/12 Warnungen.
 
 ## TODO PROGRESS LIST
 
 1. [x] *Part 1: Einrichtung*
    - [x] *1A: Repo klonen, Branch anlegen, Ausgangszustand prüfen*
-2. [ ] *Part 2: Issue #2 grafik update*
+2. [x] *Part 2: Issue #2 grafik update*
    - [x] *2A: Auftrag aufnehmen und Plan in Issue #2 posten*
    - [x] *2B: Vorschau-Build (`dist/index.html`), Datenbank beim Build nicht nötig*
    - [x] *2C: Open World mit mehr Details*
@@ -39,9 +39,17 @@ Part of the Skill: arena-wa-state
    - [x] *2E: Pocketlings: Aussehen verbessern*
    - [x] *2F: Neue Pocketlings*
    - [x] *2G: Licht, Himmel, Wasser*
-   - [ ] *2H: Doku, Abschlussprüfung, Antwort in Issue #2*
+   - [x] *2H: Doku, Abschlussprüfung, Antwort in Issue #2*
    - [x] *2I: Spielbare Einzeldatei `play/pocketlings.html` (Issue #3), am Ende der Runde*
    - [x] *2J: Spiel verbessern: dringende Speicher-Fehler beheben (`HANDOFF.md` Funde 2–4)*
+
+3. [ ] *Part 3: Issues #11 und #13*
+   - [ ] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
+   - [ ] *3B: Mehr Kontrast und Schärfe*
+   - [ ] *3C: Spielstände als Datei sichern/laden, update-fest*
+   - [ ] *3D: Fehler suchen und beheben*
+   - [ ] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
+   - [ ] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
 ## DETAILS
 
@@ -49,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 2H
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-2H: `README.md`, `HANDOFF.md` und Screenshots unter `docs/screenshots/` aktualisiert. Offen: Antwort in Issue #2/#3 und Endprüfung der Spieldatei.
+Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3.
 
 ### NEXT STEP
 
-Spieldatei auf dem 2H-Commit öffnen (`file://`), dann Antwort in Issue #2 und #3. Nach jeder Runde: `npm run build:play` (Issue #3).
+3A: Performance messen und verbessern (Issues #11, #13).
 
 ### LAST CHANGES
 
@@ -81,6 +89,7 @@ Spieldatei auf dem 2H-Commit öffnen (`file://`), dann Antwort in Issue #2 und #
 
 #### COMPLETED STEPS
 
+- 2H: Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3. (`b0935e2`)
 - 1A: Geklont von `arena_dev` (`d8a166c`), Branch `arena_dev_Claude_05` angelegt.
 - 2A: Plan als Kommentar in Issue #2 (issuecomment-8244286140).
 - 2B: Build ohne Datenbank grün, Vorschau im Headless-Browser gestartet (Titel, Dorf, See, Porträts) (`5e71265`)
@@ -96,7 +105,7 @@ Spieldatei auf dem 2H-Commit öffnen (`file://`), dann Antwort in Issue #2 und #
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2026-12-31 07:14 | 2H | `THIS` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PENDING | Nach dem Push. |
+| 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm run build` + `cmp` mit `play/pocketlings.html` | PASS | Identisch. |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm test`, `npm run typecheck`, `npm run lint` | PASS | 7 von 7 Tests; 4 Fehler, 12 Warnungen. |
 | 2026-12-31 07:03 | 2I | `a6e5f12` | Spieldatei über `file://`: neues Spiel, Gespräch, Starter, Laufen, Speichern | PASS | Ohne Konsolenfehler (vor dem CSS-Fix, gleicher Spielcode). |
@@ -146,7 +155,8 @@ Spieldatei auf dem 2H-Commit öffnen (`file://`), dann Antwort in Issue #2 und #
 
 ## COMMITS
 
-- **`THIS`:** 2H: Doku und Screenshots.
+- **`THIS`:** Beleg 2H (nur `STATE.md`).
+- **`b0935e2`:** 2H: Doku und Screenshots.
 - **`a6b6211`:** Beleg 2I (nur `STATE.md`).
 - **`a6e5f12`:** 2I: Korrektur, reproduzierbarer Bau.
 - **`8ea6c26`:** 2I: Spielbare Einzeldatei.

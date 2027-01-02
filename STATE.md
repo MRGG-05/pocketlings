@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `78349e3`
+**Last Successful Commit:** `221adfa`
 
 **Remote:** `origin`
 
@@ -47,7 +47,7 @@ Part of the Skill: arena-wa-state
    - [x] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
    - [x] *3B: Mehr Kontrast und Schärfe*
    - [x] *3C: Spielstände als Datei sichern/laden, update-fest*
-   - [ ] *3D: Fehler suchen und beheben*
+   - [x] *3D: Fehler suchen und beheben*
    - [ ] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
    - [ ] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3D
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen. Prüfungen folgen auf dem gepushten Stand.
+3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen.
 
 ### NEXT STEP
 
-Prüfungen für 3D ausführen.
+3E: „Neu im Spiel“-Fenster mit Bildern und eigenes Ladebild (Fund 19).
 
 ### LAST CHANGES
 
@@ -97,6 +97,7 @@ Prüfungen für 3D ausführen.
 
 #### COMPLETED STEPS
 
+- 3D: 3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen. (`221adfa`)
 - 3C: 3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei. (`78349e3`)
 - 3B: 3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik. (`d2f15c1`)
 - 3A: 3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung. (`a875b09`)
@@ -116,7 +117,7 @@ Prüfungen für 3D ausführen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 00:20 | 3D | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
+| 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
 | 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
 | 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
 | 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
@@ -171,7 +172,8 @@ Prüfungen für 3D ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3D: Fehlersuche: Audit-Funde 5-10 und 12-18 behoben, Lint grün
+- **`THIS`:** Beleg 3D (nur `STATE.md`).
+- **`221adfa`:** 3D: Fehlersuche: Audit-Funde 5-10 und 12-18 behoben, Lint grün
 - **`967ab13`:** Beleg 3C (nur `STATE.md`).
 - **`78349e3`:** 3C: Spielstände als Datei sichern und laden, Speichern-Knopf in der Anzeige
 - **`efc03ac`:** Beleg 3B (nur `STATE.md`).

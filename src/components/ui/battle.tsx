@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useUI, type BattleView, type CreatureView } from "@/game/core/store";
 import { effectiveness, ELEMENTS } from "@/game/data/elements";
 import { ITEMS } from "@/game/data/items";
+import { SPECIES } from "@/game/data/species";
+import { catchChance } from "@/game/logic/battle";
 import { HpBar, Portrait, StatusBadge, TypeBadge, useEngine, XpBar } from "./common";
 
 type Panel = "root" | "moves" | "bag" | "team" | { item: string };
@@ -27,6 +29,13 @@ function FoeBox({ battle }: { battle: BattleView }) {
         <StatusBadge status={foe.status} />
       </div>
       <HpBar hp={foe.hp} maxHp={foe.maxHp} />
+      {!battle.trainer && foe.hp > 0 && (
+        <p className="mt-1 flex items-center justify-between text-[11px] font-black text-indigo-950" data-testid="catch-chance">
+          <span>🎯 Fangchance (Fangkugel)</span>
+          <span>{Math.round(catchChance(foe, 1) * 100)} %</span>
+        </p>
+      )}
+      {SPECIES[foe.species]?.legendary && <p className="text-[11px] font-black text-amber-600">★ Legendär – sehr schwer zu fangen</p>}
       {battle.foeParty && (
         <div className="mt-1.5 flex items-center gap-1 text-[11px] font-extrabold text-slate-600">
           <span className="mr-1">{battle.trainer}</span>
@@ -187,7 +196,10 @@ export function BattleScreen() {
                       <span className="font-display text-sm font-bold">
                         {ITEMS[id].icon} {ITEMS[id].name}
                       </span>
-                      <span className="block text-[11px] font-black text-slate-600">× {n}</span>
+                      <span className="block text-[11px] font-black text-slate-600">
+                        × {n}
+                        {ITEMS[id].kind === "ball" && !battle.trainer && ` · Chance ${Math.round(catchChance(battle.foe, ITEMS[id].value) * 100)} %`}
+                      </span>
                     </button>
                   ))}
                 </div>

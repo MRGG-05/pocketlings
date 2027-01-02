@@ -127,6 +127,9 @@ export class BattleDirector {
     this.floor(this.foeTrainerSpot.copy(this.foeSpot).addScaledVector(this.forward, 2.2).addScaledVector(this.side, -1.4));
   }
 
+  /** Fixed places on an arena court: you at the open end, the leader's side by the hall. */
+  court: { center: Vector3; face: number } | null = null;
+
   setup(battle: Battle, playerPos: Vector3, foePos: Vector3) {
     this.battle = battle;
     this.display = {
@@ -141,10 +144,22 @@ export class BattleDirector {
     this.player = new Creature3D(battle.active.species, battle.active.shiny);
     this.foe = new Creature3D(battle.foe.species, battle.foe.shiny);
     const gap = 3.6 + Math.min(3.4, this.foe.height * 0.9 + this.player.height * 0.4);
-    this.layout(playerPos, foePos, gap);
+    if (this.court) this.layoutCourt(this.court.center, this.court.face, gap);
+    else this.layout(playerPos, foePos, gap);
     this.stage.add(this.player.root, this.foe.root);
     this.place();
     this.player.root.scale.setScalar(0.001);
+  }
+
+  private layoutCourt(center: Vector3, face: number, gap: number) {
+    this.forward.set(-Math.sin(face), 0, -Math.cos(face));
+    this.side.set(-this.forward.z, 0, this.forward.x);
+    this.floor(this.playerSpot.copy(center).addScaledVector(this.forward, -gap / 2));
+    this.floor(this.foeSpot.copy(center).addScaledVector(this.forward, gap / 2));
+    this.playerSpot.y += 0.12;
+    this.foeSpot.y += 0.12;
+    this.floor(this.trainerSpot.copy(this.playerSpot).addScaledVector(this.forward, -1.9).addScaledVector(this.side, -1.3));
+    this.floor(this.foeTrainerSpot.copy(this.foeSpot).addScaledVector(this.forward, 2.2).addScaledVector(this.side, -1.4));
   }
 
   private place() {

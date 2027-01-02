@@ -1,3 +1,5 @@
+import { FORMS } from "../data/species-more";
+import { buildForm } from "./models-forms";
 import { MORE_BUILDERS } from "./models-extra";
 import { NEW_BUILDERS } from "./models-new";
 import { Rig, type Model, type V3 } from "./rig";
@@ -873,7 +875,9 @@ const SCALES: Record<string, number> = {
 };
 
 export function buildCreatureModel(species: string, shiny: boolean): Model {
-  const rig = new Rig(SCALES[species] ?? 1, shiny ? 0.42 : 0);
-  (BUILDERS[species] ?? NEW_BUILDERS[species] ?? MORE_BUILDERS[species] ?? muemmel)(rig);
+  const form = FORMS[species];
+  const rig = new Rig(form?.scale ?? SCALES[species] ?? 1, shiny ? 0.42 : 0);
+  if (form) buildForm(species, rig);
+  else (BUILDERS[species] ?? NEW_BUILDERS[species] ?? MORE_BUILDERS[species] ?? muemmel)(rig);
   return rig.build();
 }

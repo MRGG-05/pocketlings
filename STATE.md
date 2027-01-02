@@ -81,20 +81,23 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 7B
+**Step:** 7F
 
 **Status:** `IN_PROGRESS`
 
-Plan steht in #20. Umsetzung läuft in der Reihenfolge 7B–7I.
+7B–7E und 7G sind programmiert, Tests grün. Sichtprüfung im Browser und Haken folgen nach 7F und 7H.
 
 ### NEXT STEP
 
-6C-Dateien auf Stand `d212adc^` zurücksetzen (`map.ts`, `menu.tsx`, `hud.tsx`; `map-tab.tsx` und `tests/map.test.ts` löschen), dann 7C.
+Pixel-Figuren (`portraits.ts`, `creature3d.ts`), dann 3D-Karte (`core/map3d.ts`, `menu.tsx`), dann Browser-Prüfung und 7I.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/world/*`, `data/arenas.ts`, `data/species-more.ts`, `creatures/models-forms.ts` (7D/7E/7G): große Welt, Arenen, 65 neue Arten.
+- `logic/battle.ts`, `ui/battle.tsx` (7C): Fangchance nach KP mit Anzeige.
+- `ui/menu.tsx`, `core/map.ts`, `ui/hud.tsx` (7B): Kachel-Karte entfernt.
 - `src/game/data/news.ts, news-images.ts` (6D): „Neu im Spiel“ 2.2.0.
 - `play/pokemuns.html` (6D): neue Spieldatei.
 - `README.md, HANDOFF.md, docs/screenshots/karte*.jpg` (6D): Doku und Bilder.
@@ -263,7 +266,8 @@ Plan steht in #20. Umsetzung läuft in der Reihenfolge 7B–7I.
 
 ## COMMITS
 
-- **`THIS`:** 7A: Auftrag #20 aufgenommen (nur `STATE.md`).
+- **`THIS`:** 7B–7E/7G Zwischenstand: Welt, Arten, Arenen, Fangchance.
+- **`0e73552`:** 7A: Auftrag #20 aufgenommen (nur `STATE.md`).
 - **`948c52e`:** Beleg 6D / Abschlussstand Session 9.
 - **`1e163af`:** 6D: Version 2.2.0, Spieldatei, Doku (Issue #16)
 - **`39a561a`:** Beleg 6C (nur `STATE.md`).

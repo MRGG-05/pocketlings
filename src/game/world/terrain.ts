@@ -193,6 +193,13 @@ export function createTerrainMaterial(
   albedo = albedo.mul(mix(0.84, 1.14, macro.r));
   albedo = mix(albedo, albedo.mul(vec3(1.24, 1.1, 0.66)), smoothstep(0.52, 0.86, macro.g).mul(greenery).mul(0.8));
   albedo = mix(albedo, albedo.mul(U.grassTint), greenery);
+  // Each region has its own ground colour.
+  const rx: N = wp.x.add(macro.g.sub(0.5).mul(90));
+  const rz: N = wp.z.add(macro.r.sub(0.5).mul(90));
+  const autumnTint: N = smoothstep(545, 610, rx.negate()).mul(smoothstep(-230, -170, rz.negate())).mul(smoothstep(-680, -610, rz));
+  albedo = mix(albedo, albedo.mul(vec3(2.1, 0.92, 0.3)), autumnTint.mul(greenery));
+  albedo = mix(albedo, albedo.mul(vec3(1.35, 0.98, 1.25)), smoothstep(590, 660, rx).mul(greenery));
+  albedo = mix(albedo, albedo.mul(vec3(0.5, 0.66, 0.6)), smoothstep(505, 580, rx.negate()).mul(smoothstep(205, 265, rz)));
 
   const flat: N = smoothstep(0.78, 0.94, gn.y);
   const snow: N = saturate(

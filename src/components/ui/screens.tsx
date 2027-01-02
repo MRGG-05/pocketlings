@@ -78,7 +78,7 @@ export function TitleScreen() {
             <button type="button" className="btn btn-primary btn-big" onClick={() => void engine?.continueGame()}>
               ▶ Weiterspielen
               <span className="block text-xs font-bold opacity-85">
-                {latest.playerName} · {latest.dexCaught} Arten · {latest.badges}/4 Siegel
+                {latest.playerName} · {latest.dexCaught} Arten · {latest.badges}/8 Siegel
               </span>
             </button>
           )}
@@ -197,7 +197,7 @@ export function LoadOverlay() {
                 Platz {s.slot}: {s.playerName}
               </p>
               <p className="text-xs font-bold text-slate-600">
-                {s.dexCaught} Arten · {s.badges}/4 Siegel · {formatTime(s.playSeconds)} ·{" "}
+                {s.dexCaught} Arten · {s.badges}/8 Siegel · {formatTime(s.playSeconds)} ·{" "}
                 {new Date(s.updatedAt).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" })}
               </p>
             </div>

@@ -1,3 +1,4 @@
+import { buildRegions } from "./regions";
 import {
   attribute,
   float,
@@ -325,6 +326,7 @@ export class Structures {
     this.buildBridge();
     this.buildWilderness();
     this.rotors = this.buildLandmarks();
+    this.buildNewRegions();
   }
 
   private rotors: Group[] = [];
@@ -349,6 +351,28 @@ export class Structures {
       signpost: (x, z, title, text, ry) => this.signpost(b, x, z, title, text, ry),
       footprint: (f) => this.footprints.push(f),
     }).rotors;
+  }
+
+  private buildNewRegions() {
+    const b = new Builder();
+    const paints = new Map<string, Material>();
+    buildRegions({
+      b,
+      hf: this.hf,
+      colliders: this.colliders,
+      m: this.m,
+      paint: (color, glow = 0) => {
+        const key = `${color}:${glow}`;
+        let mat = paints.get(key);
+        if (!mat) paints.set(key, (mat = surface(null, color, 0.7, 0, glow)));
+        return mat;
+      },
+      house: (x, z, ry, roof, walls, sign, floors) => this.house(b, { x, z, ry, w: sign ? 8.6 : 7.2, d: sign ? 6.6 : 5.8, h: 3.2, roof, walls, sign, floors }),
+      signpost: (x, z, title, text, ry) => this.signpost(b, x, z, title, text, ry),
+      lantern: (x, z) => this.stoneLantern(b, x, z),
+      footprint: (x, z, w, d, ry, color) => this.footprints.push({ x, z, w, d, ry, color }),
+    });
+    b.build(this.group);
   }
 
   private ground(x: number, z: number) {

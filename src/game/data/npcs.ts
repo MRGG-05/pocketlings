@@ -1,4 +1,5 @@
 import type { Appearance } from "../types";
+import { ARENAS, arenaPeople, LEADER_SPOT } from "./arenas";
 
 export type NpcRole = "professor" | "healer" | "shop" | "trainer" | "talk" | "shrine";
 
@@ -23,6 +24,10 @@ export const BADGES: Record<string, { name: string; icon: string }> = {
   welle: { name: "Wellensiegel", icon: "🌊" },
   sand: { name: "Sandsiegel", icon: "🏜️" },
   frost: { name: "Frostsiegel", icon: "🏔️" },
+  blitz: { name: "Blitzsiegel", icon: "⚡" },
+  nebel: { name: "Nebelsiegel", icon: "🔮" },
+  glut: { name: "Glutsiegel", icon: "🔥" },
+  kristall: { name: "Kristallsiegel", icon: "❄️" },
 };
 
 const skin = "#ffd9b8";
@@ -134,3 +139,10 @@ export const NPCS: NpcDef[] = [
     lines: ["Eine warme Glut pulsiert im Schrein."],
   },
 ];
+
+// The older leaders now wait in their arenas; arena trainers and new townsfolk join.
+for (const a of ARENAS) {
+  const leader = NPCS.find((n) => n.id === a.leader);
+  if (leader) Object.assign(leader, LEADER_SPOT(a), { facing: a.face });
+}
+NPCS.push(...arenaPeople());

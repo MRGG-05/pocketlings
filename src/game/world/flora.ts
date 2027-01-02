@@ -51,7 +51,7 @@ import type { Season } from "../types";
 import type { Colliders } from "./colliders";
 import type { Heightfield } from "./heightfield";
 import { LANDMARK_AREAS } from "./landmarks";
-import { HALF, LAKE, RIVER, biomeAt, pathDistance } from "./layout";
+import { FLATS, HALF, LAKE, LEGEND_SPOTS, RIVER, biomeAt, pathDistance } from "./layout";
 import { fbm, mulberry32, simplex2 } from "./noise";
 import type { PropTextures, TerrainTextures } from "./textures";
 import { U } from "./uniforms";
@@ -249,7 +249,7 @@ interface Species {
   farDist: number;
 }
 
-type LeafKind = "sakura" | "oak" | "maple" | "pine" | "bamboo" | "bush" | "palm";
+type LeafKind = "sakura" | "oak" | "maple" | "pine" | "bamboo" | "bush" | "palm" | "rust" | "amber" | "frost" | "mire";
 
 const SEASON_COLORS: Record<LeafKind, Record<Season, [string, number]>> = {
   sakura: { spring: ["#ffb4d2", 1], summer: ["#62b84a", 1], autumn: ["#f4953c", 0.85], winter: ["#cbb3b0", 0.1] },
@@ -259,6 +259,11 @@ const SEASON_COLORS: Record<LeafKind, Record<Season, [string, number]>> = {
   bamboo: { spring: ["#98d24a", 1], summer: ["#74bc3c", 1], autumn: ["#a9bd45", 1], winter: ["#789a5c", 0.85] },
   bush: { spring: ["#74c94a", 1], summer: ["#4ba63d", 1], autumn: ["#d39a30", 0.92], winter: ["#8a9468", 0.6] },
   palm: { spring: ["#63bb45", 1], summer: ["#55ad3b", 1], autumn: ["#7cab3c", 1], winter: ["#6a9c4c", 1] },
+  // Region trees keep their colour all year.
+  rust: { spring: ["#f2641c", 1], summer: ["#f2641c", 1], autumn: ["#e8451a", 1], winter: ["#c4622e", 0.7] },
+  amber: { spring: ["#ffb21e", 1], summer: ["#ffb21e", 1], autumn: ["#f59a14", 1], winter: ["#c9923c", 0.7] },
+  frost: { spring: ["#d9f1ee", 1], summer: ["#d2ecea", 1], autumn: ["#dcf0f0", 1], winter: ["#f0fbff", 1] },
+  mire: { spring: ["#4f6b3c", 0.9], summer: ["#46603a", 0.9], autumn: ["#6a5c34", 0.8], winter: ["#55603f", 0.45] },
 };
 
 export interface FloraInstance {
@@ -451,6 +456,24 @@ export class Flora {
         nearDist: 68,
         farDist: 460,
       };
+    }
+
+    // Colour variants for the new regions.
+    {
+      const variant = (from: string, kind: LeafKind, map: Texture) => {
+        const source = this.species[from];
+        const leaf = this.leafMaterial(kind, map);
+        const distant = from === "pine" ? this.farMaterial(kind) : leaf;
+        this.species[kind] = {
+          ...source,
+          near: source.near.map((p, i) => (i === source.near.length - 1 ? { ...p, mat: leaf } : p)),
+          far: source.far.map((p, i) => (i === source.far.length - 1 ? { ...p, mat: distant } : p)),
+        };
+      };
+      variant("maple", "rust", this.props.leafMaple);
+      variant("oak", "amber", this.props.leafBroad);
+      variant("pine", "frost", this.props.leafPine);
+      variant("oak", "mire", this.props.leafBroad);
     }
 
     // Bamboo grove.
@@ -663,6 +686,8 @@ export class Flora {
       Math.hypot(x + 60, z - 385) < 52 ||
       Math.hypot(x - 224, z - 468) < 20 ||
       Math.hypot(x - 268, z + 200) < 17 ||
+      FLATS.some(([ax, az, r]) => Math.hypot(x - ax, z - az) < r * 0.9) ||
+      LEGEND_SPOTS.some((s) => Math.hypot(x - s.x, z - s.z) < 16) ||
       LANDMARK_AREAS.some(([ax, az, r]) => Math.hypot(x - ax, z - az) < r);
 
     for (let gz = -HALF + 20; gz < HALF - 20; gz += step) {
@@ -728,6 +753,24 @@ export class Flora {
               const type = pick < 0.34 ? "cactus" : pick < 0.82 ? "redrock" : "dead";
               this.add(type, x, z, type === "redrock" ? 0.4 + rnd() * 1.6 : size * 0.85, rnd, 0.15);
             }
+            break;
+          case "autumn":
+            if (roll < (fbm(x / 60, z / 60, 2) > -0.05 ? 0.5 : 0.12)) this.add(pick < 0.46 ? "rust" : pick < 0.8 ? "amber" : pick < 0.9 ? "maple" : "bush", x, z, size, rnd);
+            break;
+          case "snow":
+            if (roll < (fbm(x / 70, z / 70, 2) > 0.04 ? 0.34 : 0.04)) this.add(pick < 0.86 ? "frost" : "rock", x, z, size, rnd, pick < 0.86 ? 0 : 0.2);
+            break;
+          case "heath":
+            if (roll < 0.07) this.add(pick < 0.3 ? "dead" : pick < 0.62 ? "rock" : "bush", x, z, pick < 0.62 && pick >= 0.3 ? 0.5 + rnd() * 1.7 : size, rnd, 0.15);
+            break;
+          case "swamp":
+            if (roll < 0.2) this.add(pick < 0.4 ? "mire" : pick < 0.64 ? "dead" : pick < 0.82 ? "bamboo" : "bush", x, z, size, rnd);
+            break;
+          case "island":
+            if (roll < 0.2) this.add(pick < 0.62 ? "palm" : pick < 0.86 ? "bush" : "oak", x, z, size, rnd);
+            break;
+          case "ash":
+            if (roll < 0.08) this.add(pick < 0.45 ? "dead" : "darkrock", x, z, pick < 0.45 ? size : 0.5 + rnd() * 1.8, rnd, pick < 0.45 ? 0 : 0.2);
             break;
           case "coast":
             if (roll < 0.06) this.add(pick < 0.55 && h > 1 ? "palm" : "rock", x, z, pick < 0.55 ? size : 0.3 + rnd() * 1.1, rnd, 0.1);

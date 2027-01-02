@@ -5,6 +5,7 @@ import { Creature3D } from "../creatures/creature3d";
 import { setOutlines } from "../creatures/rig";
 import { ITEMS } from "../data/items";
 import { MOVES } from "../data/moves";
+import { arenaOf } from "../data/arenas";
 import { BADGES } from "../data/npcs";
 import { DEX_ORDER, SPECIES } from "../data/species";
 import { ContactShadows, createNpcs, createPickups, LanternLights, type Npc, type PickupMesh } from "../entities/population";
@@ -87,6 +88,18 @@ const SPAWN_POINTS: Record<string, [number, number]> = {
   goldsand: [414, 48],
   rotfels: [343, 222],
   glutberg: [256, -186],
+  ahornweiler: [-720, -44],
+  ahornwald: [-748, -206],
+  frostdorf: [-180, -730],
+  frostland: [60, -786],
+  voltheim: [760, 186],
+  donnerheide: [748, -140],
+  nebelbrueck: [-730, 360],
+  nebelmoor: [-690, 342],
+  palmendorf: [-420, 662],
+  lagune: [-18, 718],
+  aschekegel: [420, 640],
+  mondturm: [-30, -360],
 };
 
 const DEFAULT_LOOK: Appearance = { hair: "#1f1a24", jacket: "#2f7fe0", cap: "#e8423a", skin: "#ffd9b8" };
@@ -419,8 +432,8 @@ export class Engine {
     water.update(camera.position.x, camera.position.z);
     structures.update(dt);
     const biome = hf.biome(player.position.x, player.position.z);
-    const green = !["desert", "volcano", "canyon", "sea"].includes(biome);
-    particles.update(env.season, U.nightFactor.value, env.params.rain, env.snowfall, green, env.time);
+    const green = !["desert", "volcano", "canyon", "sea", "ash", "snow"].includes(biome);
+    particles.update(env.season, U.nightFactor.value, env.params.rain, Math.max(env.snowfall, biome === "snow" ? 0.75 : 0), green, env.time);
     this.lanterns.update(dt, focusPoint, U.nightFactor.value);
     this.updateContactShadows();
     this.updateAudio(dt, green);
@@ -538,7 +551,7 @@ export class Engine {
     // Trainers challenge you when you cross their path.
     if (this.trainerCooldown <= 0 && this.save.flags.starter && this.save.team.some((c) => c.hp > 0)) {
       for (const npc of this.npcs) {
-        if (npc.def.role !== "trainer" || this.save.defeated.includes(npc.def.id)) continue;
+        if (npc.def.role !== "trainer" || this.save.defeated.includes(npc.def.id) || this.missingJuniors(npc.def.id)) continue;
         if (Math.hypot(npc.position.x - pos.x, npc.position.z - pos.z) < 3.6) {
           this.challenge(npc);
           return;
@@ -823,7 +836,7 @@ export class Engine {
     if (s.caught.length < 2) return "Lauf durchs hohe Gras und fange dein erstes wildes Pokemun!";
     if (!s.visited.includes("moewenkap")) return "Besuche den Leuchtturm am Möwenkap (Süden).";
     if (!s.flags.ignaron && s.badges.length >= 3) return "Wecke den Wächter am Glutschrein.";
-    if (s.badges.length < 4) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
+    if (s.badges.length < Object.keys(BADGES).length) return `Fordere die Arenen heraus (${s.badges.length}/${Object.keys(BADGES).length} Siegel).`;
     if (s.caught.length < 15) return `Fülle deinen Pokemundex (${s.caught.length}/${DEX_ORDER.length}).`;
     return "Du bist Meister von Hanami! Erkunde frei die Welt.";
   }
@@ -934,6 +947,7 @@ export class Engine {
       badges: this.save?.badges.length ?? 0,
       nimbaraAvailable: !!this.save && !this.save.flags.nimbara,
       teamLevel: this.save?.team[0]?.level ?? 5,
+      done: (species: string) => !!this.save?.flags[species],
     };
   }
 
@@ -1337,6 +1351,7 @@ export class Engine {
       case "trainer":
         if (s.defeated.includes(def.id)) say([def.winLine ?? "Das war ein toller Kampf!"]);
         else if (!s.team.some((c) => c.hp > 0)) say(["Ohne fittes Pokemun kannst du nicht kämpfen."]);
+        else if (this.missingJuniors(def.id)) say([`Besiege zuerst meine beiden Arena-Trainer. Es fehlen noch ${this.missingJuniors(def.id)}.`]);
         else this.challenge(npc);
         return;
       case "shrine": {
@@ -1368,6 +1383,13 @@ export class Engine {
     }
   }
 
+  /** Arena leaders only fight once both arena trainers are beaten. */
+  private missingJuniors(npcId: string) {
+    const arena = arenaOf(npcId);
+    if (!arena || arena.leader !== npcId) return 0;
+    return arena.juniors.filter((id) => !this.save!.defeated.includes(id)).length;
+  }
+
   private challenge(npc: Npc) {
     this.audio.play("encounter");
     this.openDialog(npc.def.name, npc.def.lines, {
@@ -1392,7 +1414,7 @@ export class Engine {
     this.openDialog(professor.def.name, [
       `${SPECIES[species].name}! Eine ausgezeichnete Wahl. Ihr werdet ein tolles Team!`,
       "Hier sind 10 Fangkugeln, 5 Heiltränke und Heilkraut. Drücke T für dein Team, I für den Beutel und M für die Karte.",
-      "Wilde Pokemuns verstecken sich im hohen Gras – lauf hindurch, dann springen sie hervor. Und vier Siegel-Trainer warten auf dich!",
+      "Wilde Pokemuns verstecken sich im hohen Gras – lauf hindurch, dann springen sie hervor. Und acht Arenen warten auf dich!",
     ], { focus: professor.position, onDone: () => void this.saveGame(false) });
     this.wildlife.immunity = 4;
   }
@@ -1586,6 +1608,8 @@ export class Engine {
     const director = new BattleDirector(this.vfx, this.audio, this.world.hf, this.world.colliders);
     this.world.scene.add(director.stage);
     const foePos = wild ? wild.pos : npc!.position;
+    const arena = npc && arenaOf(npc.def.id);
+    if (arena) director.court = { center: new Vector3(arena.x, this.world.hf.heightAt(arena.x, arena.z), arena.z), face: arena.face };
     director.setup(battle, this.player.position, foePos);
     this.session = { battle, director, wild, npc, message: "", mode: "wait" };
     for (const c of foes.slice(0, 1)) this.markSeen(c.species);
@@ -1714,7 +1738,7 @@ export class Engine {
       if (npc.def.badge && !s.badges.includes(npc.def.badge)) {
         s.badges.push(npc.def.badge);
         const badge = BADGES[npc.def.badge];
-        lines.push(`${badge.icon} Du hast das ${badge.name} erhalten! (${s.badges.length}/4)`);
+        lines.push(`${badge.icon} Du hast das ${badge.name} erhalten! (${s.badges.length}/${Object.keys(BADGES).length})`);
       }
     } else if (result === "win" && wild) {
       const money = 20 + wild.data.level * 6;
@@ -1733,9 +1757,13 @@ export class Engine {
         toast(`${SPECIES[creature.species].name} wurde in die Box gebracht.`, "info");
       }
     }
-    if (wild?.legendary && (result === "win" || result === "caught")) {
-      s.flags[wild.data.species] = true;
-      if (wild.data.species === "ignaron") lines.push("Die Glut beruhigt sich. Der Wächter erkennt deine Stärke an!");
+    if (wild?.legendary) {
+      const species = wild.data.species;
+      // The two old legends settle after a win; the new ones return until they are caught.
+      if (result === "caught" || (result === "win" && (species === "ignaron" || species === "nimbara"))) s.flags[species] = true;
+      else if (result === "win") toast(`${SPECIES[species].name} zieht sich zurück. Später kannst du es erneut versuchen.`, "info", 7000);
+      if (species === "ignaron" && s.flags.ignaron) lines.push("Die Glut beruhigt sich. Der Wächter erkennt deine Stärke an!");
+      this.wildlife.rest(species, result === "win" ? 180 : 40);
     }
 
     await this.tween(0.6);
@@ -1782,7 +1810,7 @@ export class Engine {
         "Jemand hat dich und deine Pokemuns ins Pflegehaus gebracht. Alle sind wieder fit!",
       ]);
     } else if (lines.length) {
-      this.openDialog(npc?.def.name ?? "Glutschrein", lines, {
+      this.openDialog(npc?.def.name ?? "Legende", lines, {
         focus: npc?.position,
         onDone: () => void this.checkEvolutions(),
       });

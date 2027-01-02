@@ -6,7 +6,13 @@ import {
   RIVER_HALF_WIDTH,
   VOLCANO,
   WORLD_SIZE,
+  FLATS,
+  autumnMask,
   biomeAt,
+  heathMask,
+  islandAt,
+  snowMask,
+  swampMask,
   canyonMask,
   coastDistance,
   desertMask,
@@ -23,7 +29,7 @@ export interface Walkable {
   height(x: number, z: number): number;
 }
 
-export const RES = 1025;
+export const RES = 1281;
 export const CELL = WORLD_SIZE / (RES - 1);
 
 const nextFrame = () => new Promise<void>((r) => setTimeout(r, 0));
@@ -74,6 +80,23 @@ export class Heightfield {
         const can = canyonMask(x, z);
         mix(5, smoothstep(0.1, 0.6, can + n * 0.1));
         if (can > 0.5) mix(4, smoothstep(8.5, 6.5, h) * 0.75);
+        const autumn = autumnMask(x, z);
+        if (autumn > 0) mix(1, autumn * 0.7 * smoothstep(-0.35, 0.3, fbm(x / 21, z / 21, 2)));
+        const heath = heathMask(x, z) * (1 - des);
+        if (heath > 0) mix(2, heath * 0.5 * smoothstep(0.05, 0.45, fbm(x / 17, z / 17, 2)));
+        const swamp = swampMask(x, z);
+        if (swamp > 0) {
+          mix(1, swamp * 0.8);
+          mix(2, swamp * 0.45 * smoothstep(0, 0.4, n));
+        }
+        const snow = snowMask(x, z);
+        if (snow > 0) mix(7, snow * smoothstep(2.4, 1.2, slope) * 0.97);
+        const isle = islandAt(x, z);
+        if (isle) {
+          if (isle.island.biome === "ash") mix(6, isle.mask * smoothstep(1.6, 3.4, h));
+          else mix(1, isle.mask * 0.45 * smoothstep(3.5, 5, h));
+        }
+
         const vd = Math.hypot(x - VOLCANO.x, z - VOLCANO.z);
         mix(6, smoothstep(212, 140, vd + fbm(x / 30, z / 30, 3) * 45));
         if (vd > 170) mix(7, smoothstep(55, 78, h + fbm(x / 26, z / 26, 3) * 16) * smoothstep(1.9, 0.9, slope));
@@ -99,6 +122,9 @@ export class Heightfield {
         mix(3, smoothstep(17, 15, Math.hypot(x + 60, z - 389) + n * 1.5));
         mix(3, smoothstep(10, 8.5, Math.hypot(x - 224, z - 468) + n));
         mix(3, smoothstep(11, 9.5, Math.hypot(x - 268, z + 200) + n));
+        for (const [fx, fz, fr] of FLATS) {
+          if (Math.abs(x - fx) < 18 && Math.abs(z - fz) < 18) mix(3, smoothstep(fr > 32 ? 13 : 16, fr > 32 ? 11 : 14, Math.hypot(x - fx, z - fz) + n * 1.3));
+        }
 
         const o = (j * RES + i) * 4;
         for (let k = 0; k < 4; k++) {

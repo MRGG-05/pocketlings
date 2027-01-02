@@ -5,6 +5,7 @@ import { createCreature } from "../logic/creatures";
 import type { BiomeId, CreatureInstance } from "../types";
 import type { Colliders } from "../world/colliders";
 import type { Heightfield } from "../world/heightfield";
+import { LEGEND_SPOTS } from "../world/layout";
 import { turnTowards } from "./player";
 
 export interface Wild {
@@ -27,12 +28,17 @@ export interface SpawnContext {
   badges: number;
   nimbaraAvailable: boolean;
   teamLevel: number;
+  /** Legends that were already caught never return. */
+  done: (species: string) => boolean;
 }
 
 export class Wildlife {
   readonly group = new Group();
   readonly list: Wild[] = [];
   private spawnTimer = 0;
+  /** A legend that was just fought stays away for a while. */
+  private resting = new Map<string, number>();
+  private clock = 0;
   /** Grace period after a battle or menu in which no encounter starts. */
   immunity = 2;
 
@@ -84,6 +90,10 @@ export class Wildlife {
     return this.place(createCreature(species, level, false), x, z, true);
   }
 
+  rest(species: string, seconds = 60) {
+    this.resting.set(species, this.clock + seconds);
+  }
+
   remove(wild: Wild) {
     const i = this.list.indexOf(wild);
     if (i >= 0) this.list.splice(i, 1);
@@ -112,6 +122,7 @@ export class Wildlife {
   update(dt: number, player: Vector3, playerMoving: boolean, ctx: SpawnContext): Wild | null {
     this.immunity -= dt;
     this.spawnTimer -= dt;
+    this.clock += dt;
     if (this.spawnTimer <= 0) {
       this.spawnTimer = 0.8;
       // The storm dragon only appears on rainy days at the cape.
@@ -123,6 +134,12 @@ export class Wildlife {
         !this.list.some((w) => w.data.species === "nimbara")
       ) {
         this.spawnLegendary("nimbara", 32, 214, 482);
+      }
+      for (const spot of LEGEND_SPOTS) {
+        if (ctx.done(spot.species) || (spot.night && !ctx.night) || (this.resting.get(spot.species) ?? 0) > this.clock) continue;
+        if (Math.hypot(player.x - spot.x, player.z - spot.z) < 100 && !this.list.some((w) => w.data.species === spot.species)) {
+          this.spawnLegendary(spot.species, spot.level, spot.x, spot.z);
+        }
       }
       for (const w of [...this.list]) {
         const d = Math.hypot(w.pos.x - player.x, w.pos.z - player.z);
@@ -173,7 +190,7 @@ export class Wildlife {
       w.obj.root.position.copy(w.pos);
       w.obj.root.rotation.y = w.yaw;
       if (dist < 40) w.obj.update(dt);
-      const reach = w.legendary ? 3.4 : 0.95 + Math.min(1, w.obj.height * 0.35);
+      const reach = w.legendary ? 4.6 : 0.95 + Math.min(1, w.obj.height * 0.35);
       if (dist < reach && this.immunity <= 0 && !encounter && Math.abs(player.y - w.pos.y) < 2) encounter = w;
     }
     return encounter;

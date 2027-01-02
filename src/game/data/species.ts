@@ -1,4 +1,5 @@
 import type { BiomeId, ElementType } from "../types";
+import { buildMoreSpecies, MORE_SPAWNS } from "./species-more";
 
 export interface Species {
   id: string;
@@ -171,13 +172,13 @@ const list: Species[] = [
     habitat: "Nachts überall", height: 0.5, weight: 0.3, color: "#b69cff",
   },
   {
-    id: "ignaron", dex: 25, name: "Ignaron", types: ["feuer", "luft"], base: { hp: 106, atk: 104, def: 88, spd: 92 }, xpYield: 270, catchRate: 30, legendary: true, flying: true,
+    id: "ignaron", dex: 25, name: "Ignaron", types: ["feuer", "luft"], base: { hp: 106, atk: 104, def: 88, spd: 92 }, xpYield: 270, catchRate: 5, legendary: true, flying: true,
     learnset: [[1, "flammenwirbel"], [1, "fluegelhieb"], [1, "anfeuern"], [30, "inferno"], [36, "wirbelsturm"]],
     description: "Der legendäre Wächter des Glutbergs. Seine Schwingen bringen den Sommer.",
     habitat: "Glutschrein", height: 2.6, weight: 160, color: "#ff5a1f",
   },
   {
-    id: "nimbara", dex: 26, name: "Nimbara", types: ["mystik", "wasser"], base: { hp: 102, atk: 92, def: 98, spd: 94 }, xpYield: 270, catchRate: 30, legendary: true, flying: true,
+    id: "nimbara", dex: 26, name: "Nimbara", types: ["mystik", "wasser"], base: { hp: 102, atk: 92, def: 98, spd: 94 }, xpYield: 270, catchRate: 5, legendary: true, flying: true,
     learnset: [[1, "wellenschlag"], [1, "geisterlicht"], [1, "mondschein"], [30, "sturmflut"], [36, "sternenregen"]],
     description: "Ein Wolkendrache aus alten Sagen. Er zeigt sich nur bei Regen über dem Möwenkap.",
     habitat: "Möwenkap bei Regen", height: 3.2, weight: 90, color: "#7fd6ff",
@@ -328,6 +329,8 @@ const list: Species[] = [
   },
 ];
 
+list.push(...buildMoreSpecies(list.length + 1));
+
 export const SPECIES: Record<string, Species> = Object.fromEntries(list.map((s) => [s.id, s]));
 export const DEX_ORDER: string[] = list.map((s) => s.id);
 export const STARTERS = ["flammi", "blubbi", "sprossi"];
@@ -341,6 +344,12 @@ export interface SpawnEntry {
 }
 
 export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
+  snow: [],
+  autumn: [],
+  heath: [],
+  swamp: [],
+  island: [],
+  ash: [],
   meadow: [
     { species: "glimmo", weight: 14, min: 5, max: 9, when: "night" },
     { species: "wollbit", weight: 16, min: 4, max: 9 },
@@ -454,3 +463,5 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "flammi", weight: 8, min: 12, max: 15 },
   ],
 };
+
+for (const [biome, entries] of Object.entries(MORE_SPAWNS) as [BiomeId, SpawnEntry[]][]) SPAWNS[biome] = [...SPAWNS[biome], ...entries];

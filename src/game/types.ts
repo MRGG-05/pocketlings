@@ -24,7 +24,13 @@ export type BiomeId =
   | "desert"
   | "canyon"
   | "mountain"
-  | "volcano";
+  | "volcano"
+  | "snow"
+  | "autumn"
+  | "heath"
+  | "swamp"
+  | "island"
+  | "ash";
 
 export type StatKey = "atk" | "def" | "spd";
 

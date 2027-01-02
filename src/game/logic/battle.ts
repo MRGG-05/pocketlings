@@ -32,6 +32,16 @@ type Stages = Record<StatKey, number>;
 const zeroStages = (): Stages => ({ atk: 0, def: 0, spd: 0 });
 const stageMul = (s: number) => (s >= 0 ? (2 + s) / 2 : 2 / (2 - s));
 
+/** Probability that one throw succeeds. It climbs steeply the fewer HP are left. */
+export function catchChance(foe: Pick<CreatureInstance, "species" | "level" | "hp" | "status">, ballBonus: number) {
+  const spec = SPECIES[foe.species];
+  const missing = Math.min(1, Math.max(0, 1 - foe.hp / maxHp(foe)));
+  // A fifth of the full value at full health, all of it when the foe can barely stand.
+  const hpFactor = 0.2 + 0.8 * Math.pow(missing, 1.2);
+  const statusBonus = foe.status === "sleep" || foe.status === "freeze" ? 2 : foe.status ? 1.5 : 1;
+  return Math.min(1, Math.max(0.005, hpFactor * (spec.catchRate / 255) * ballBonus * statusBonus * 1.4));
+}
+
 export class Battle {
   readonly team: CreatureInstance[];
   readonly foes: CreatureInstance[];
@@ -412,14 +422,12 @@ export class Battle {
   private throwOrb(orbId: string, bonus: number, ev: BattleEvent[]) {
     const foe = this.foe;
     const spec = SPECIES[foe.species];
-    const max = maxHp(foe);
-    const statusBonus = foe.status === "sleep" || foe.status === "freeze" ? 2 : foe.status ? 1.5 : 1;
-    const a = Math.min(1, ((3 * max - 2 * foe.hp) / (3 * max)) * (spec.catchRate / 255) * bonus * statusBonus * 1.35);
-    const perShake = Math.pow(Math.max(0.01, a), 1 / 3);
+    const a = catchChance(foe, bonus);
+    const perShake = Math.cbrt(a);
     let shakes = 0;
     while (shakes < 3 && Math.random() < perShake) shakes++;
     const caught = shakes >= 3;
-    ev.push({ t: "message", text: `Du wirfst eine ${ITEMS[orbId].name}!` });
+    ev.push({ t: "message", text: `Du wirfst eine ${ITEMS[orbId].name}! (Fangchance ${Math.round(a * 100)} %)` });
     ev.push({ t: "orb", orbId, shakes, caught });
     if (caught) {
       ev.push({ t: "message", text: `Super! ${spec.name} wurde gefangen!` });

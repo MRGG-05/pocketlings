@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `d7f9a1a`
+**Last Successful Commit:** `1658172`
 
 **Remote:** `origin`
 
@@ -52,7 +52,7 @@ Part of the Skill: arena-wa-state
    - [x] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
 4. [ ] *Part 4: Issue #15*
-   - [ ] *4A: Auftrag aufnehmen, Plan in #15 posten*
+   - [x] *4A: Auftrag aufnehmen, Plan in #15 posten*
    - [ ] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
    - [ ] *4C: Spiel in „Pokemuns“ umbenennen*
    - [ ] *4D: Klarere Grafik*
@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Issue #15 angenommen, Plan als Kommentar in #15.
 
 ### NEXT STEP
 
-Prüfungen für 4A ausführen: GitHub API: Plan-Kommentar in #15.
+4B: Neues Modul für hohes Gras, Begegnungen statt sichtbarer wilder Pokemuns.
 
 ### LAST CHANGES
 
@@ -108,6 +108,7 @@ Prüfungen für 4A ausführen: GitHub API: Plan-Kommentar in #15.
 
 #### COMPLETED STEPS
 
+- 4A: Plan als Kommentar in Issue #15. (`1658172`)
 - 3F: 3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt. (`d7f9a1a`)
 - 3E: 3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg. (`028c218`)
 - 3D: 3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen. (`221adfa`)
@@ -130,7 +131,7 @@ Prüfungen für 4A ausführen: GitHub API: Plan-Kommentar in #15.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 02:45 | 4A | `THIS` | GitHub API: Plan-Kommentar in #15 | PENDING | Nach Push ausführen. |
+| 2027-01-02 02:45 | 4A | `1658172` | GitHub API: Plan-Kommentar in #15 | PASS | GitHub API: Plan-Kommentar in #15: ohne Fehler |
 | 2027-01-02 00:35 | 3F | `d7f9a1a` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Spieldatei per file://: neues Spiel, Starter, Speichern, Neuladen, Weiterspielen ohne Konsolenfehler. |
 | 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
 | 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
@@ -188,7 +189,8 @@ Prüfungen für 4A ausführen: GitHub API: Plan-Kommentar in #15.
 
 ## COMMITS
 
-- **`THIS`:** 4A: Auftrag Issue #15 aufgenommen (nur STATE.md)
+- **`THIS`:** Beleg 4A (nur `STATE.md`).
+- **`1658172`:** 4A: Auftrag Issue #15 aufgenommen (nur STATE.md)
 - **`d990d8e`:** Abschlussstand: Bericht in Issue #14 (nur `STATE.md`).
 - **`db6057a`:** Beleg 3F (nur `STATE.md`).
 - **`d7f9a1a`:** 3F: Spieldatei 2.0.0 und Doku

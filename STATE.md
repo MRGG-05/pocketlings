@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `b0935e2`
+**Last Successful Commit:** `a875b09`
 
 **Remote:** `origin`
 
@@ -44,7 +44,7 @@ Part of the Skill: arena-wa-state
    - [x] *2J: Spiel verbessern: dringende Speicher-Fehler beheben (`HANDOFF.md` Funde 2–4)*
 
 3. [ ] *Part 3: Issues #11 und #13*
-   - [ ] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
+   - [x] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
    - [ ] *3B: Mehr Kontrast und Schärfe*
    - [ ] *3C: Spielstände als Datei sichern/laden, update-fest*
    - [ ] *3D: Fehler suchen und beheben*
@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3A
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung. Prüfungen folgen auf dem gepushten Stand.
+3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung.
 
 ### NEXT STEP
 
-Prüfungen für 3A ausführen.
+3B: Mehr Kontrast und Schärfe.
 
 ### LAST CHANGES
 
@@ -91,6 +91,7 @@ Prüfungen für 3A ausführen.
 
 #### COMPLETED STEPS
 
+- 3A: 3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung. (`a875b09`)
 - 2H: Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3. (`b0935e2`)
 - 1A: Geklont von `arena_dev` (`d8a166c`), Branch `arena_dev_Claude_05` angelegt.
 - 2A: Plan als Kommentar in Issue #2 (issuecomment-8244286140).
@@ -107,7 +108,7 @@ Prüfungen für 3A ausführen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 00:03 | 3A | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
+| 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
 | 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm run build` + `cmp` mit `play/pocketlings.html` | PASS | Identisch. |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm test`, `npm run typecheck`, `npm run lint` | PASS | 7 von 7 Tests; 4 Fehler, 12 Warnungen. |
@@ -158,7 +159,8 @@ Prüfungen für 3A ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3A: Performance: Culling, Spiegelung, Blöcke, Performance-Modus
+- **`THIS`:** Beleg 3A (nur `STATE.md`).
+- **`a875b09`:** 3A: Performance: Culling, Spiegelung, Blöcke, Performance-Modus
 - **`0e7ab25`:** Beleg 2H (nur `STATE.md`).
 - **`b0935e2`:** 2H: Doku und Screenshots.
 - **`a6b6211`:** Beleg 2I (nur `STATE.md`).

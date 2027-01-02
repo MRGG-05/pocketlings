@@ -55,20 +55,21 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3D
+**Step:** 3E
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen.
+3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg. Prüfungen folgen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-3E: „Neu im Spiel“-Fenster mit Bildern und eigenes Ladebild (Fund 19).
+Prüfungen für 3E ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/data/news.ts, news-images.ts, src/components/ui/whats-new.tsx, screens.tsx` (3E): Neuigkeiten und Ladebild.
 - `src/**` (3D): siehe Commit.
 - `tests/battle.test.ts, package.json` (3D): 2 Kampf-Tests, `npm test` nimmt alle Testdateien.
 - `src/game/core/saves.ts, engine.ts` (3C): Datei-Export/-Import, offline ohne Server.
@@ -117,6 +118,7 @@ Part of the Skill: arena-wa-state
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 00:32 | 3E | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
 | 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
 | 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
 | 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
@@ -172,7 +174,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** Beleg 3D (nur `STATE.md`).
+- **`THIS`:** 3E: Neu-im-Spiel-Fenster mit Bildern, Ladebild
+- **`ead95fa`:** Beleg 3D (nur `STATE.md`).
 - **`221adfa`:** 3D: Fehlersuche: Audit-Funde 5-10 und 12-18 behoben, Lint grün
 - **`967ab13`:** Beleg 3C (nur `STATE.md`).
 - **`78349e3`:** 3C: Spielstände als Datei sichern und laden, Speichern-Knopf in der Anzeige

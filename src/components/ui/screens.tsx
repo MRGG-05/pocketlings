@@ -5,6 +5,8 @@ import { useUI } from "@/game/core/store";
 import type { Appearance, SaveSummary } from "@/game/types";
 import { formatTime, Modal, useEngine } from "./common";
 import { SaveTransfer } from "./save-transfer";
+import { WhatsNew } from "./whats-new";
+import { NEWS_IMAGES } from "@/game/data/news-images";
 
 const TIPS = [
   "Manche Pocketlings zeigen sich nur nachts …",
@@ -25,7 +27,7 @@ export function LoadingScreen() {
   return (
     <div className="pointer-events-auto absolute inset-0 z-50 flex flex-col items-center justify-end overflow-hidden bg-sky-300">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/images/keyart.jpg" alt="" className="loading-art absolute inset-0 h-full w-full object-cover" />
+      <img src={NEWS_IMAGES.abend} alt="" className="loading-art absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-950/10 to-transparent" />
       <h1 className="logo absolute top-[5vh] text-[clamp(3rem,11vw,7.5rem)]">Pocketlings</h1>
       <div className="relative z-10 mb-[6vh] w-[min(560px,90vw)] text-center">
@@ -64,6 +66,7 @@ export function TitleScreen() {
   return (
     <div className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-between py-[5vh]">
       <div className="title-shade absolute inset-0 -z-10" />
+      {!overlay && <WhatsNew />}
       <div className="text-center">
         <h1 className="logo float text-[clamp(3.4rem,12vw,8.5rem)]">Pocketlings</h1>
         <p className="subtitle -mt-1 text-[clamp(1rem,2.6vw,1.6rem)]">Die Abenteuer in der Region Hanami</p>

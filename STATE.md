@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `221adfa`
+**Last Successful Commit:** `028c218`
 
 **Remote:** `origin`
 
@@ -48,7 +48,7 @@ Part of the Skill: arena-wa-state
    - [x] *3B: Mehr Kontrast und Schärfe*
    - [x] *3C: Spielstände als Datei sichern/laden, update-fest*
    - [x] *3D: Fehler suchen und beheben*
-   - [ ] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
+   - [x] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
    - [ ] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
 ## DETAILS
@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3E
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg. Prüfungen folgen auf dem gepushten Stand.
+3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg.
 
 ### NEXT STEP
 
-Prüfungen für 3E ausführen.
+3F: Spieldatei bauen, Doku, Antworten in die Issues.
 
 ### LAST CHANGES
 
@@ -98,6 +98,7 @@ Prüfungen für 3E ausführen.
 
 #### COMPLETED STEPS
 
+- 3E: 3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg. (`028c218`)
 - 3D: 3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen. (`221adfa`)
 - 3C: 3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei. (`78349e3`)
 - 3B: 3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik. (`d2f15c1`)
@@ -118,7 +119,7 @@ Prüfungen für 3E ausführen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 00:32 | 3E | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
+| 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
 | 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
 | 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
 | 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
@@ -174,7 +175,8 @@ Prüfungen für 3E ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3E: Neu-im-Spiel-Fenster mit Bildern, Ladebild
+- **`THIS`:** Beleg 3E (nur `STATE.md`).
+- **`028c218`:** 3E: Neu-im-Spiel-Fenster mit Bildern, Ladebild
 - **`ead95fa`:** Beleg 3D (nur `STATE.md`).
 - **`221adfa`:** 3D: Fehlersuche: Audit-Funde 5-10 und 12-18 behoben, Lint grün
 - **`967ab13`:** Beleg 3C (nur `STATE.md`).

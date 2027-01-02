@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3F
 
-**Status:** `VERIFIED`
+**Status:** `FINAL_REVIEW`
 
-3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt.
+Issues #11 und #13 sind umgesetzt; Bericht an den Nutzer in Issue #14, Verweise in #3, #11, #13.
 
 ### NEXT STEP
 
-Ergebnis in die Issues schreiben.
+GitHub-Issues prüfen (nur Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächsten Auftrag als neuen Teil 4 aufnehmen. Dauerregel aus Issue #3: am Ende jeder Runde `npm run build:play`.
 
 ### LAST CHANGES
 
@@ -179,7 +179,8 @@ Ergebnis in die Issues schreiben.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 3F (nur `STATE.md`).
+- **`THIS`:** Abschlussstand: Bericht in Issue #14 (nur `STATE.md`).
+- **`db6057a`:** Beleg 3F (nur `STATE.md`).
 - **`d7f9a1a`:** 3F: Spieldatei 2.0.0 und Doku
 - **`2341e1e`:** Beleg 3E (nur `STATE.md`).
 - **`028c218`:** 3E: Neu-im-Spiel-Fenster mit Bildern, Ladebild

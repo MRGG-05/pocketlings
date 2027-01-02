@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FAILED`
 
 Wilde Pocketlings erscheinen nur noch im hohen Gras; Legenden bleiben sichtbar.
 
 ### NEXT STEP
 
-Prüfungen für 4B ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen.
+Fehler in 4B beheben und erneut prüfen.
 
 ### LAST CHANGES
 
@@ -134,7 +134,7 @@ Prüfungen für 4B ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 02:48 | 4B | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PENDING | Nach Push ausführen. |
+| 2027-01-02 02:54 | 4B | `505da51` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:45 | 4A | `1658172` | GitHub API: Plan-Kommentar in #15 | PASS | GitHub API: Plan-Kommentar in #15: ohne Fehler |
 | 2027-01-02 00:35 | 3F | `d7f9a1a` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Spieldatei per file://: neues Spiel, Starter, Speichern, Neuladen, Weiterspielen ohne Konsolenfehler. |
 | 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
@@ -193,7 +193,8 @@ Prüfungen für 4B ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 ## COMMITS
 
-- **`THIS`:** 4B: Wilde Pokemuns verstecken sich im hohen Gras
+- **`THIS`:** 4B fehlgeschlagen (nur `STATE.md`).
+- **`505da51`:** 4B: Wilde Pokemuns verstecken sich im hohen Gras
 - **`d799983`:** Beleg 4A (nur `STATE.md`).
 - **`1658172`:** 4A: Auftrag Issue #15 aufgenommen (nur STATE.md)
 - **`d990d8e`:** Abschlussstand: Bericht in Issue #14 (nur `STATE.md`).

@@ -51,7 +51,7 @@ export function ShopOverlay() {
   const money = useUI((s) => s.money);
   const inventory = useUI((s) => s.inventory);
   return (
-    <Modal title="Pocket-Laden" onClose={() => engine?.closeOverlay()}>
+    <Modal title="Pokemun-Laden" onClose={() => engine?.closeOverlay()}>
       <p className="mb-3 text-sm font-black text-indigo-950">💰 Dein Geld: {money.toLocaleString("de-DE")} ¥</p>
       <ul className="flex flex-col gap-2">
         {SHOP_ITEMS.map((id) => {

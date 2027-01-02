@@ -250,7 +250,7 @@ export class PostFx {
 
     if (settings.bloom) {
       const source: N = settings.depthOfField ? graded : colorTex;
-      const bloomPass: N = bloom(source, 0.34, 0.55, 1.08);
+      const bloomPass: N = bloom(source, 0.2, 0.45, 1.15);
       this.disposables.push(bloomPass);
       graded = vec4(graded.rgb.add(bloomPass.rgb), 1);
     }

@@ -284,8 +284,8 @@ export class Engine {
     const g = this.gfx;
     const before = this.resScale;
     if (!g.autoResolution) this.resScale = 1;
-    else if (this.fps < 40) this.resScale = Math.max(0.6, this.resScale - 0.1);
-    else if (this.fps > 56) this.resScale = Math.min(1, this.resScale + 0.1);
+    else if (this.fps < 32) this.resScale = Math.max(0.8, this.resScale - 0.1);
+    else if (this.fps > 50) this.resScale = Math.min(1, this.resScale + 0.1);
     if (before !== this.resScale) this.applyResolution();
     this.slowTime = this.fps < 28 && this.mode === "explore" ? this.slowTime + 1.5 : 0;
     if (this.slowTime >= 6 && !g.performanceMode && !this.slowHinted) {

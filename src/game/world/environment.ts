@@ -109,7 +109,7 @@ export class Environment {
     const dist: N = length(rel);
     const heightFalloff: N = exp(max((positionWorld as N).y.sub(5), 0).mul(-0.02));
     const amount: N = float(1).sub(
-      exp(max(dist.sub(34), 0).mul(U.fogDensity).mul(heightFalloff.mul(0.66).add(0.34)).negate()),
+      exp(max(dist.sub(55), 0).mul(U.fogDensity).mul(heightFalloff.mul(0.66).add(0.34)).negate()),
     );
     const viewDir: N = rel.div(max(dist, 0.001));
     const sunAmount: N = pow(max(dot(viewDir, U.sunDir), 0), 6);
@@ -248,7 +248,7 @@ export class Environment {
     (U.fogSunColor.value as Color).copy(sunColor).multiplyScalar(1.05);
     const morningMist = smoothstep(4.6, 6, this.time) * (1 - smoothstep(7.4, 9.6, this.time));
     U.mist.value = clamp(morningMist * 0.85 + p.fog + p.rain * 0.25, 0, 1.2);
-    U.fogDensity.value = (0.00052 + p.fog * 0.0075 + p.rain * 0.0017 + morningMist * 0.0006 + night * 0.00025) * this.fogScale;
+    U.fogDensity.value = (0.00034 + p.fog * 0.0075 + p.rain * 0.0017 + morningMist * 0.0006 + night * 0.00025) * this.fogScale;
     this.scene.environmentIntensity = 0.36 + p.dark * 0.16;
 
     // Sky phenomena: golden hour tint, rainbow after rain, northern lights.

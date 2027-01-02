@@ -44,12 +44,14 @@ export interface GameSettings {
   music: number;
   sfx: number;
   sensitivity: number;
+  /** Set once saved settings got the clearer picture of version 2.1. */
+  clarity?: number;
 }
 
 const base: GraphicsSettings = {
   preset: "high",
   renderScale: 1,
-  maxPixelRatio: 1.5,
+  maxPixelRatio: 1.75,
   shadows: "high",
   contactShadows: true,
   ambientOcclusion: true,
@@ -77,11 +79,11 @@ const base: GraphicsSettings = {
   performanceMode: false,
   autoResolution: true,
   contrast: 1.14,
-  sharpness: 0.4,
+  sharpness: 0.6,
 };
 
 const PERFORMANCE: Partial<GraphicsSettings> = {
-  renderScale: 0.75,
+  renderScale: 0.8,
   maxPixelRatio: 1,
   shadows: "off",
   contactShadows: true,
@@ -94,7 +96,7 @@ const PERFORMANCE: Partial<GraphicsSettings> = {
   depthOfField: false,
   inkLines: false,
   antialiasing: "off",
-  sharpness: 0,
+  sharpness: 0.3,
   grassDensity: 0.3,
   detailDistance: 0.6,
   planarReflections: false,
@@ -107,7 +109,7 @@ export function effectiveGraphics(g: GraphicsSettings): GraphicsSettings {
 
 export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettings>> = {
   low: {
-    renderScale: 0.75,
+    renderScale: 0.9,
     maxPixelRatio: 1,
     shadows: "low",
     contactShadows: true,
@@ -131,7 +133,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
   },
   medium: {
     renderScale: 1,
-    maxPixelRatio: 1,
+    maxPixelRatio: 1.5,
     shadows: "high",
     contactShadows: true,
     ambientOcclusion: true,
@@ -154,7 +156,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
   },
   high: {
     renderScale: 1,
-    maxPixelRatio: 1.5,
+    maxPixelRatio: 1.75,
     shadows: "high",
     contactShadows: true,
     ambientOcclusion: true,
@@ -186,7 +188,7 @@ export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettin
     bloom: true,
     godRays: true,
     volumetricFog: true,
-    depthOfField: true,
+    depthOfField: false,
     inkLines: true,
     outlines: true,
     antialiasing: "smaa",
@@ -207,15 +209,19 @@ export function applyPreset(current: GraphicsSettings, preset: Exclude<PresetId,
 const KEY = "pocketlings.settings.v1";
 
 export function loadSettings(): { settings: GameSettings; stored: boolean } {
-  const defaults: GameSettings = { graphics: { ...base }, music: 0.55, sfx: 0.7, sensitivity: 1 };
+  const defaults: GameSettings = { graphics: { ...base }, music: 0.55, sfx: 0.7, sensitivity: 1, clarity: 1 };
   try {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<GameSettings>;
-      return {
-        settings: { ...defaults, ...parsed, graphics: { ...base, ...parsed.graphics } },
-        stored: true,
-      };
+      const graphics = { ...base, ...parsed.graphics };
+      if (!parsed.clarity) {
+        // Older saved settings would keep the soft picture: sharpen them once.
+        graphics.sharpness = Math.max(graphics.sharpness, base.sharpness);
+        graphics.renderScale = Math.max(graphics.renderScale, 0.9);
+        graphics.depthOfField = false;
+      }
+      return { settings: { ...defaults, ...parsed, graphics, clarity: 1 }, stored: true };
     }
   } catch {
     // Storage may be unavailable (private mode); fall back to defaults.

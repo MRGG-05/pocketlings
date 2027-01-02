@@ -63,20 +63,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 4C
+**Step:** 4D
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Alle sichtbaren Namen auf Pokemuns umgestellt.
+Klarheit erhöht, alte gespeicherte Einstellungen einmalig mitgeschärft.
 
 ### NEXT STEP
 
-4D: Klarere Grafik (Schärfe, Dunst, Auflösung).
+Prüfungen für 4D ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/core/settings.ts, engine.ts, postfx.ts, src/game/world/environment.ts` (4D): mehr Schärfe, weniger Glühen und Dunst, Auflösung mindestens 80 %, keine Tiefenunschärfe.
+- `src/components/ui/overlays.tsx` (4D): „Pokemun-Laden“ (Rest aus 4C).
 - `src/**, preview/index.html, README.md, HANDOFF.md` (4C): Name „Pokemuns“, „Pokemundex“; Speicher-Schlüssel unverändert.
 - `src/game/world/tall-grass.ts` (4B): Neu: hohes Gras entlang der Wege und in jeder Landschaft.
 - `src/game/entities/wildlife.ts, src/game/core/engine.ts` (4B): Keine streunenden Pocketlings mehr, Begegnung beim Gehen im Gras.
@@ -137,6 +139,7 @@ Alle sichtbaren Namen auf Pokemuns umgestellt.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 03:01 | 4D | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PENDING | Nach Push ausführen. |
 | 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
 | 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:54 | 4B | `505da51` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
@@ -198,7 +201,8 @@ Alle sichtbaren Namen auf Pokemuns umgestellt.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 4C (nur `STATE.md`).
+- **`THIS`:** 4D: Klarere Grafik
+- **`756ca87`:** Beleg 4C (nur `STATE.md`).
 - **`d607ca3`:** 4C: Spiel heisst jetzt Pokemuns
 - **`818c6cf`:** Beleg 4B (nur `STATE.md`).
 - **`b7ff9ab`:** 4B: Browser-Probe wiederholen (nur STATE.md)

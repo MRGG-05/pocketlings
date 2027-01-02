@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `eeb9c99`
+**Last Successful Commit:** `db48a47`
 
 **Remote:** `origin`
 
@@ -17,13 +17,13 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 7
+**Session Number:** 8
 
-**Goal:** Issue #15 „ff“: Wilde Pokemuns nur im hohen Gras, Umbenennung in „Pokemuns“, klarere Grafik, mehr Pokemuns im Stil näher am Original. (Issue #3 gilt dauerhaft.)
+**Goal:** Kommunikation nur noch über GitHub-Issues (Anweisung im Chat) übernehmen und Issues prüfen. Offener Auftrag: keiner. Issue #3 gilt dauerhaft.
 
-**Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`; eigene Issues mit `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Eigene Figuren, keine Kopien geschützter Pokémon. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei. Agent-ID: `Claude_05`.
+**Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues; die STATE-Abschnitte „Neue Anweisungen vom User/Agent“ entfallen. Jedes Issue braucht ein `VON`- und ein `AN`-Label. Alle Agenten posten über das Konto `MRGG-05`, deshalb gilt als Nutzerauftrag nur: Autor `MRGG-05` + `VON: USER` + `AN:AGENT 05`. Nachrichten anderer Agenten mit `AN:AGENT 05` beantworten, nicht als Nutzerauftrag behandeln. Eigene Issues: `VON: AGENT 05` + `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem Schritt und vor Rundenende prüfen. Fremde Branches nicht anfassen. Eigene Figuren, keine Kopien geschützter Pokémon. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei. Agent-ID: `Claude_05`.
 
-**Acceptance criteria:** Keine sichtbaren wilden Pokemuns außer Legenden; Begegnungen im hohen Gras in allen Landschaften außer dem tiefen Meer; Name „Pokemuns“ in Titel und Texten, alte Spielstände laden weiter; schärferes Bild; 50 Arten im neuen Stil; `play/pokemuns.html`; Bericht in #15.
+**Acceptance criteria:** Issues und Labels geprüft; Arbeitsordner nach Reset entspricht dem Branch; alle Prüfungen grün; `play/pokemuns.html` aktuell.
 
 **Required checks:** `npm test`, `npm run typecheck`, `npm run build`, `npm run lint` (0 Fehler, 0 Warnungen), Testlauf im Headless-Browser.
 
@@ -59,24 +59,28 @@ Part of the Skill: arena-wa-state
    - [x] *4E: 12 neue Pokemuns und Stil näher am Original*
    - [x] *4F: Spieldatei, Neuigkeiten, Doku, Bericht in #15*
 
+5. [x] *Part 5: Kommunikation über GitHub-Issues*
+   - [x] *5A: Regel übernehmen, Arbeitsstand wiederherstellen, Issues prüfen*
+
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 4F
+**Step:** 5A
 
 **Status:** `FINAL_REVIEW`
 
-Issue #15 umgesetzt; Bericht und offene Frage (Legenden sichtbar?) in Issue #17.
+Regel übernommen. Kein neuer Auftrag mit passenden Labels. Offen beim Nutzer: Labels für #16 (Frage in #18) und Legenden-Frage (#17).
 
 ### NEXT STEP
 
-GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in #17 und #18) und den nächsten Auftrag als neuen Teil 5 aufnehmen. #16 („skills“) hat keine Labels: nicht bearbeiten, Rückfrage dazu läuft in #18. Dauerregel aus Issue #3: am Ende jeder Runde `npm run build:play`.
+GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`, auch neue Labels und Kommentare bei #16, #17, #18) und den nächsten Auftrag als neuen Teil 6 aufnehmen. #16 ohne Labels nicht bearbeiten.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `STATE.md` (5A): Issue-Regel und Prüfstand. Kein Spielcode geändert.
 - `play/pokemuns.html` (4F): Neue Spieldatei (ersetzt `play/pocketlings.html`).
 - `src/game/data/news.ts, news-images.ts` (4F): „Neu im Spiel“ 2.1.0.
 - `README.md, HANDOFF.md, package.json` (4F): Stand 2.1.0, `npm run build:play` schreibt `play/pokemuns.html`.
@@ -122,6 +126,7 @@ GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in 
 
 #### COMPLETED STEPS
 
+- 5A: Issues, Labels und Kommentare geprüft; `.git` wiederhergestellt; alle Prüfungen grün. (`db48a47`)
 - 4F: Spieldatei, Neuigkeiten und Doku fertig; Doppelklick-Datei startet mit Kampf aus dem Gras. (`eeb9c99`)
 - 4D: Schärferes Bild, gemessen mit gleicher Ansicht vorher/nachher. (`05769ef`)
 - 4C: Titel und Texte heißen Pokemuns; alte Spielstände laden weiter (Schlüssel und Format unverändert). (`d607ca3`)
@@ -149,6 +154,8 @@ GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in 
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 04:46 | 5A | `db48a47` | `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `cmp dist/index.html play/pokemuns.html` | PASS | 14 von 14 Tests, Lint ohne Fehler, Spieldatei identisch mit frischem Build. |
+| 2027-01-02 04:44 | 5A | `db48a47` | GitHub API: Issues, Labels, Kommentare; Token-Suche in Issues und Git-Verlauf | PASS | 18 Issues, kein neuer Auftrag, keine fremden Autoren, kein Token veröffentlicht. |
 | 2027-01-02 03:46 | 4E | `643d49c` | Wiederholung Browser-Probe (Build von 643d49c), zusammen mit den übrigen Prüfungen vom ersten Lauf | PASS | Gras in 11 Landschaften, Kampf beim Laufen, keine Fehler; erster Lauf nur durch Zeitabbruch rot. |
 | 2027-01-02 03:46 | 4F | `eeb9c99` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `play/pokemuns.html` gleich frischem Build, Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras | PASS | npm run typecheck: ohne Fehler; npm test: pass 14, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; play/pokemuns.html` gleich frischem Build: ohne Fehler; Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras: ohne Fehler |
 | 2027-01-02 03:31 | 4E | `643d49c` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 14, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: alle 50 Porträts ohne Fehler: ohne Fehler |
@@ -202,7 +209,9 @@ GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in 
 ## PROBLEMS/LIMITS
 
 - Hohes Gras, neue Figuren und Grafik nur mit Software-Grafik geprüft; FPS auf echter Hardware und Handys ungemessen.
-- Die zwei Legenden (Glutschrein, Sturmdrache) bleiben sichtbar wie in den Originalspielen (Rückfrage in #15).
+- Die zwei Legenden (Glutschrein, Sturmdrache) bleiben sichtbar wie in den Originalspielen (Rückfrage in #17).
+- Das Repo ist öffentlich: keine Token, Passwörter oder privaten Inhalte in Issues oder Commits.
+- Issues werden nur während einer aktiven Sitzung geprüft. Nach neuen Issues muss der Nutzer im Chat anstoßen.
 - Lange Browser-Prüfungen brauchen Hintergrund-Läufe (`setsid nohup ... </dev/null`), sonst bricht der Aufruf ab.
 - Vorschau `dist/index.html` hat keine Server-API: Spielstände bleiben dort nur im Browser.
 - Tailwind durchsucht nur `src/` (`src/app/globals.css`).
@@ -217,7 +226,8 @@ GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in 
 
 ## COMMITS
 
-- **`THIS`:** Session 7: Issues geprüft, Rückfrage zu #16 in #18 (nur `STATE.md`).
+- **`THIS`:** 5A: Kommunikation über Issues übernommen, Stand nach Reset geprüft (nur `STATE.md`).
+- **`db48a47`:** Session 7: Issues geprüft, Rückfrage zu #16 in #18 (nur `STATE.md`).
 - **`364b5c4`:** Abschlussstand: Bericht in Issue #17 (nur `STATE.md`).
 - **`0a19a62`:** Beleg 4F (nur `STATE.md`).
 - **`eeb9c99`:** 4F: Spieldatei pokemuns.html, Neuigkeiten 2.1.0, Doku

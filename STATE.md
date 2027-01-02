@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `db48a47`
+**Last Successful Commit:** `b474818`
 
 **Remote:** `origin`
 
@@ -63,7 +63,7 @@ Part of the Skill: arena-wa-state
    - [x] *5A: Regel übernehmen, Arbeitsstand wiederherstellen, Issues prüfen*
 6. [ ] *Part 6: Issue #16*
    - [x] *6A: Auftrag aufnehmen, Plan in #16 posten, #18 schließen*
-   - [ ] *6B: Skills von mattpocock/skills installieren*
+   - [x] *6B: Skills von mattpocock/skills installieren*
    - [ ] *6C: Karten-Ansicht im Kachel-Stil neu zeichnen, mit Zoom*
    - [ ] *6D: Version 2.2.0, Spieldatei, Doku, Bericht*
 
@@ -73,13 +73,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 6B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 27 Skills liegen in `skills/mattpocock/`. Offen: Vergleich des gepushten Stands mit der Quelle.
 
 ### NEXT STEP
 
-Veröffentlichten Stand mit Commit `558baad` vergleichen, dann 6C.
+6C: Karten-Ansicht im Kachel-Stil neu zeichnen (`src/game/core/map.ts`, `MapTab`, Minimap). Welt-Code nicht ändern.
 
 ### LAST CHANGES
 
@@ -133,6 +133,7 @@ Veröffentlichten Stand mit Commit `558baad` vergleichen, dann 6C.
 
 #### COMPLETED STEPS
 
+- 6B: 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). (`b474818`)
 - 6A: Plan als Kommentar in #16, #18 beantwortet und geschlossen. (`f7756e1`)
 - 5A: Issues, Labels und Kommentare geprüft; `.git` wiederhergestellt; alle Prüfungen grün. (`db48a47`)
 - 4F: Spieldatei, Neuigkeiten und Doku fertig; Doppelklick-Datei startet mit Kampf aus dem Gras. (`eeb9c99`)
@@ -162,7 +163,7 @@ Veröffentlichten Stand mit Commit `558baad` vergleichen, dann 6C.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 05:18 | 6B | `THIS` | Frischer Klon: 27 Skill-Ordner gleich `mattpocock/skills@558baad`, keine Riskobefehle | PENDING | Nach dem Push ausführen. |
+| 2027-01-02 05:18 | 6B | `b474818` | Frischer Klon: 27 Skill-Ordner gleich `mattpocock/skills@558baad`, keine Riskobefehle | PASS | 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). |
 | 2027-01-02 05:20 | 6A | `f7756e1` | GitHub API: Auftrag #16 geprüft (Autor `MRGG-05`, Labels, Kommentar), Plan gepostet, #18 geschlossen | PASS | HTTP 201 für beide Kommentare. |
 | 2027-01-02 04:46 | 5A | `db48a47` | `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `cmp dist/index.html play/pokemuns.html` | PASS | 14 von 14 Tests, Lint ohne Fehler, Spieldatei identisch mit frischem Build. |
 | 2027-01-02 04:44 | 5A | `db48a47` | GitHub API: Issues, Labels, Kommentare; Token-Suche in Issues und Git-Verlauf | PASS | 18 Issues, kein neuer Auftrag, keine fremden Autoren, kein Token veröffentlicht. |
@@ -236,7 +237,8 @@ Veröffentlichten Stand mit Commit `558baad` vergleichen, dann 6C.
 
 ## COMMITS
 
-- **`THIS`:** 6B: Skills von mattpocock/skills installiert
+- **`THIS`:** Beleg 6B (nur `STATE.md`).
+- **`b474818`:** 6B: Skills von mattpocock/skills installiert
 - **`c8e0b0f`:** 6A: Auftrag #16 aufgenommen (nur `STATE.md`).
 - **`f7756e1`:** 5A: Kommunikation über Issues übernommen, Stand nach Reset geprüft (nur `STATE.md`).
 - **`db48a47`:** Session 7: Issues geprüft, Rückfrage zu #16 in #18 (nur `STATE.md`).

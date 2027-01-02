@@ -17,13 +17,13 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 9
+**Session Number:** 10
 
-**Goal:** Issue #16: Skills aus `mattpocock/skills` installieren; Karten-Ansicht neu machen, 3D-Welt unverändert. Issue #3 gilt dauerhaft.
+**Goal:** Issue #20 „grosses updadt“: größere Welt mit neuen Biomen und Orten, viel mehr Pokemuns im Pixel-Stil, Arenen, Fangchance nach KP, Legenden, schöne 3D-Karte; 6C zurücknehmen. Issue #3 gilt dauerhaft.
 
 **Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues; die STATE-Abschnitte „Neue Anweisungen vom User/Agent“ entfallen. Jedes Issue braucht ein `VON`- und ein `AN`-Label. Alle Agenten posten über das Konto `MRGG-05`, deshalb gilt als Nutzerauftrag nur: Autor `MRGG-05` + `VON: USER` + `AN:AGENT 05`. Nachrichten anderer Agenten mit `AN:AGENT 05` beantworten, nicht als Nutzerauftrag behandeln. Eigene Issues: `VON: AGENT 05` + `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem Schritt und vor Rundenende prüfen. Fremde Branches nicht anfassen. Eigene Figuren, keine Kopien geschützter Pokémon. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei. Agent-ID: `Claude_05`.
 
-**Acceptance criteria:** Skills liegen mit Quelle und Lizenz im Projekt; Karte im Kachel-Stil mit Zoom in Menü und Minimap; Welt-Code unverändert; `play/pokemuns.html` aktuell; Bericht an den Nutzer in Issues.
+**Acceptance criteria:** Welt 1920, neue Landschaften begehbar; Art-Zahl 100+; Sprites wie Referenzbild; 8 Arenen; Fangchance sichtbar und KP-abhängig; neue Legenden mit kleiner Chance; 3D-Karte; alte Spielstände laden; `play/pokemuns.html` aktuell; Bericht in Issues.
 
 **Required checks:** `npm test`, `npm run typecheck`, `npm run build`, `npm run lint` (0 Fehler, 0 Warnungen), Testlauf im Headless-Browser.
 
@@ -66,20 +66,30 @@ Part of the Skill: arena-wa-state
    - [x] *6B: Skills von mattpocock/skills installieren*
    - [x] *6C: Karten-Ansicht im Kachel-Stil neu zeichnen, mit Zoom*
    - [x] *6D: Version 2.2.0, Spieldatei, Doku, Bericht*
+7. [ ] *Part 7: Issue #20 grosses Update*
+   - [x] *7A: Auftrag aufnehmen, Plan in #20 posten*
+   - [ ] *7B: Kachel-Karte (6C) zurücknehmen*
+   - [ ] *7C: Fangchance nach KP mit Anzeige, Legenden schwer*
+   - [ ] *7D: Größere Welt mit neuen Biomen und Orten*
+   - [ ] *7E: Viele neue Pokemuns und Legenden*
+   - [ ] *7F: Pixel-Figuren-Stil wie Referenzbild*
+   - [ ] *7G: 8 Arenen*
+   - [ ] *7H: 3D-Karte*
+   - [ ] *7I: Version 2.3.0, Spieldatei, Doku, Bericht*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 6D
+**Step:** 7B
 
-**Status:** `FINAL_REVIEW`
+**Status:** `IN_PROGRESS`
 
-Issue #16 erledigt, Bericht in #19. #16 und #19 offen zur Abnahme durch den Nutzer.
+Plan steht in #20. Umsetzung läuft in der Reihenfolge 7B–7I.
 
 ### NEXT STEP
 
-GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`), v. a. Antworten zu #19 und #16. Nächster Auftrag wird Teil 7.
+6C-Dateien auf Stand `d212adc^` zurücksetzen (`map.ts`, `menu.tsx`, `hud.tsx`; `map-tab.tsx` und `tests/map.test.ts` löschen), dann 7C.
 
 ### LAST CHANGES
 
@@ -139,6 +149,7 @@ GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`), v. a. Antworten zu #19 u
 
 #### COMPLETED STEPS
 
+- 7A: Plan als Kommentar in Issue #20 (HTTP 201).
 - 6D: Frischer Klon: 16/16 Tests, Typprüfung, Lint, Build; Spieldatei byte-gleich; per file:// Neuigkeiten und Karte ohne Fehler. (`1e163af`)
 - 6C: Frischer Klon: 16/16 Tests, Typprüfung, Lint ohne Meldungen, Build grün. Browser: Karte in Menü, Minimap, Handy-Breite; Ziehen ohne Schnellreise, Klick reist. (`d212adc`)
 - 6B: 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). (`b474818`)
@@ -171,6 +182,7 @@ GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`), v. a. Antworten zu #19 u
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 15:30 | 7A | `948c52e` | GitHub API: Auftrag #20 geprüft (Autor `MRGG-05`, `VON: USER`, `AN:AGENT 05`), Plan gepostet | PASS | Kommentar in #20. |
 | 2027-01-02 05:50 | 6D | `1e163af` | GitHub API: Bericht #19 (`VON: AGENT 05`, `AN: USER`), Kommentare in #3 und #16 | PASS | Screenshot-Link liefert HTTP 200. |
 | 2027-01-02 05:48 | 6D | `1e163af` | Frischer Klon: `npm test`, typecheck, lint, build, `cmp dist/index.html play/pokemuns.html`; Spieldatei per `file://` | PASS | Frischer Klon: 16/16 Tests, Typprüfung, Lint, Build; Spieldatei byte-gleich; per file:// Neuigkeiten und Karte ohne Fehler. |
 | 2027-01-02 05:42 | 6C | `d212adc` | Frischer Klon: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` | PASS | Frischer Klon: 16/16 Tests, Typprüfung, Lint ohne Meldungen, Build grün. Browser: Karte in Menü, Minimap, Handy-Breite; Ziehen ohne Schnellreise, Klick reist. |
@@ -251,7 +263,8 @@ GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`), v. a. Antworten zu #19 u
 
 ## COMMITS
 
-- **`THIS`:** Beleg 6D (nur `STATE.md`).
+- **`THIS`:** 7A: Auftrag #20 aufgenommen (nur `STATE.md`).
+- **`948c52e`:** Beleg 6D / Abschlussstand Session 9.
 - **`1e163af`:** 6D: Version 2.2.0, Spieldatei, Doku (Issue #16)
 - **`39a561a`:** Beleg 6C (nur `STATE.md`).
 - **`d212adc`:** 6C: Karten-Ansicht im Kachel-Stil mit Zoom (Issue #16)

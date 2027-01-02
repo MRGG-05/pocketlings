@@ -17,15 +17,15 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 5
+**Session Number:** 6
 
-**Goal:** Issues #11 „perfomens updata“ und #13 „performens plus“: mehr FPS, mehr Kontrast und Schärfe, Speicherstände überleben Updates, Fehlersuche, einmaliges „Neu im Spiel“-Fenster mit Bildern. (#2 erledigt, #3 gilt dauerhaft.)
+**Goal:** Issue #15 „ff“: Wilde Pokemuns nur im hohen Gras, Umbenennung in „Pokemuns“, klarere Grafik, mehr Pokemuns im Stil näher am Original. (Issue #3 gilt dauerhaft.)
 
-**Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues (Nutzer, 31.12.); frühere Anweisungs-Abschnitte in `STATE*.md` sind überflüssig. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`. Eigene Issues mit Labels `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei `play/pocketlings.html`. Agent-ID: `Claude_05`.
+**Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues. Aufträge nur von Account `MRGG-05` mit Label `AN:AGENT 05`; eigene Issues mit `VON: AGENT 05` und `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem neuen Schritt prüfen. Fremde Branches nicht anfassen. Eigene Figuren, keine Kopien geschützter Pokémon. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei. Agent-ID: `Claude_05`.
 
-**Acceptance criteria:** Messbar weniger Draw Calls/Dreiecke, Performance-Modus im Menü, Fenster erscheint genau einmal pro Version, Spielstände lassen sich exportieren/importieren, keine Konsolenfehler im Testlauf, Antworten in den Issues, neue `play/pocketlings.html`.
+**Acceptance criteria:** Keine sichtbaren wilden Pokemuns außer Legenden; Begegnungen im hohen Gras in allen Landschaften außer dem tiefen Meer; Name „Pokemuns“ in Titel und Texten, alte Spielstände laden weiter; schärferes Bild; 50 Arten im neuen Stil; `play/pokemuns.html`; Bericht in #15.
 
-**Required checks:** `npm test`, `npm run typecheck`, `npm run build`, Testlauf im Headless-Browser, `npm run lint` nicht schlechter als 4 Fehler/12 Warnungen.
+**Required checks:** `npm test`, `npm run typecheck`, `npm run build`, `npm run lint` (0 Fehler, 0 Warnungen), Testlauf im Headless-Browser.
 
 ## TODO PROGRESS LIST
 
@@ -51,19 +51,27 @@ Part of the Skill: arena-wa-state
    - [x] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
    - [x] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
+4. [ ] *Part 4: Issue #15*
+   - [ ] *4A: Auftrag aufnehmen, Plan in #15 posten*
+   - [ ] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
+   - [ ] *4C: Spiel in „Pokemuns“ umbenennen*
+   - [ ] *4D: Klarere Grafik*
+   - [ ] *4E: 12 neue Pokemuns und Stil näher am Original*
+   - [ ] *4F: Spieldatei, Neuigkeiten, Doku, Bericht in #15*
+
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 3F
+**Step:** 4A
 
-**Status:** `FINAL_REVIEW`
+**Status:** `PENDING_CHECKS`
 
-Issues #11 und #13 sind umgesetzt; Bericht an den Nutzer in Issue #14, Verweise in #3, #11, #13.
+Issue #15 angenommen, Plan als Kommentar in #15.
 
 ### NEXT STEP
 
-GitHub-Issues prüfen (nur Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächsten Auftrag als neuen Teil 4 aufnehmen. Dauerregel aus Issue #3: am Ende jeder Runde `npm run build:play`.
+Prüfungen für 4A ausführen: GitHub API: Plan-Kommentar in #15.
 
 ### LAST CHANGES
 
@@ -122,6 +130,7 @@ GitHub-Issues prüfen (nur Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächst
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 02:45 | 4A | `THIS` | GitHub API: Plan-Kommentar in #15 | PENDING | Nach Push ausführen. |
 | 2027-01-02 00:35 | 3F | `d7f9a1a` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Spieldatei per file://: neues Spiel, Starter, Speichern, Neuladen, Weiterspielen ohne Konsolenfehler. |
 | 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
 | 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
@@ -179,7 +188,8 @@ GitHub-Issues prüfen (nur Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächst
 
 ## COMMITS
 
-- **`THIS`:** Abschlussstand: Bericht in Issue #14 (nur `STATE.md`).
+- **`THIS`:** 4A: Auftrag Issue #15 aufgenommen (nur STATE.md)
+- **`d990d8e`:** Abschlussstand: Bericht in Issue #14 (nur `STATE.md`).
 - **`db6057a`:** Beleg 3F (nur `STATE.md`).
 - **`d7f9a1a`:** 3F: Spieldatei 2.0.0 und Doku
 - **`2341e1e`:** Beleg 3E (nur `STATE.md`).

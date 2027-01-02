@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `d607ca3`
+**Last Successful Commit:** `05769ef`
 
 **Remote:** `origin`
 
@@ -55,7 +55,7 @@ Part of the Skill: arena-wa-state
    - [x] *4A: Auftrag aufnehmen, Plan in #15 posten*
    - [x] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
    - [x] *4C: Spiel in „Pokemuns“ umbenennen*
-   - [ ] *4D: Klarere Grafik*
+   - [x] *4D: Klarere Grafik*
    - [ ] *4E: 12 neue Pokemuns und Stil näher am Original*
    - [ ] *4F: Spieldatei, Neuigkeiten, Doku, Bericht in #15*
 
@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4D
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Klarheit erhöht, alte gespeicherte Einstellungen einmalig mitgeschärft.
 
 ### NEXT STEP
 
-Prüfungen für 4D ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher.
+4E: 12 neue Pokemuns und Stil näher am Original.
 
 ### LAST CHANGES
 
@@ -114,6 +114,7 @@ Prüfungen für 4D ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 #### COMPLETED STEPS
 
+- 4D: Schärferes Bild, gemessen mit gleicher Ansicht vorher/nachher. (`05769ef`)
 - 4C: Titel und Texte heißen Pokemuns; alte Spielstände laden weiter (Schlüssel und Format unverändert). (`d607ca3`)
 - 4B: Gras in allen 11 Landschaften (277 Flächen), Kampf beim Laufen im Gras, keine sichtbaren Wildwesen. (`b7ff9ab`)
 - 4A: Plan als Kommentar in Issue #15. (`1658172`)
@@ -139,7 +140,7 @@ Prüfungen für 4D ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 03:01 | 4D | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PENDING | Nach Push ausführen. |
+| 2027-01-02 03:07 | 4D | `05769ef` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: Kantenschärfe gleicher Ansicht vorher/nachher: Kantenschärfe vorher 6560, nachher 7091 (8 %) |
 | 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
 | 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:54 | 4B | `505da51` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
@@ -201,7 +202,8 @@ Prüfungen für 4D ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 ## COMMITS
 
-- **`THIS`:** 4D: Klarere Grafik
+- **`THIS`:** Beleg 4D (nur `STATE.md`).
+- **`05769ef`:** 4D: Klarere Grafik
 - **`756ca87`:** Beleg 4C (nur `STATE.md`).
 - **`d607ca3`:** 4C: Spiel heisst jetzt Pokemuns
 - **`818c6cf`:** Beleg 4B (nur `STATE.md`).

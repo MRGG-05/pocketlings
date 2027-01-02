@@ -63,20 +63,23 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 4E
+**Step:** 4F
 
-**Status:** `FAILED`
+**Status:** `PENDING_CHECKS`
 
-50 Arten; Stil näher am Original; hohes Gras klarer erkennbar.
+Issue #15 umgesetzt.
 
 ### NEXT STEP
 
-Fehler in 4E beheben und erneut prüfen.
+Prüfungen für 4F ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `play/pokemuns.html` gleich frischem Build, Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `play/pokemuns.html` (4F): Neue Spieldatei (ersetzt `play/pocketlings.html`).
+- `src/game/data/news.ts, news-images.ts` (4F): „Neu im Spiel“ 2.1.0.
+- `README.md, HANDOFF.md, package.json` (4F): Stand 2.1.0, `npm run build:play` schreibt `play/pokemuns.html`.
 - `src/game/creatures/models-extra.ts` (4E): Neu: 12 Modelle.
 - `src/game/creatures/rig.ts, models.ts` (4E): kräftigere Umrisse, zwei Schattenstufen, größere Augen.
 - `src/game/data/species.ts` (4E): Arten 39–50 mit Fundorten.
@@ -145,6 +148,7 @@ Fehler in 4E beheben und erneut prüfen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 03:43 | 4F | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `play/pokemuns.html` gleich frischem Build, Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras | PENDING | Nach Push ausführen. |
 | 2027-01-02 03:31 | 4E | `643d49c` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 14, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: alle 50 Porträts ohne Fehler: ohne Fehler |
 | 2027-01-02 03:07 | 4D | `05769ef` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: Kantenschärfe gleicher Ansicht vorher/nachher: Kantenschärfe vorher 6560, nachher 7091 (8 %) |
 | 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
@@ -195,6 +199,9 @@ Fehler in 4E beheben und erneut prüfen.
 
 ## PROBLEMS/LIMITS
 
+- Hohes Gras, neue Figuren und Grafik nur mit Software-Grafik geprüft; FPS auf echter Hardware und Handys ungemessen.
+- Die zwei Legenden (Glutschrein, Sturmdrache) bleiben sichtbar wie in den Originalspielen (Rückfrage in #15).
+- Lange Browser-Prüfungen brauchen Hintergrund-Läufe (`setsid nohup ... </dev/null`), sonst bricht der Aufruf ab.
 - Vorschau `dist/index.html` hat keine Server-API: Spielstände bleiben dort nur im Browser.
 - Tailwind durchsucht nur `src/` (`src/app/globals.css`).
 - Ist der Server beim Start nicht erreichbar, entfernt Löschen nur die Gerätekopie; der Server-Stand erscheint später wieder.
@@ -208,7 +215,8 @@ Fehler in 4E beheben und erneut prüfen.
 
 ## COMMITS
 
-- **`THIS`:** 4E fehlgeschlagen (nur `STATE.md`).
+- **`THIS`:** 4F: Spieldatei pokemuns.html, Neuigkeiten 2.1.0, Doku
+- **`7764b8c`:** 4E fehlgeschlagen (nur `STATE.md`).
 - **`643d49c`:** 4E: 12 neue Pokemuns und Stil naeher am Original
 - **`6762125`:** Beleg 4D (nur `STATE.md`).
 - **`05769ef`:** 4D: Klarere Grafik

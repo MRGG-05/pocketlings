@@ -1,14 +1,14 @@
 # Pokemuns – Die Abenteuer in Hanami
 
 Ein gemütliches 3D-Monstersammel-Abenteuer im Anime-Stil für den Browser.
-Man erkundet eine offene Welt mit Jahreszeiten und Wetter, fängt 38 Pokemuns-Arten, kämpft
+Man erkundet eine offene Welt mit Jahreszeiten und Wetter, fängt 50 Pokemuns-Arten (sie verstecken sich im hohen Gras), kämpft
 gegen wilde Kreaturen und vier Siegel-Trainer und weckt den Wächter am Glutschrein.
 
 ![Regenbogen über dem Dorf](docs/screenshots/regenbogen.jpg)
 
 ## Sofort spielen (ohne Installation)
 
-1. [`play/pocketlings.html`](play/pocketlings.html) öffnen und oben rechts auf **Download raw file** (↓) klicken.
+1. [`play/pokemuns.html`](play/pokemuns.html) öffnen und oben rechts auf **Download raw file** (↓) klicken.
 2. Die Datei doppelt anklicken (am besten Chrome oder Edge).
 
 Spielstände bleiben im Browser gespeichert (drei Plätze).
@@ -35,7 +35,7 @@ Danach <http://localhost:3000> öffnen.
 | `npm run typecheck` | TypeScript prüfen |
 | `npm run lint` | Code-Regeln prüfen (noch 4 bekannte Fehler) |
 | `npm run build` | Next.js-App und Vorschau `dist/index.html` bauen |
-| `npm run build:play` | Spielbare Datei `play/pocketlings.html` neu erzeugen |
+| `npm run build:play` | Spielbare Datei `play/pokemuns.html` neu erzeugen |
 
 ## Datenbank (optional)
 
@@ -70,6 +70,13 @@ Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` ant
 - [`STATE.md`](STATE.md) – Fortschrittsstand im Format der Skill `skills/arena-wa-state`
 - [`AGENTS.md`](AGENTS.md) – Hinweise für Next.js-Agenten (wird von `next dev` gepflegt)
 - Aufträge und Fragen laufen über [GitHub-Issues](https://github.com/MRGG-05/pocketlings/issues)
+
+## Neu in Version 2.1.0
+
+- Wilde Pokemuns erscheinen nur im hohen Gras (auch auf der Karte). Die zwei Legenden bleiben sichtbar.
+- Neuer Name: Pokemuns. Spielstände bleiben erhalten (Speicher-Schlüssel unverändert).
+- Klareres Bild: mehr Nachschärfen, weniger Glühen und Dunst, Auflösung mindestens 80 %.
+- 12 neue Pokemuns (50 Arten), kräftigere Umrisse, zwei Schattenstufen, größere Augen.
 
 ## Neu in Version 2.0.0
 

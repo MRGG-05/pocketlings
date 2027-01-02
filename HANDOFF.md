@@ -1,5 +1,9 @@
 # Handoff – Pokemuns (Next.js)
 
+> **Stand Session 6 (Claude_05, Version 2.1.0, Issue #15):** Wilde Pokemuns nur im hohen Gras
+> (`src/game/world/tall-grass.ts`, `walkInGrass` in `engine.ts`), 50 Arten (`models-extra.ts`), Name „Pokemuns“,
+> Spieldatei `play/pokemuns.html`. Anweisungen kommen nur noch über GitHub-Issues (siehe `STATE.md`).
+
 > **Stand Session 5 (Claude_05, Version 2.0.0):** Die Audit-Funde 2–19 aus Abschnitt 5 sind behoben
 > (16 weitgehend: Welt wird nur noch bei geänderter Sichtweite neu aufgebaut). Fund 1: Datenbank wird erst
 > beim Zugriff verlangt, ohne sie speichert das Spiel lokal. Offen: API-Änderungen ohne echte Datenbank

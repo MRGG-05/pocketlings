@@ -55,20 +55,23 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3B
+**Step:** 3C
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik.
+3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei. Prüfungen folgen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-3C: Spielstände als Datei sichern und laden.
+Prüfungen für 3C ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/core/saves.ts, engine.ts` (3C): Datei-Export/-Import, offline ohne Server.
+- `src/components/ui/save-transfer.tsx, screens.tsx, settings.tsx, hud.tsx` (3C): Bedienung.
+- `tests/saves.test.ts` (3C): 3 neue Tests.
 - `src/game/core/postfx.ts, engine.ts, settings.ts, src/components/ui/settings.tsx` (3B): Kontrast und Schärfe.
 - `src/game/world/view-cull.ts, flora.ts, props.ts, structures.ts, water.ts, environment.ts` (3A): Weniger zeichnen.
 - `src/game/core/engine.ts, settings.ts, world-scene.ts, src/components/ui/settings.tsx` (3A): Performance-Modus, automatische Auflösung.
@@ -110,6 +113,7 @@ Part of the Skill: arena-wa-state
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 00:10 | 3C | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
 | 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
 | 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
 | 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
@@ -162,7 +166,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** Beleg 3B (nur `STATE.md`).
+- **`THIS`:** 3C: Spielstände als Datei sichern und laden, Speichern-Knopf in der Anzeige
+- **`efc03ac`:** Beleg 3B (nur `STATE.md`).
 - **`d2f15c1`:** 3B: Mehr Kontrast und Schärfe, mit Reglern
 - **`7e8582f`:** Beleg 3A (nur `STATE.md`).
 - **`a875b09`:** 3A: Performance: Culling, Spiegelung, Blöcke, Performance-Modus

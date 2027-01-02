@@ -151,7 +151,14 @@ export function mergeSaves(server: SaveSummary[], backups: Backup[]): SaveSummar
   return merged.sort((a, b) => Date.parse(b.updatedAt) - Date.parse(a.updatedAt));
 }
 
+/** The single-file version is opened from disk: there is no server to talk to. */
+export const offline = () => typeof location !== "undefined" && location.protocol === "file:";
+const requireServer = () => {
+  if (offline()) throw new Error("Kein Server (Spieldatei).");
+};
+
 export async function listSaves(): Promise<SaveSummary[]> {
+  requireServer();
   const res = await fetch(`/api/saves?owner=${encodeURIComponent(ownerToken())}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Spielstände konnten nicht geladen werden.");
   const body = (await res.json()) as { saves: SaveSummary[] };
@@ -159,12 +166,14 @@ export async function listSaves(): Promise<SaveSummary[]> {
 }
 
 export async function fetchSave(id: string): Promise<{ slot: number; data: SaveData }> {
+  requireServer();
   const res = await fetch(`/api/saves/${id}?owner=${encodeURIComponent(ownerToken())}`, { cache: "no-store" });
   if (!res.ok) throw new Error("Spielstand nicht gefunden.");
   return (await res.json()) as { slot: number; data: SaveData };
 }
 
 export async function putSave(slot: number, data: SaveData): Promise<void> {
+  requireServer();
   const res = await fetch("/api/saves", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
@@ -175,6 +184,62 @@ export async function putSave(slot: number, data: SaveData): Promise<void> {
 }
 
 export async function removeSave(id: string): Promise<void> {
+  requireServer();
   const res = await fetch(`/api/saves/${id}?owner=${encodeURIComponent(ownerToken())}`, { method: "DELETE" });
   if (!res.ok) throw new Error("Löschen fehlgeschlagen.");
+}
+
+// --- Transfer as a file -----------------------------------------------------
+
+export interface SlotSave {
+  slot: number;
+  savedAt: string;
+  data: SaveData;
+}
+
+export interface ImportStep {
+  incoming: SlotSave;
+  current: SlotSave | null;
+  action: "add" | "replace" | "skip";
+}
+
+export function buildSaveFile(slots: SlotSave[]): string {
+  return JSON.stringify({ app: "pocketlings", format: 1, exportedAt: new Date().toISOString(), slots });
+}
+
+/** The valid slots of an exported file, or null if it is not a Pocketlings save file. */
+export function parseSaveFile(text: string): SlotSave[] | null {
+  try {
+    const value = JSON.parse(text) as { app?: unknown; format?: unknown; slots?: unknown };
+    if (value?.app !== "pocketlings" || value.format !== 1 || !Array.isArray(value.slots)) return null;
+    const out: SlotSave[] = [];
+    for (const entry of value.slots) {
+      const b = parseBackup(JSON.stringify(entry));
+      if (b && !out.some((o) => o.slot === b.slot)) out.push({ slot: b.slot, savedAt: b.savedAt, data: b.data });
+    }
+    return out.length ? out.sort((a, b) => a.slot - b.slot) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Newer wins: an older file never replaces newer progress. */
+export function planImport(incoming: SlotSave[], current: SlotSave[]): ImportStep[] {
+  return incoming.map((entry) => {
+    const existing = current.find((c) => c.slot === entry.slot) ?? null;
+    const action = !existing ? "add" : Date.parse(existing.savedAt) >= Date.parse(entry.savedAt) ? "skip" : "replace";
+    return { incoming: entry, current: existing, action };
+  });
+}
+
+/** Writes the planned slots; a replaced state is kept aside, so nothing is lost. */
+export function applyImport(steps: ImportStep[]): number {
+  let written = 0;
+  for (const { incoming, current, action } of steps) {
+    if (action === "skip") continue;
+    if (current) localStorage.setItem(`${BACKUP_KEY}.replaced.${incoming.slot}`, JSON.stringify(current));
+    localStorage.setItem(slotKey(incoming.slot), JSON.stringify({ ...incoming, synced: false } satisfies Backup));
+    written++;
+  }
+  return written;
 }

@@ -23,11 +23,18 @@ import { renderWorldMap } from "./map";
 import { Portraits } from "./portraits";
 import { PostFx } from "./postfx";
 import {
+  type ImportStep,
+  type SlotSave,
+  applyImport,
+  buildSaveFile,
   fetchSave,
   listSaves,
   localWins,
   markSynced,
   mergeSaves,
+  offline,
+  parseSaveFile,
+  planImport,
   putSave,
   readBackup,
   readBackups,
@@ -1010,12 +1017,64 @@ export class Engine {
     return s;
   }
 
+  /** Every slot with its full data, from this device or the server. */
+  private async collectSlots(): Promise<SlotSave[]> {
+    const backups = readBackups().backups;
+    const out: SlotSave[] = [];
+    for (const { slot } of store.get().saves) {
+      const local = backups.find((b) => b.slot === slot);
+      const server = this.serverSaves.find((e) => e.slot === slot);
+      if (server && !(local && localWins(server, local))) {
+        try {
+          out.push({ slot, savedAt: server.updatedAt, data: (await fetchSave(server.id)).data });
+          continue;
+        } catch {
+          // Server gone meanwhile: fall back to the copy on this device.
+        }
+      }
+      if (local) out.push({ slot, savedAt: local.savedAt, data: local.data });
+    }
+    return out;
+  }
+
+  async exportSaveFile(): Promise<string | null> {
+    await this.saveGame(false);
+    await this.refreshSaves();
+    const slots = await this.collectSlots();
+    return slots.length ? buildSaveFile(slots) : null;
+  }
+
+  async previewImport(text: string): Promise<ImportStep[] | null> {
+    const incoming = parseSaveFile(text);
+    return incoming && planImport(incoming, await this.collectSlots());
+  }
+
+  async confirmImport(steps: ImportStep[]): Promise<number> {
+    try {
+      const count = applyImport(steps);
+      await this.refreshSaves();
+      return count;
+    } catch {
+      toast("Der Browser lässt kein Speichern zu.", "warn");
+      return 0;
+    }
+  }
+
   async saveGame(manual: boolean) {
     if (!this.save || this.mode === "title") return;
     this.autosaveTimer = 0;
     const data = this.serialize();
     const slot = this.slot;
     const savedAt = writeBackup(slot, data);
+    const time = () => new Date().toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" });
+    if (offline() && savedAt) {
+      store.set({ saveStatus: `Auf diesem Gerät gespeichert um ${time()}` });
+      if (manual) {
+        toast("💾 Spielstand gespeichert!", "good");
+        this.audio.play("confirm");
+      }
+      return;
+    }
     store.set({ saveStatus: "Speichere …" });
     try {
       await putSave(slot, data);

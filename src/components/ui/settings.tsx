@@ -5,6 +5,7 @@ import { useUI } from "@/game/core/store";
 import { applyPreset, type GameSettings, type GraphicsSettings, type PresetId } from "@/game/core/settings";
 import type { Season, WeatherId } from "@/game/types";
 import { useEngine } from "./common";
+import { SaveTransfer } from "./save-transfer";
 import { SEASON_ICON, SEASON_LABEL, WEATHER_ICON, WEATHER_LABEL } from "./hud";
 
 const RELOAD_KEYS: (keyof GraphicsSettings)[] = ["textureQuality", "shadows", "planarReflections", "particles", "forceWebGL"];
@@ -212,6 +213,7 @@ export function GameSettingsPanel() {
               <button type="button" className="btn" onClick={() => void engine?.toTitle()}>
                 🏠 Zum Titelbildschirm
               </button>
+              <SaveTransfer canImport={false} />
             </div>
           </>
         )}

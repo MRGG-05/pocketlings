@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useUI } from "@/game/core/store";
 import type { Appearance, SaveSummary } from "@/game/types";
 import { formatTime, Modal, useEngine } from "./common";
+import { SaveTransfer } from "./save-transfer";
 
 const TIPS = [
   "Manche Pocketlings zeigen sich nur nachts …",
@@ -80,11 +81,9 @@ export function TitleScreen() {
           <button type="button" className={`btn btn-big ${latest ? "" : "btn-primary"}`} onClick={() => engine?.openOverlay("newgame")}>
             ✨ Neues Abenteuer
           </button>
-          {saves.length > 0 && (
-            <button type="button" className="btn" onClick={() => engine?.openOverlay("load")}>
-              📂 Spielstände
-            </button>
-          )}
+          <button type="button" className="btn" onClick={() => engine?.openOverlay("load")}>
+            📂 Spielstände
+          </button>
           <button type="button" className="btn" onClick={() => engine?.openOverlay("settings")}>
             ⚙️ Grafik & Ton
           </button>
@@ -207,6 +206,9 @@ export function LoadOverlay() {
           </li>
         ))}
       </ul>
+      <div className="mt-3">
+        <SaveTransfer canImport />
+      </div>
     </Modal>
   );
 }

@@ -2,7 +2,7 @@
 // Run with: npm test
 import assert from "node:assert/strict";
 import { beforeEach, test } from "node:test";
-import { mergeSaves, readBackup, readBackups, removeBackup, writeBackup, markSynced } from "@/game/core/saves";
+import { applyImport, buildSaveFile, markSynced, mergeSaves, parseSaveFile, planImport, readBackup, readBackups, removeBackup, writeBackup } from "@/game/core/saves";
 import { MOVES } from "@/game/data/moves";
 import { SPECIES } from "@/game/data/species";
 import type { SaveData, SaveSummary } from "@/game/types";
@@ -105,4 +105,31 @@ test("stricter validation accepts every move a species can learn", () => {
     for (const [, id] of species.learnset) assert.ok(Object.hasOwn(MOVES, id), `${species.id}: ${id}`);
   }
   assert.ok(parseSaveData(save("Start", { team: [] })));
+});
+
+test("save file: export and import round trip; newer progress is never overwritten", () => {
+  const at = (d: string) => `2027-01-0${d}T10:00:00.000Z`;
+  const file = buildSaveFile([{ slot: 1, savedAt: at("2"), data: save("Neu") }, { slot: 3, savedAt: at("2"), data: save("Drei") }]);
+  const incoming = parseSaveFile(file)!;
+  assert.deepEqual(incoming.map((s) => [s.slot, s.data.playerName]), [[1, "Neu"], [3, "Drei"]]);
+
+  const plan = planImport(incoming, [{ slot: 1, savedAt: at("3"), data: save("Aktuell") }, { slot: 3, savedAt: at("1"), data: save("Alt") }]);
+  assert.deepEqual(plan.map((p) => p.action), ["skip", "replace"]);
+  assert.equal(applyImport(plan), 1);
+  assert.equal(readBackup(1), null);
+  assert.equal(readBackup(3)?.data.playerName, "Drei");
+  assert.match(store.get("pocketlings.backup.v1.replaced.3")!, /"Alt"/);
+});
+
+test("save file: foreign or broken files are rejected", () => {
+  assert.equal(parseSaveFile("kein json"), null);
+  assert.equal(parseSaveFile(JSON.stringify({ app: "anderes", format: 1, slots: [] })), null);
+  assert.equal(parseSaveFile(JSON.stringify({ app: "pocketlings", format: 1, slots: [{ slot: 1, savedAt: "x", data: { version: 1 } }] })), null);
+  assert.equal(parseSaveFile("null"), null);
+});
+
+test("a save from before the update (single shared key) still loads", () => {
+  store.set("pocketlings.backup.v1", JSON.stringify({ slot: 2, savedAt: "2026-12-31T08:00:00.000Z", data: save("Früher") }));
+  assert.equal(readBackups().backups[0]?.data.playerName, "Früher");
+  assert.equal(readBackup(2)?.slot, 2);
 });

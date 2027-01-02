@@ -156,6 +156,9 @@ export function Hud() {
         <Minimap />
         <div className="flex gap-2">
           <span className="hud-card !py-1 text-xs font-black text-indigo-950">💰 {money.toLocaleString("de-DE")} ¥</span>
+          <button type="button" className="btn btn-small pointer-events-auto" aria-label="Spiel speichern" title="Spiel speichern" onClick={() => void engine?.saveGame(true)}>
+            💾
+          </button>
           <button type="button" className="btn btn-small pointer-events-auto" onClick={() => engine?.openMenu("team")}>
             ☰ Menü
           </button>

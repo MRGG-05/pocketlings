@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `d212adc`
+**Last Successful Commit:** `1e163af`
 
 **Remote:** `origin`
 
@@ -61,11 +61,11 @@ Part of the Skill: arena-wa-state
 
 5. [x] *Part 5: Kommunikation über GitHub-Issues*
    - [x] *5A: Regel übernehmen, Arbeitsstand wiederherstellen, Issues prüfen*
-6. [ ] *Part 6: Issue #16*
+6. [x] *Part 6: Issue #16*
    - [x] *6A: Auftrag aufnehmen, Plan in #16 posten, #18 schließen*
    - [x] *6B: Skills von mattpocock/skills installieren*
    - [x] *6C: Karten-Ansicht im Kachel-Stil neu zeichnen, mit Zoom*
-   - [ ] *6D: Version 2.2.0, Spieldatei, Doku, Bericht*
+   - [x] *6D: Version 2.2.0, Spieldatei, Doku, Bericht*
 
 ## DETAILS
 
@@ -73,13 +73,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 6D
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FINAL_REVIEW`
 
-Version 2.2.0 mit Neuigkeiten, Doku, Screenshots und Spieldatei. Offen: Prüfungen auf dem gepushten Stand, Bericht in Issues.
+Issue #16 erledigt, Bericht in #19. #16 und #19 offen zur Abnahme durch den Nutzer.
 
 ### NEXT STEP
 
-Frischer Klon: alle Prüfungen und `cmp` der Spieldatei, dann Bericht.
+GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`), v. a. Antworten zu #19 und #16. Nächster Auftrag wird Teil 7.
 
 ### LAST CHANGES
 
@@ -139,6 +139,7 @@ Frischer Klon: alle Prüfungen und `cmp` der Spieldatei, dann Bericht.
 
 #### COMPLETED STEPS
 
+- 6D: Frischer Klon: 16/16 Tests, Typprüfung, Lint, Build; Spieldatei byte-gleich; per file:// Neuigkeiten und Karte ohne Fehler. (`1e163af`)
 - 6C: Frischer Klon: 16/16 Tests, Typprüfung, Lint ohne Meldungen, Build grün. Browser: Karte in Menü, Minimap, Handy-Breite; Ziehen ohne Schnellreise, Klick reist. (`d212adc`)
 - 6B: 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). (`b474818`)
 - 6A: Plan als Kommentar in #16, #18 beantwortet und geschlossen. (`f7756e1`)
@@ -170,7 +171,8 @@ Frischer Klon: alle Prüfungen und `cmp` der Spieldatei, dann Bericht.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 05:46 | 6D | `THIS` | Frischer Klon: `npm test`, typecheck, lint, build, `cmp dist/index.html play/pokemuns.html`; Spieldatei per `file://` | PENDING | Nach dem Push ausführen. |
+| 2027-01-02 05:50 | 6D | `1e163af` | GitHub API: Bericht #19 (`VON: AGENT 05`, `AN: USER`), Kommentare in #3 und #16 | PASS | Screenshot-Link liefert HTTP 200. |
+| 2027-01-02 05:48 | 6D | `1e163af` | Frischer Klon: `npm test`, typecheck, lint, build, `cmp dist/index.html play/pokemuns.html`; Spieldatei per `file://` | PASS | Frischer Klon: 16/16 Tests, Typprüfung, Lint, Build; Spieldatei byte-gleich; per file:// Neuigkeiten und Karte ohne Fehler. |
 | 2027-01-02 05:42 | 6C | `d212adc` | Frischer Klon: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` | PASS | Frischer Klon: 16/16 Tests, Typprüfung, Lint ohne Meldungen, Build grün. Browser: Karte in Menü, Minimap, Handy-Breite; Ziehen ohne Schnellreise, Klick reist. |
 | 2027-01-02 05:18 | 6B | `b474818` | Frischer Klon: 27 Skill-Ordner gleich `mattpocock/skills@558baad`, keine Riskobefehle | PASS | 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). |
 | 2027-01-02 05:20 | 6A | `f7756e1` | GitHub API: Auftrag #16 geprüft (Autor `MRGG-05`, Labels, Kommentar), Plan gepostet, #18 geschlossen | PASS | HTTP 201 für beide Kommentare. |
@@ -228,6 +230,9 @@ Frischer Klon: alle Prüfungen und `cmp` der Spieldatei, dann Bericht.
 
 ## PROBLEMS/LIMITS
 
+- Neue Karte nur im unsichtbaren Browser getestet (Desktop und 390 px), nicht auf echtem Handy; Zwei-Finger-Zoom ungetestet.
+- `setup-matt-pocock-skills` nicht ausgeführt (braucht Antworten des Nutzers); Triage-Labels nicht angelegt.
+- „Karte“ wurde als Karten-Ansicht ausgelegt, „Map“ als 3D-Welt (in #16 angekündigt, unwidersprochen).
 - Hohes Gras, neue Figuren und Grafik nur mit Software-Grafik geprüft; FPS auf echter Hardware und Handys ungemessen.
 - Die zwei Legenden (Glutschrein, Sturmdrache) bleiben sichtbar wie in den Originalspielen (Rückfrage in #17).
 - Das Repo ist öffentlich: keine Token, Passwörter oder privaten Inhalte in Issues oder Commits.
@@ -246,7 +251,8 @@ Frischer Klon: alle Prüfungen und `cmp` der Spieldatei, dann Bericht.
 
 ## COMMITS
 
-- **`THIS`:** 6D: Version 2.2.0, Spieldatei, Doku (Issue #16)
+- **`THIS`:** Beleg 6D (nur `STATE.md`).
+- **`1e163af`:** 6D: Version 2.2.0, Spieldatei, Doku (Issue #16)
 - **`39a561a`:** Beleg 6C (nur `STATE.md`).
 - **`d212adc`:** 6C: Karten-Ansicht im Kachel-Stil mit Zoom (Issue #16)
 - **`9211860`:** Beleg 6B (nur `STATE.md`).

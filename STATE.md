@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `05769ef`
+**Last Successful Commit:** `eeb9c99`
 
 **Remote:** `origin`
 
@@ -51,13 +51,13 @@ Part of the Skill: arena-wa-state
    - [x] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
    - [x] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
-4. [ ] *Part 4: Issue #15*
+4. [x] *Part 4: Issue #15*
    - [x] *4A: Auftrag aufnehmen, Plan in #15 posten*
    - [x] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
    - [x] *4C: Spiel in „Pokemuns“ umbenennen*
    - [x] *4D: Klarere Grafik*
-   - [ ] *4E: 12 neue Pokemuns und Stil näher am Original*
-   - [ ] *4F: Spieldatei, Neuigkeiten, Doku, Bericht in #15*
+   - [x] *4E: 12 neue Pokemuns und Stil näher am Original*
+   - [x] *4F: Spieldatei, Neuigkeiten, Doku, Bericht in #15*
 
 ## DETAILS
 
@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4F
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FINAL_REVIEW`
 
 Issue #15 umgesetzt.
 
 ### NEXT STEP
 
-Prüfungen für 4F ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `play/pokemuns.html` gleich frischem Build, Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras.
+GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächsten Auftrag als neuen Teil 5 aufnehmen.
 
 ### LAST CHANGES
 
@@ -122,6 +122,7 @@ Prüfungen für 4F ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 #### COMPLETED STEPS
 
+- 4F: Spieldatei, Neuigkeiten und Doku fertig; Doppelklick-Datei startet mit Kampf aus dem Gras. (`eeb9c99`)
 - 4D: Schärferes Bild, gemessen mit gleicher Ansicht vorher/nachher. (`05769ef`)
 - 4C: Titel und Texte heißen Pokemuns; alte Spielstände laden weiter (Schlüssel und Format unverändert). (`d607ca3`)
 - 4B: Gras in allen 11 Landschaften (277 Flächen), Kampf beim Laufen im Gras, keine sichtbaren Wildwesen. (`b7ff9ab`)
@@ -148,7 +149,8 @@ Prüfungen für 4F ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 03:43 | 4F | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `play/pokemuns.html` gleich frischem Build, Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras | PENDING | Nach Push ausführen. |
+| 2027-01-02 03:46 | 4E | `643d49c` | Wiederholung Browser-Probe (Build von 643d49c), zusammen mit den übrigen Prüfungen vom ersten Lauf | PASS | Gras in 11 Landschaften, Kampf beim Laufen, keine Fehler; erster Lauf nur durch Zeitabbruch rot. |
+| 2027-01-02 03:46 | 4F | `eeb9c99` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, `play/pokemuns.html` gleich frischem Build, Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras | PASS | npm run typecheck: ohne Fehler; npm test: pass 14, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; play/pokemuns.html` gleich frischem Build: ohne Fehler; Doppelklick-Datei: Titel, Neuigkeiten, Kampf im Gras: ohne Fehler |
 | 2027-01-02 03:31 | 4E | `643d49c` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 14, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: alle 50 Porträts ohne Fehler: ohne Fehler |
 | 2027-01-02 03:07 | 4D | `05769ef` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: Kantenschärfe gleicher Ansicht vorher/nachher: Kantenschärfe vorher 6560, nachher 7091 (8 %) |
 | 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
@@ -215,7 +217,8 @@ Prüfungen für 4F ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 ## COMMITS
 
-- **`THIS`:** 4F: Spieldatei pokemuns.html, Neuigkeiten 2.1.0, Doku
+- **`THIS`:** Beleg 4F (nur `STATE.md`).
+- **`eeb9c99`:** 4F: Spieldatei pokemuns.html, Neuigkeiten 2.1.0, Doku
 - **`7764b8c`:** 4E fehlgeschlagen (nur `STATE.md`).
 - **`643d49c`:** 4E: 12 neue Pokemuns und Stil naeher am Original
 - **`6762125`:** Beleg 4D (nur `STATE.md`).

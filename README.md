@@ -70,3 +70,11 @@ Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` ant
 - [`STATE.md`](STATE.md) – Fortschrittsstand im Format der Skill `skills/arena-wa-state`
 - [`AGENTS.md`](AGENTS.md) – Hinweise für Next.js-Agenten (wird von `next dev` gepflegt)
 - Aufträge und Fragen laufen über [GitHub-Issues](https://github.com/MRGG-05/pocketlings/issues)
+
+## Neu in Version 2.0.0
+
+- **Mehr FPS:** Gezeichnet wird nur, was im Blickfeld liegt; Wasserspiegelung nur in Meeresnähe. Unter *Grafik*: Performance-Modus und automatische Auflösung.
+- **Schärfe und Kontrast:** zwei Regler unter *Grafik*.
+- **Spielstände:** 💾-Knopf in der Anzeige; unter *Spielstände* als Datei sichern und wieder laden.
+- **Neu-im-Spiel-Fenster:** erscheint einmal pro Version (`GAME_VERSION` in `src/game/data/news.ts` erhöhen).
+- **Prüfen:** `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`; Spieldatei: `npm run build:play`.

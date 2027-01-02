@@ -55,20 +55,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3E
+**Step:** 3F
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg.
+3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt. Prüfungen folgen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-3F: Spieldatei bauen, Doku, Antworten in die Issues.
+Prüfungen für 3F ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `play/pocketlings.html` (3F): Spielbare Einzeldatei, Version 2.0.0.
+- `README.md, HANDOFF.md` (3F): Neuerungen und Stand.
 - `src/game/data/news.ts, news-images.ts, src/components/ui/whats-new.tsx, screens.tsx` (3E): Neuigkeiten und Ladebild.
 - `src/**` (3D): siehe Commit.
 - `tests/battle.test.ts, package.json` (3D): 2 Kampf-Tests, `npm test` nimmt alle Testdateien.
@@ -119,6 +121,7 @@ Part of the Skill: arena-wa-state
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 00:35 | 3F | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
 | 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
 | 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
 | 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
@@ -175,7 +178,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** Beleg 3E (nur `STATE.md`).
+- **`THIS`:** 3F: Spieldatei 2.0.0 und Doku
+- **`2341e1e`:** Beleg 3E (nur `STATE.md`).
 - **`028c218`:** 3E: Neu-im-Spiel-Fenster mit Bildern, Ladebild
 - **`ead95fa`:** Beleg 3D (nur `STATE.md`).
 - **`221adfa`:** 3D: Fehlersuche: Audit-Funde 5-10 und 12-18 behoben, Lint grün

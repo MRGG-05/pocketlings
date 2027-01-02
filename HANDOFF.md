@@ -1,5 +1,11 @@
 # Handoff – Pocketlings (Next.js)
 
+> **Stand Session 5 (Claude_05, Version 2.0.0):** Die Audit-Funde 2–19 aus Abschnitt 5 sind behoben
+> (16 weitgehend: Welt wird nur noch bei geänderter Sichtweite neu aufgebaut). Fund 1: Datenbank wird erst
+> beim Zugriff verlangt, ohne sie speichert das Spiel lokal. Offen: API-Änderungen ohne echte Datenbank
+> geprüft; im Performance-Modus haben Bäume keine Ersatz-Schatten; echte Handys/FPS ungetestet.
+> Aktueller Fortschritt: `STATE.md`. Aufträge und Antworten: GitHub-Issues.
+
 Stand: 31.12.2026. Dieses Dokument übergibt das Projekt an den nächsten Agenten.
 Es wurde **kein** Fehler aus dem Audit repariert – der Code ist der Stand, der geprüft wurde.
 

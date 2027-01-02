@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4E
 
-**Status:** `PENDING_CHECKS`
+**Status:** `FAILED`
 
 50 Arten; Stil näher am Original; hohes Gras klarer erkennbar.
 
 ### NEXT STEP
 
-Prüfungen für 4E ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen.
+Fehler in 4E beheben und erneut prüfen.
 
 ### LAST CHANGES
 
@@ -145,7 +145,7 @@ Prüfungen für 4E ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 03:20 | 4E | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PENDING | Nach Push ausführen. |
+| 2027-01-02 03:31 | 4E | `643d49c` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 14, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: alle 50 Porträts ohne Fehler: ohne Fehler |
 | 2027-01-02 03:07 | 4D | `05769ef` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: Kantenschärfe gleicher Ansicht vorher/nachher: Kantenschärfe vorher 6560, nachher 7091 (8 %) |
 | 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
 | 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
@@ -208,7 +208,8 @@ Prüfungen für 4E ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 ## COMMITS
 
-- **`THIS`:** 4E: 12 neue Pokemuns und Stil naeher am Original
+- **`THIS`:** 4E fehlgeschlagen (nur `STATE.md`).
+- **`643d49c`:** 4E: 12 neue Pokemuns und Stil naeher am Original
 - **`6762125`:** Beleg 4D (nur `STATE.md`).
 - **`05769ef`:** 4D: Klarere Grafik
 - **`756ca87`:** Beleg 4C (nur `STATE.md`).

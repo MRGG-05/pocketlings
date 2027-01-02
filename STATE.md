@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `d2f15c1`
+**Last Successful Commit:** `78349e3`
 
 **Remote:** `origin`
 
@@ -46,7 +46,7 @@ Part of the Skill: arena-wa-state
 3. [ ] *Part 3: Issues #11 und #13*
    - [x] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
    - [x] *3B: Mehr Kontrast und Schärfe*
-   - [ ] *3C: Spielstände als Datei sichern/laden, update-fest*
+   - [x] *3C: Spielstände als Datei sichern/laden, update-fest*
    - [ ] *3D: Fehler suchen und beheben*
    - [ ] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
    - [ ] *3F: Spieldatei, Doku, Antworten in #11/#13*
@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3C
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei. Prüfungen folgen auf dem gepushten Stand.
+3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei.
 
 ### NEXT STEP
 
-Prüfungen für 3C ausführen.
+3D: Fehler suchen und beheben (HANDOFF.md Funde 5–19).
 
 ### LAST CHANGES
 
@@ -95,6 +95,7 @@ Prüfungen für 3C ausführen.
 
 #### COMPLETED STEPS
 
+- 3C: 3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei. (`78349e3`)
 - 3B: 3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik. (`d2f15c1`)
 - 3A: 3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung. (`a875b09`)
 - 2H: Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3. (`b0935e2`)
@@ -113,7 +114,7 @@ Prüfungen für 3C ausführen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 00:10 | 3C | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
+| 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
 | 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
 | 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
 | 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
@@ -166,7 +167,8 @@ Prüfungen für 3C ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3C: Spielstände als Datei sichern und laden, Speichern-Knopf in der Anzeige
+- **`THIS`:** Beleg 3C (nur `STATE.md`).
+- **`78349e3`:** 3C: Spielstände als Datei sichern und laden, Speichern-Knopf in der Anzeige
 - **`efc03ac`:** Beleg 3B (nur `STATE.md`).
 - **`d2f15c1`:** 3B: Mehr Kontrast und Schärfe, mit Reglern
 - **`7e8582f`:** Beleg 3A (nur `STATE.md`).

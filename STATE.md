@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `1658172`
+**Last Successful Commit:** `b7ff9ab`
 
 **Remote:** `origin`
 
@@ -53,7 +53,7 @@ Part of the Skill: arena-wa-state
 
 4. [ ] *Part 4: Issue #15*
    - [x] *4A: Auftrag aufnehmen, Plan in #15 posten*
-   - [ ] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
+   - [x] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
    - [ ] *4C: Spiel in „Pokemuns“ umbenennen*
    - [ ] *4D: Klarere Grafik*
    - [ ] *4E: 12 neue Pokemuns und Stil näher am Original*
@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Erster Probelauf scheiterte am Prüfskript (offener Dialog), Spielcode unverändert.
 
 ### NEXT STEP
 
-Prüfungen für 4B ausführen: `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen.
+4C: Spiel in „Pokemuns“ umbenennen.
 
 ### LAST CHANGES
 
@@ -111,6 +111,7 @@ Prüfungen für 4B ausführen: `npm run typecheck`, Browser-Probe: Gras je Lands
 
 #### COMPLETED STEPS
 
+- 4B: Gras in allen 11 Landschaften (277 Flächen), Kampf beim Laufen im Gras, keine sichtbaren Wildwesen. (`b7ff9ab`)
 - 4A: Plan als Kommentar in Issue #15. (`1658172`)
 - 3F: 3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt. (`d7f9a1a`)
 - 3E: 3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg. (`028c218`)
@@ -134,7 +135,7 @@ Prüfungen für 4B ausführen: `npm run typecheck`, Browser-Probe: Gras je Lands
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 02:55 | 4B | `THIS` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PENDING | Nach Push ausführen. |
+| 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:54 | 4B | `505da51` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:45 | 4A | `1658172` | GitHub API: Plan-Kommentar in #15 | PASS | GitHub API: Plan-Kommentar in #15: ohne Fehler |
 | 2027-01-02 00:35 | 3F | `d7f9a1a` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Spieldatei per file://: neues Spiel, Starter, Speichern, Neuladen, Weiterspielen ohne Konsolenfehler. |
@@ -194,7 +195,8 @@ Prüfungen für 4B ausführen: `npm run typecheck`, Browser-Probe: Gras je Lands
 
 ## COMMITS
 
-- **`THIS`:** 4B: Browser-Probe wiederholen (nur STATE.md)
+- **`THIS`:** Beleg 4B (nur `STATE.md`).
+- **`b7ff9ab`:** 4B: Browser-Probe wiederholen (nur STATE.md)
 - **`644761f`:** 4B fehlgeschlagen (nur `STATE.md`).
 - **`505da51`:** 4B: Wilde Pokemuns verstecken sich im hohen Gras
 - **`d799983`:** Beleg 4A (nur `STATE.md`).

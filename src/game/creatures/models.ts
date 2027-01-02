@@ -1,3 +1,4 @@
+import { MORE_BUILDERS } from "./models-extra";
 import { NEW_BUILDERS } from "./models-new";
 import { Rig, type Model, type V3 } from "./rig";
 
@@ -826,6 +827,11 @@ const BUILDERS: Record<string, (r: Rig) => void> = {
 
 /** Per species scale so that creatures keep believable sizes next to a 1.6 m trainer. */
 const SCALES: Record<string, number> = {
+  glimmo: 1.05,
+  wollbit: 1.05,
+  bambu: 1.15,
+  krokli: 1.15,
+  kristelli: 1.1,
   flammi: 0.95,
   lohfuchs: 1.35,
   blubbi: 1.05,
@@ -868,6 +874,6 @@ const SCALES: Record<string, number> = {
 
 export function buildCreatureModel(species: string, shiny: boolean): Model {
   const rig = new Rig(SCALES[species] ?? 1, shiny ? 0.42 : 0);
-  (BUILDERS[species] ?? NEW_BUILDERS[species] ?? muemmel)(rig);
+  (BUILDERS[species] ?? NEW_BUILDERS[species] ?? MORE_BUILDERS[species] ?? muemmel)(rig);
   return rig.build();
 }

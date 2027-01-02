@@ -48,7 +48,7 @@ type N = any;
 export type V3 = [number, number, number];
 
 function createMaterials() {
-  const steps = [120, 165, 228, 255];
+  const steps = [146, 150, 236, 255];
   const data = new Uint8Array(steps.length * 4);
   steps.forEach((v, i) => data.set([v, v, v, 255], i * 4));
   const gradient = new DataTexture(data, steps.length, 1, RGBAFormat, UnsignedByteType);
@@ -76,7 +76,7 @@ function createMaterials() {
   const shine = new MeshBasicNodeMaterial();
   shine.colorNode = vec4(vColor, 1);
 
-  const outlineWidth = uniform(0.009);
+  const outlineWidth = uniform(0.0135);
   const outline = new MeshBasicNodeMaterial({ side: BackSide });
   const world: N = (modelWorldMatrix as N).mul(vec4(positionLocal, 1)).xyz;
   const scale: N = clamp(length(cameraPosition.sub(world)).mul(0.085), 0.55, 1.45);
@@ -157,7 +157,7 @@ export class Rig {
       // Baked soft light: brighter on top, darker underneath and near the ground.
       const up = normals.getY(i);
       const ground = Math.min(1, Math.max(0, positions.getY(i) / (0.16 * this.k)));
-      const shade = (1 + Math.max(0, up) * 0.14 - Math.max(0, -up) * 0.26) * (0.82 + 0.18 * ground);
+      const shade = (1 + Math.max(0, up) * 0.06 - Math.max(0, -up) * 0.14) * (0.9 + 0.1 * ground);
       for (let c = 0; c < 3; c++) colors[i * 3 + c] *= shade;
     }
     g.setAttribute("color", new BufferAttribute(colors, 3));
@@ -260,6 +260,7 @@ export class Rig {
 
   /** Big glossy anime eye with highlights, facing along `yaw` (0 = +Z). */
   eye(part: string, c: V3, size: number, yaw = 0, iris?: number) {
+    size *= 1.16; // Bigger eyes, as in the classic games.
     const fx = Math.sin(yaw);
     const fz = Math.cos(yaw);
     const rx = fz;

@@ -254,6 +254,78 @@ const list: Species[] = [
     description: "Ein neugieriger Waschbär. Nachts durchstöbert er die Marktstände.",
     habitat: "Dörfer bei Nacht", height: 0.6, weight: 8.2, color: "#9698a8",
   },
+  {
+    id: "glimmo", dex: 39, name: "Glimmo", types: ["elektro"], base: { hp: 44, atk: 50, def: 46, spd: 68 }, xpYield: 66, catchRate: 170,
+    learnset: [[1,  "rempler"],  [4,  "funkenschlag"],  [9,  "glitzerschrei"],  [14,  "flitzer"],  [19,  "blitzball"],  [30,  "donnerkrone"]],
+    description: "Sein leuchtender Hinterleib blinkt im Takt seiner Laune. Nachts weist es Wanderern den Weg.",
+    habitat: "Blumenwiesen & Flüsterwald (nachts)", height: 0.4, weight: 2, color: "#ffe45c",
+  },
+  {
+    id: "wollbit", dex: 40, name: "Wollbit", types: ["elektro",  "normal"], base: { hp: 60, atk: 44, def: 58, spd: 42 }, xpYield: 64, catchRate: 190,
+    learnset: [[1,  "rempler"],  [4,  "glitzerschrei"],  [8,  "funkenschlag"],  [13,  "panzern"],  [18,  "kopfnuss"],  [24,  "blitzball"]],
+    description: "In seiner weichen Wolle knistert Strom. Streichle es lieber nur mit Gummihandschuhen.",
+    habitat: "Blumenwiesen & Sakurahain", height: 0.6, weight: 12, color: "#ffe9b0",
+  },
+  {
+    id: "pingolino", dex: 41, name: "Pingolino", types: ["eis",  "wasser"], base: { hp: 54, atk: 50, def: 54, spd: 44 }, xpYield: 68, catchRate: 150,
+    learnset: [[1,  "rempler"],  [4,  "frosthauch"],  [9,  "blubberstrahl"],  [15,  "panzern"],  [20,  "eiszapfen"],  [30,  "schneesturm"]],
+    description: "Es rutscht am liebsten auf dem Bauch – im Schnee wie im Sand.",
+    habitat: "Küste & Nebelgipfel", height: 0.5, weight: 9, color: "#5a9cff",
+  },
+  {
+    id: "bambu", dex: 42, name: "Bambu", types: ["pflanze",  "normal"], base: { hp: 66, atk: 58, def: 56, spd: 36 }, xpYield: 70, catchRate: 140,
+    learnset: [[1,  "kratzer"],  [5,  "rankenhieb"],  [10,  "anfeuern"],  [14,  "blattklinge"],  [19,  "kopfnuss"],  [30,  "bluetensturm"]],
+    description: "Ein gemütlicher Bär, der sein Blatt niemals hergibt.",
+    habitat: "Flüsterwald", height: 0.7, weight: 18, color: "#7fcf5a",
+  },
+  {
+    id: "lavling", dex: 43, name: "Lavling", types: ["feuer",  "gestein"], base: { hp: 46, atk: 60, def: 66, spd: 34 }, xpYield: 72, catchRate: 120,
+    learnset: [[1,  "rempler"],  [1,  "glutfunke"],  [10,  "kieselwurf"],  [16,  "panzern"],  [22,  "flammenwirbel"],  [28,  "felssturz"],  [36,  "inferno"]],
+    description: "Durch die Ritzen seiner Steinhaut schimmert flüssige Glut.",
+    habitat: "Glutberg & Rotfels-Canyon", height: 0.5, weight: 24, color: "#ff7a2a",
+  },
+  {
+    id: "tintling", dex: 44, name: "Tintling", types: ["wasser"], base: { hp: 50, atk: 56, def: 48, spd: 56 }, xpYield: 66, catchRate: 160,
+    learnset: [[1,  "rempler"],  [4,  "blubberstrahl"],  [9,  "glitzerschrei"],  [15,  "biss"],  [20,  "wellenschlag"],  [30,  "sturmflut"]],
+    description: "Sechs flinke Arme und zwei große Augen: Nichts am Strand entgeht ihm.",
+    habitat: "Küste, Meer & Spiegelsee", height: 0.5, weight: 5, color: "#e4548e",
+  },
+  {
+    id: "flatti", dex: 45, name: "Flatti", types: ["mystik",  "luft"], base: { hp: 46, atk: 52, def: 42, spd: 72 }, xpYield: 68, catchRate: 150, flying: true,
+    learnset: [[1,  "windstoss"],  [1,  "glitzerschrei"],  [8,  "biss"],  [13,  "geisterlicht"],  [19,  "fluegelhieb"],  [26,  "sternenregen"]],
+    description: "Es flattert erst los, wenn der Mond aufgeht.",
+    habitat: "Wald & Gebirge (nachts)", height: 0.4, weight: 3, color: "#8a66d8",
+  },
+  {
+    id: "kristelli", dex: 46, name: "Kristelli", types: ["gestein",  "mystik"], base: { hp: 58, atk: 46, def: 78, spd: 24 }, xpYield: 74, catchRate: 110,
+    learnset: [[1,  "rempler"],  [1,  "panzern"],  [8,  "kieselwurf"],  [14,  "geisterlicht"],  [21,  "felssturz"],  [30,  "sternenregen"]],
+    description: "In den Kristallen auf seinem Haus bricht sich das Licht zu kleinen Regenbogen.",
+    habitat: "Canyon & Nebelgipfel", height: 0.5, weight: 16, color: "#8a74cc",
+  },
+  {
+    id: "summsi", dex: 47, name: "Summsi", types: ["pflanze",  "luft"], base: { hp: 44, atk: 56, def: 40, spd: 74 }, xpYield: 62, catchRate: 190, flying: true,
+    learnset: [[1,  "rempler"],  [4,  "windstoss"],  [8,  "rankenhieb"],  [13,  "fluegelhieb"],  [18,  "blattklinge"],  [28,  "wirbelsturm"]],
+    description: "Trägt immer eine Blüte bei sich. Wo es summt, ist der Frühling nicht weit.",
+    habitat: "Blumenwiesen", height: 0.4, weight: 2, color: "#ffc414",
+  },
+  {
+    id: "wuehli", dex: 48, name: "Wühli", types: ["gestein"], base: { hp: 52, atk: 64, def: 46, spd: 50 }, xpYield: 64, catchRate: 170,
+    learnset: [[1,  "kratzer"],  [6,  "kieselwurf"],  [11,  "anfeuern"],  [16,  "biss"],  [22,  "felssturz"],  [32,  "bergzorn"]],
+    description: "Gräbt schneller, als du „Hallo“ sagen kannst. Seine Hügel findet man überall.",
+    habitat: "Wiesen, Wüste & Canyon", height: 0.4, weight: 8, color: "#a07a4e",
+  },
+  {
+    id: "lichtel", dex: 49, name: "Lichtel", types: ["mystik",  "feuer"], base: { hp: 48, atk: 62, def: 44, spd: 58 }, xpYield: 78, catchRate: 90,
+    learnset: [[1,  "glutfunke"],  [1,  "glitzerschrei"],  [9,  "geisterlicht"],  [14,  "traumstaub"],  [20,  "flammenwirbel"],  [30,  "sternenregen"]],
+    description: "Ein schüchterner Kerzengeist. Seine Flamme brennt nur, wenn niemand pustet.",
+    habitat: "Azurhafen & Sakurahain (nachts)", height: 0.6, weight: 1, color: "#b39be8",
+  },
+  {
+    id: "krokli", dex: 50, name: "Krokli", types: ["wasser"], base: { hp: 56, atk: 66, def: 54, spd: 40 }, xpYield: 68, catchRate: 150,
+    learnset: [[1,  "kratzer"],  [1,  "blubberstrahl"],  [9,  "biss"],  [15,  "panzern"],  [20,  "wellenschlag"],  [30,  "sturmflut"]],
+    description: "Grinst mit allen Zähnen – meint es aber meistens gut.",
+    habitat: "Klarfluss & Spiegelsee", height: 0.6, weight: 11, color: "#38b058",
+  },
 ];
 
 export const SPECIES: Record<string, Species> = Object.fromEntries(list.map((s) => [s.id, s]));
@@ -270,6 +342,10 @@ export interface SpawnEntry {
 
 export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
   meadow: [
+    { species: "glimmo", weight: 14, min: 5, max: 9, when: "night" },
+    { species: "wollbit", weight: 16, min: 4, max: 9 },
+    { species: "summsi", weight: 14, min: 4, max: 9, when: "day" },
+    { species: "wuehli", weight: 8, min: 5, max: 10 },
     { species: "falterin", weight: 10, min: 4, max: 9, when: "day" },
     { species: "buddl", weight: 9, min: 4, max: 9 },
     { species: "muemmel", weight: 30, min: 2, max: 7 },
@@ -280,17 +356,25 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "irrlumi", weight: 20, min: 6, max: 10, when: "night" },
   ],
   village: [
+    { species: "wollbit", weight: 10, min: 2, max: 5 },
+    { species: "lichtel", weight: 10, min: 3, max: 6, when: "night" },
     { species: "waschi", weight: 14, min: 3, max: 6, when: "night" },
     { species: "muemmel", weight: 30, min: 2, max: 4 },
     { species: "piepo", weight: 25, min: 2, max: 4 },
   ],
   town: [
+    { species: "lichtel", weight: 8, min: 4, max: 7, when: "night" },
+    { species: "pingolino", weight: 6, min: 4, max: 8 },
     { species: "waschi", weight: 10, min: 4, max: 7, when: "night" },
     { species: "seesti", weight: 6, min: 4, max: 8 },
     { species: "piepo", weight: 30, min: 3, max: 6 },
     { species: "krabbix", weight: 8, min: 4, max: 7 },
   ],
   forest: [
+    { species: "bambu", weight: 12, min: 6, max: 11 },
+    { species: "flatti", weight: 14, min: 8, max: 13, when: "night" },
+    { species: "glimmo", weight: 10, min: 6, max: 11, when: "night" },
+    { species: "summsi", weight: 6, min: 6, max: 10, when: "day" },
     { species: "wurzli", weight: 12, min: 6, max: 11 },
     { species: "eulina", weight: 22, min: 8, max: 13, when: "night" },
     { species: "falterin", weight: 7, min: 6, max: 10, when: "day" },
@@ -302,6 +386,8 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "irrlumi", weight: 30, min: 8, max: 13, when: "night" },
   ],
   coast: [
+    { species: "tintling", weight: 14, min: 6, max: 12 },
+    { species: "pingolino", weight: 10, min: 6, max: 12 },
     { species: "schildi", weight: 14, min: 6, max: 12 },
     { species: "seesti", weight: 14, min: 5, max: 11 },
     { species: "krabbix", weight: 30, min: 4, max: 10 },
@@ -310,10 +396,13 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "quallina", weight: 20, min: 8, max: 14, when: "rain" },
   ],
   sea: [
+    { species: "tintling", weight: 14, min: 8, max: 14 },
     { species: "quallina", weight: 30, min: 8, max: 14 },
     { species: "seesti", weight: 8, min: 8, max: 13 },
   ],
   lake: [
+    { species: "krokli", weight: 10, min: 6, max: 11 },
+    { species: "tintling", weight: 8, min: 6, max: 11 },
     { species: "quakki", weight: 20, min: 4, max: 9 },
     { species: "schildi", weight: 7, min: 6, max: 11 },
     { species: "quakki", weight: 14, min: 6, max: 11, when: "rain" },
@@ -323,18 +412,23 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "blubbi", weight: 15, min: 7, max: 11, when: "rain" },
   ],
   river: [
+    { species: "krokli", weight: 12, min: 5, max: 10 },
     { species: "quakki", weight: 16, min: 4, max: 9 },
     { species: "ottilo", weight: 30, min: 5, max: 10 },
     { species: "blubbi", weight: 6, min: 5, max: 9 },
     { species: "piepo", weight: 10, min: 4, max: 8 },
   ],
   desert: [
+    { species: "wuehli", weight: 12, min: 11, max: 16 },
     { species: "skorpi", weight: 14, min: 11, max: 17 },
     { species: "sandino", weight: 30, min: 10, max: 17 },
     { species: "kaktini", weight: 30, min: 10, max: 17 },
     { species: "irrlumi", weight: 10, min: 12, max: 16, when: "night" },
   ],
   canyon: [
+    { species: "kristelli", weight: 10, min: 12, max: 18 },
+    { species: "lavling", weight: 8, min: 14, max: 19 },
+    { species: "wuehli", weight: 8, min: 11, max: 17 },
     { species: "skorpi", weight: 9, min: 12, max: 18 },
     { species: "buddl", weight: 10, min: 11, max: 17 },
     { species: "sandino", weight: 25, min: 12, max: 19 },
@@ -342,6 +436,9 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "schwingo", weight: 12, min: 15, max: 20, when: "day" },
   ],
   mountain: [
+    { species: "pingolino", weight: 12, min: 13, max: 19 },
+    { species: "kristelli", weight: 12, min: 13, max: 20 },
+    { species: "flatti", weight: 10, min: 14, max: 20, when: "night" },
     { species: "frostino", weight: 20, min: 13, max: 19 },
     { species: "kiesel", weight: 25, min: 13, max: 19 },
     { species: "flocki", weight: 25, min: 13, max: 20 },
@@ -349,6 +446,8 @@ export const SPAWNS: Record<BiomeId, SpawnEntry[]> = {
     { species: "bergolem", weight: 4, min: 20, max: 24 },
   ],
   volcano: [
+    { species: "lavling", weight: 20, min: 18, max: 26 },
+    { species: "lichtel", weight: 8, min: 18, max: 24, when: "night" },
     { species: "dracli", weight: 6, min: 20, max: 26 },
     { species: "magmolch", weight: 30, min: 18, max: 26 },
     { species: "kiesel", weight: 15, min: 16, max: 19 },

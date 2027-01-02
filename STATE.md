@@ -63,20 +63,25 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 4D
+**Step:** 4E
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Klarheit erhöht, alte gespeicherte Einstellungen einmalig mitgeschärft.
+50 Arten; Stil näher am Original; hohes Gras klarer erkennbar.
 
 ### NEXT STEP
 
-4E: 12 neue Pokemuns und Stil näher am Original.
+Prüfungen für 4E ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/creatures/models-extra.ts` (4E): Neu: 12 Modelle.
+- `src/game/creatures/rig.ts, models.ts` (4E): kräftigere Umrisse, zwei Schattenstufen, größere Augen.
+- `src/game/data/species.ts` (4E): Arten 39–50 mit Fundorten.
+- `tests/species.test.ts` (4E): 2 Tests für Arten und Fundorte.
+- `src/game/world/tall-grass.ts` (4B, Nachbesserung): hohes Gras dunkler, dichter, höher.
 - `src/game/core/settings.ts, engine.ts, postfx.ts, src/game/world/environment.ts` (4D): mehr Schärfe, weniger Glühen und Dunst, Auflösung mindestens 80 %, keine Tiefenunschärfe.
 - `src/components/ui/overlays.tsx` (4D): „Pokemun-Laden“ (Rest aus 4C).
 - `src/**, preview/index.html, README.md, HANDOFF.md` (4C): Name „Pokemuns“, „Pokemundex“; Speicher-Schlüssel unverändert.
@@ -140,6 +145,7 @@ Klarheit erhöht, alte gespeicherte Einstellungen einmalig mitgeschärft.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 03:20 | 4E | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: alle 50 Porträts ohne Fehler, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PENDING | Nach Push ausführen. |
 | 2027-01-02 03:07 | 4D | `05769ef` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser: Kantenschärfe gleicher Ansicht vorher/nachher | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser: Kantenschärfe gleicher Ansicht vorher/nachher: Kantenschärfe vorher 6560, nachher 7091 (8 %) |
 | 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
 | 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
@@ -202,7 +208,8 @@ Klarheit erhöht, alte gespeicherte Einstellungen einmalig mitgeschärft.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 4D (nur `STATE.md`).
+- **`THIS`:** 4E: 12 neue Pokemuns und Stil naeher am Original
+- **`6762125`:** Beleg 4D (nur `STATE.md`).
 - **`05769ef`:** 4D: Klarere Grafik
 - **`756ca87`:** Beleg 4C (nur `STATE.md`).
 - **`d607ca3`:** 4C: Spiel heisst jetzt Pokemuns

@@ -46,22 +46,22 @@ const PER_BIOME: Partial<Record<BiomeId, number>> = {
 
 /** Blade tip colour per landscape (linear RGB). */
 const TINT: Record<BiomeId, [number, number, number]> = {
-  meadow: [0.27, 0.66, 0.05],
-  village: [0.3, 0.7, 0.07],
-  town: [0.3, 0.68, 0.08],
-  forest: [0.1, 0.44, 0.07],
-  coast: [0.46, 0.66, 0.1],
-  sea: [0.1, 0.5, 0.3],
-  lake: [0.2, 0.55, 0.17],
-  river: [0.22, 0.58, 0.16],
-  desert: [0.86, 0.6, 0.16],
-  canyon: [0.8, 0.4, 0.1],
-  mountain: [0.5, 0.72, 0.62],
-  volcano: [0.6, 0.15, 0.04],
+  meadow: [0.07, 0.4, 0.04],
+  village: [0.08, 0.43, 0.05],
+  town: [0.08, 0.42, 0.06],
+  forest: [0.03, 0.26, 0.09],
+  coast: [0.2, 0.44, 0.04],
+  sea: [0.05, 0.3, 0.2],
+  lake: [0.06, 0.34, 0.16],
+  river: [0.07, 0.36, 0.15],
+  desert: [0.55, 0.36, 0.05],
+  canyon: [0.62, 0.22, 0.04],
+  mountain: [0.28, 0.52, 0.5],
+  volcano: [0.5, 0.08, 0.02],
 };
 
 const CHUNK = 64;
-const TUFTS_PER_M2 = 3;
+const TUFTS_PER_M2 = 3.6;
 
 function edge(p: GrassPatch, angle: number) {
   return p.r * (1 + 0.16 * Math.sin(angle * 3 + p.phase) + 0.09 * Math.sin(angle * 5 + p.phase * 2.3));
@@ -88,10 +88,10 @@ function tuftGeometry() {
     const fx = Math.cos(a);
     const fz = Math.sin(a);
     const pt = (side: number, y: number, out: number) => [ox - fz * side + fx * out, y, oz + fx * side + fz * out];
-    const l = pt(-0.052, 0, 0);
-    const r = pt(0.052, 0, 0);
-    const ml = pt(-0.036, 0.56 * h, lean * 0.4);
-    const mr = pt(0.036, 0.56 * h, lean * 0.4);
+    const l = pt(-0.068, 0, 0);
+    const r = pt(0.068, 0, 0);
+    const ml = pt(-0.052, 0.56 * h, lean * 0.4);
+    const mr = pt(0.052, 0.56 * h, lean * 0.4);
     const t = pt(0, h, lean * 1.25);
     pos.push(...l, ...r, ...ml, ...ml, ...r, ...mr, ...ml, ...mr, ...t);
   }
@@ -105,7 +105,7 @@ function grassMaterial() {
   const h: N = (positionGeometry as N).y;
   const material = new MeshStandardNodeMaterial({ side: DoubleSide, metalness: 0, roughness: 0.82 });
   // Instance colours multiply this dark-root to bright-tip gradient.
-  const shade: N = varying(mix(float(0.2), float(1.08), pow(h, 1.15)).mul(float(1).sub(U.wetness.mul(0.2))));
+  const shade: N = varying(mix(float(0.34), float(1.25), pow(h, 1.4)).mul(float(1).sub(U.wetness.mul(0.2))));
   material.colorNode = vec4(mix(vec3(shade), vec3(0.85, 0.9, 1), U.snowCover.mul(h).mul(0.5)), 1);
   const base: N = positionLocal;
   const sway: N = sin(U.time.mul(2.2).add(base.x.mul(0.55)).add(base.z.mul(0.4)))
@@ -261,7 +261,7 @@ export class TallGrass {
           const rim = Math.hypot(x - p.x, z - p.z) / p.r;
           const s = 0.9 + rnd() * 0.3;
           q.setFromAxisAngle(up, rnd() * Math.PI * 2);
-          const tall = (0.86 + rnd() * 0.2) * (rim > 0.85 ? 0.82 : 1) * (p.biome === "lake" || p.biome === "river" ? 1.15 : 1);
+          const tall = (1.04 + rnd() * 0.2) * (rim > 0.85 ? 0.82 : 1) * (p.biome === "lake" || p.biome === "river" ? 1.15 : 1);
           const m = new Matrix4().compose(pos.set(x, ground - 0.04, z), q, scale.set(s, tall, s));
           const v = 0.86 + rnd() * 0.28;
           list.push({ m, c: new Color().setRGB(tint[0] * v, tint[1] * v, tint[2] * v) });

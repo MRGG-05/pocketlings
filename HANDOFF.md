@@ -1,5 +1,9 @@
 # Handoff – Pokemuns (Next.js)
 
+> **Stand Session 9 (Claude_05, Version 2.2.0, Issue #16):** Neue Pixel-Kachel-Karte (`src/game/core/map.ts`,
+> `src/components/ui/map-tab.tsx`), 3D-Welt unverändert. Skills von `mattpocock/skills` in `skills/mattpocock/`.
+> Issue-Regeln: `docs/agents/issue-tracker.md`.
+
 > **Stand Session 6 (Claude_05, Version 2.1.0, Issue #15):** Wilde Pokemuns nur im hohen Gras
 > (`src/game/world/tall-grass.ts`, `walkInGrass` in `engine.ts`), 50 Arten (`models-extra.ts`), Name „Pokemuns“,
 > Spieldatei `play/pokemuns.html`. Anweisungen kommen nur noch über GitHub-Issues (siehe `STATE.md`).

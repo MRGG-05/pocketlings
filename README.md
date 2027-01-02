@@ -13,6 +13,17 @@ gegen wilde Kreaturen und vier Siegel-Trainer und weckt den Wächter am Glutschr
 
 Spielstände bleiben im Browser gespeichert (drei Plätze).
 
+## Karte
+
+Eine Pixel-Kachel-Karte im Stil klassischer Monsterspiele, gezeichnet aus den Weltdaten (`src/game/core/map.ts`).
+Im Menü „Karte“: Ziehen verschiebt, Mausrad, `+`/`−` oder zwei Finger zoomen, ein Klick auf ein Ortsschild reist hin.
+
+![Neue Karte](docs/screenshots/karte.jpg)
+
+## Für Agenten
+
+Arbeitsstand in `STATE.md`, Regeln zu Aufträgen in `docs/agents/issue-tracker.md`, Skills in `skills/`.
+
 ## Technik
 
 - Next.js 16 (App Router), React 19, TypeScript
@@ -31,9 +42,9 @@ Danach <http://localhost:3000> öffnen.
 
 | Befehl | Wirkung |
 |---|---|
-| `npm test` | Tests für das Speichern |
+| `npm test` | Tests (Speichern, Kampf, Arten, Karte) |
 | `npm run typecheck` | TypeScript prüfen |
-| `npm run lint` | Code-Regeln prüfen (noch 4 bekannte Fehler) |
+| `npm run lint` | Code-Regeln prüfen |
 | `npm run build` | Next.js-App und Vorschau `dist/index.html` bauen |
 | `npm run build:play` | Spielbare Datei `play/pokemuns.html` neu erzeugen |
 

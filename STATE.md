@@ -67,11 +67,11 @@ Part of the Skill: arena-wa-state
 
 **Status:** `FINAL_REVIEW`
 
-Issue #15 umgesetzt.
+Issue #15 umgesetzt; Bericht und offene Frage (Legenden sichtbar?) in Issue #17.
 
 ### NEXT STEP
 
-GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächsten Auftrag als neuen Teil 5 aufnehmen.
+GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in #17) und den nächsten Auftrag als neuen Teil 5 aufnehmen. Dauerregel aus Issue #3: am Ende jeder Runde `npm run build:play`.
 
 ### LAST CHANGES
 
@@ -217,7 +217,8 @@ GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`) und den nächsten A
 
 ## COMMITS
 
-- **`THIS`:** Beleg 4F (nur `STATE.md`).
+- **`THIS`:** Abschlussstand: Bericht in Issue #17 (nur `STATE.md`).
+- **`0a19a62`:** Beleg 4F (nur `STATE.md`).
 - **`eeb9c99`:** 4F: Spieldatei pokemuns.html, Neuigkeiten 2.1.0, Doku
 - **`7764b8c`:** 4E fehlgeschlagen (nur `STATE.md`).
 - **`643d49c`:** 4E: 12 neue Pokemuns und Stil naeher am Original

@@ -63,20 +63,23 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 4A
+**Step:** 4B
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Issue #15 angenommen, Plan als Kommentar in #15.
+Wilde Pocketlings erscheinen nur noch im hohen Gras; Legenden bleiben sichtbar.
 
 ### NEXT STEP
 
-4B: Neues Modul für hohes Gras, Begegnungen statt sichtbarer wilder Pokemuns.
+Prüfungen für 4B ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/world/tall-grass.ts` (4B): Neu: hohes Gras entlang der Wege und in jeder Landschaft.
+- `src/game/entities/wildlife.ts, src/game/core/engine.ts` (4B): Keine streunenden Pocketlings mehr, Begegnung beim Gehen im Gras.
+- `src/game/core/map.ts, audio.ts, data/npcs.ts, ui/screens.tsx` (4B): Gras auf der Karte, Rascheln, Texte.
 - `play/pocketlings.html` (3F): Spielbare Einzeldatei, Version 2.0.0.
 - `README.md, HANDOFF.md` (3F): Neuerungen und Stand.
 - `src/game/data/news.ts, news-images.ts, src/components/ui/whats-new.tsx, screens.tsx` (3E): Neuigkeiten und Ladebild.
@@ -131,6 +134,7 @@ Issue #15 angenommen, Plan als Kommentar in #15.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 02:48 | 4B | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PENDING | Nach Push ausführen. |
 | 2027-01-02 02:45 | 4A | `1658172` | GitHub API: Plan-Kommentar in #15 | PASS | GitHub API: Plan-Kommentar in #15: ohne Fehler |
 | 2027-01-02 00:35 | 3F | `d7f9a1a` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Spieldatei per file://: neues Spiel, Starter, Speichern, Neuladen, Weiterspielen ohne Konsolenfehler. |
 | 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
@@ -189,7 +193,8 @@ Issue #15 angenommen, Plan als Kommentar in #15.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 4A (nur `STATE.md`).
+- **`THIS`:** 4B: Wilde Pokemuns verstecken sich im hohen Gras
+- **`d799983`:** Beleg 4A (nur `STATE.md`).
 - **`1658172`:** 4A: Auftrag Issue #15 aufgenommen (nur STATE.md)
 - **`d990d8e`:** Abschlussstand: Bericht in Issue #14 (nur `STATE.md`).
 - **`db6057a`:** Beleg 3F (nur `STATE.md`).

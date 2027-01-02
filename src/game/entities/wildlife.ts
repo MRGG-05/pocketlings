@@ -2,7 +2,7 @@ import { Group, Vector3 } from "three/webgpu";
 import { Creature3D } from "../creatures/creature3d";
 import { SPAWNS, SPECIES } from "../data/species";
 import { createCreature } from "../logic/creatures";
-import type { CreatureInstance } from "../types";
+import type { BiomeId, CreatureInstance } from "../types";
 import type { Colliders } from "../world/colliders";
 import type { Heightfield } from "../world/heightfield";
 import { turnTowards } from "./player";
@@ -17,6 +17,8 @@ export interface Wild {
   timer: number;
   state: "idle" | "walk" | "watch";
   legendary: boolean;
+  /** Jumped out of tall grass: gone again after the battle. */
+  grass?: boolean;
 }
 
 export interface SpawnContext {
@@ -31,7 +33,6 @@ export class Wildlife {
   readonly group = new Group();
   readonly list: Wild[] = [];
   private spawnTimer = 0;
-  maxCount = 16;
   /** Grace period after a battle or menu in which no encounter starts. */
   immunity = 2;
 
@@ -66,43 +67,17 @@ export class Wildlife {
     return water !== null ? Math.max(ground, water - 0.08) : ground;
   }
 
-  private trySpawn(player: Vector3, ctx: SpawnContext, minDist: number, maxDist: number, heading?: number) {
-    for (let attempt = 0; attempt < 14; attempt++) {
-      // Favour spawning in front of the camera so the world feels alive.
-      const a = heading !== undefined && Math.random() < 0.6 ? heading + (Math.random() - 0.5) * 2 : Math.random() * Math.PI * 2;
-      const d = minDist + Math.random() * (maxDist - minDist);
-      const x = player.x + Math.sin(a) * d;
-      const z = player.z + Math.cos(a) * d;
-      if (Math.abs(x) > 600 || Math.abs(z) > 600) continue;
-      if (this.hf.slopeAt(x, z) > 0.75 || this.colliders.blocked(x, z, 0.8)) continue;
-      const biome = this.hf.biome(x, z);
-      const water = this.hf.waterAt(x, z);
-      const depth = water !== null ? water - this.hf.heightAt(x, z) : 0;
-      const table = SPAWNS[biome].filter((e) => !e.when || (e.when === "night" && ctx.night) || (e.when === "day" && !ctx.night) || (e.when === "rain" && ctx.raining));
-      if (!table.length) continue;
-      let r = Math.random() * table.reduce((s, e) => s + e.weight, 0);
-      let entry = table[0];
-      for (const e of table) {
-        r -= e.weight;
-        if (r <= 0) {
-          entry = e;
-          break;
-        }
-      }
-      const spec = SPECIES[entry.species];
-      const aquatic = spec.types.includes("wasser");
-      if (depth > 0.4 && !aquatic && !spec.flying) continue;
-      if (depth > 4) continue;
-      const level = entry.min + Math.floor(Math.random() * (entry.max - entry.min + 1));
-      return this.place(createCreature(entry.species, level), x, z);
-    }
-    return null;
-  }
-
-  /** Fill the surroundings immediately, e.g. after loading or fast travel. */
-  populate(player: Vector3, ctx: SpawnContext) {
-    this.clear();
-    for (let i = 0; i < this.maxCount; i++) this.trySpawn(player, ctx, 13, 70);
+  /** A wild one for a battle in the tall grass; it never roams the world. */
+  fromGrass(biome: BiomeId, x: number, z: number, ctx: SpawnContext): Wild | null {
+    const table = SPAWNS[biome].filter((e) => !e.when || (e.when === "night" && ctx.night) || (e.when === "day" && !ctx.night) || (e.when === "rain" && ctx.raining));
+    if (!table.length) return null;
+    let r = Math.random() * table.reduce((s, e) => s + e.weight, 0);
+    const entry = table.find((e) => (r -= e.weight) <= 0) ?? table[0];
+    const level = entry.min + Math.floor(Math.random() * (entry.max - entry.min + 1));
+    const wild = this.place(createCreature(entry.species, level), x, z);
+    wild.grass = true;
+    wild.obj.root.visible = false;
+    return wild;
   }
 
   spawnLegendary(species: string, level: number, x: number, z: number) {
@@ -133,12 +108,12 @@ export class Wildlife {
     return best;
   }
 
-  update(dt: number, player: Vector3, playerMoving: boolean, ctx: SpawnContext, heading: number): Wild | null {
+  /** Only the two legends are ever seen in the world. */
+  update(dt: number, player: Vector3, playerMoving: boolean, ctx: SpawnContext): Wild | null {
     this.immunity -= dt;
     this.spawnTimer -= dt;
     if (this.spawnTimer <= 0) {
       this.spawnTimer = 0.8;
-      if (this.list.length < this.maxCount) this.trySpawn(player, ctx, 32, 78, heading);
       // The storm dragon only appears on rainy days at the cape.
       if (
         ctx.nimbaraAvailable &&
@@ -149,7 +124,6 @@ export class Wildlife {
       ) {
         this.spawnLegendary("nimbara", 32, 214, 482);
       }
-      // Night spirits and day creatures change over time.
       for (const w of [...this.list]) {
         const d = Math.hypot(w.pos.x - player.x, w.pos.z - player.z);
         if (d > 115 || (w.data.species === "nimbara" && !ctx.raining && d > 30)) this.remove(w);

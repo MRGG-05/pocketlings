@@ -2,6 +2,7 @@
 export type MusicTheme = "title" | "day" | "night" | "battle" | "none";
 
 export type Sfx =
+  | "grass"
   | "click"
   | "confirm"
   | "back"
@@ -269,6 +270,7 @@ export class Audio {
       case "stepHard":
         this.burst(t, 0.05, 0.1, "bandpass", 1400, bus, undefined, 2);
         return this.tone(150, t, 0.05, "sine", 0.08, bus, 0.003, 90);
+      case "grass": return this.burst(t, 0.16, 0.11, "bandpass", 2400 + Math.random() * 1200, bus, 1200, 0.9);
       case "splash": return this.burst(t, 0.18, 0.16, "bandpass", 900, bus, 2400);
       case "jump": return this.tone(300, t, 0.14, "triangle", 0.1, bus, 0.01, 520);
       case "thunder":

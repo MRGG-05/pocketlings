@@ -12,6 +12,7 @@ const TIPS = [
   "Manche Pocketlings zeigen sich nur nachts …",
   "Bei Regen lockt das Möwenkap ein besonderes Geheimnis.",
   "Schwäche wilde Pocketlings, bevor du eine Fangkugel wirfst.",
+  "Wilde Pocketlings verstecken sich im hohen Gras.",
   "Die Jahreszeiten wechseln – im Frühling blüht Sakurahain.",
   "Vier Siegel-Trainer warten in Wald, Hafen, Wüste und Gebirge.",
 ];

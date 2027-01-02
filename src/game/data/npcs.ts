@@ -47,7 +47,7 @@ export const NPCS: NpcDef[] = [
     id: "villager_lio", name: "Lio", role: "talk", x: -6, z: 72, facing: 2.6,
     look: { hair: "#c9792f", jacket: "#34c178", cap: "#34c178", skin }, headwear: "straw",
     lines: [
-      "Im hohen Gras und überall in der Wildnis triffst du Pocketlings. Berühre sie oder drücke E, um zu kämpfen!",
+      "Pocketlings verstecken sich im hohen Gras. Lauf hindurch – dort kann dich jederzeit eines überraschen!",
       "Schwäche ein wildes Pocketling, bevor du eine Fangkugel wirfst. Schlaf und Paralyse helfen auch!",
       "Nachts kommen geheimnisvolle Pocketlings heraus …",
     ],

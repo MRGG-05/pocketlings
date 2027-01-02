@@ -10,6 +10,7 @@ import { DEX_ORDER, SPECIES } from "../data/species";
 import { ContactShadows, createNpcs, createPickups, LanternLights, type Npc, type PickupMesh } from "../entities/population";
 import { Player, turnTowards } from "../entities/player";
 import { Wildlife, type SpawnContext, type Wild } from "../entities/wildlife";
+import { TallGrass } from "../world/tall-grass";
 import { Battle, type BattleAction } from "../logic/battle";
 import { createCreature, evolve, gainXp, healFull, maxHp, pendingEvolution } from "../logic/creatures";
 import type { Appearance, CreatureInstance, SaveData, SaveSummary, Season, WeatherId } from "../types";
@@ -99,6 +100,10 @@ const upgradeLook = (look: Appearance): Appearance =>
     ? { ...DEFAULT_LOOK }
     : look;
 
+
+/** Chance per step in tall grass that a wild Pokemun jumps out. */
+const GRASS_ENCOUNTER = 0.11;
+
 export class Engine {
   private renderer!: WebGPURenderer;
   private world!: World;
@@ -106,6 +111,10 @@ export class Engine {
   private audio = new Audio();
   private player!: Player;
   private wildlife!: Wildlife;
+  private tallGrass!: TallGrass;
+  /** Where the last rustling step in tall grass happened. */
+  private grassStep = new Vector3();
+  private grassWarned = false;
   private npcs: Npc[] = [];
   private pickups: PickupMesh[] = [];
   private contact = new ContactShadows();
@@ -216,7 +225,8 @@ export class Engine {
     this.npcs = createNpcs(hf, colliders, entityGroup);
     this.pickups = createPickups(hf, entityGroup);
     this.wildlife = new Wildlife(hf, colliders);
-    scene.add(this.wildlife.group, this.contact.mesh);
+    this.tallGrass = new TallGrass(hf, colliders);
+    scene.add(this.wildlife.group, this.tallGrass.group, this.contact.mesh);
     this.lanterns = new LanternLights(entityGroup, structures.lanterns, 4);
     this.portraits = new Portraits(renderer, this.webgpu);
     this.applyWorldSettings();
@@ -224,7 +234,7 @@ export class Engine {
     progress(0.97, "Kompiliere Shader …");
     await new Promise((r) => setTimeout(r, 30));
     this.buildPostFx();
-    this.mapUrl = renderWorldMap(hf, structures.footprints, this.world.flora.instances);
+    this.mapUrl = renderWorldMap(hf, structures.footprints, this.world.flora.instances, this.tallGrass.patches);
 
     this.input.attach(this.canvas);
     this.input.onFirstGesture = () => {
@@ -232,7 +242,7 @@ export class Engine {
       this.audio.setVolumes(this.settings.music, this.settings.sfx);
     };
     window.addEventListener("resize", this.onResize);
-    this.wildlife.populate(this.player.position, this.spawnContext());
+    this.wildlife.clear();
     this.world.env.time = 10.4;
     this.world.env.weather = "partly";
     this.world.env.snap();
@@ -295,7 +305,7 @@ export class Engine {
     this.world.terrain.drawDistance = 500 + 420 * g.detailDistance;
     this.world.flora.distanceScale = g.detailDistance;
     this.world.decor.setDistanceScale(g.detailDistance);
-    this.wildlife.maxCount = g.preset === "low" ? 10 : 16;
+    this.tallGrass.setDetail(g.detailDistance, g.grassDensity);
     this.contact.mesh.visible = g.contactShadows;
     if (!rebuild) return;
     this.world.terrain.update(this.camPos.x, this.camPos.z, true);
@@ -438,6 +448,31 @@ export class Engine {
     this.input.endFrame();
   }
 
+  /** Wild Pokemuns wait in the tall grass: every step there may wake one. */
+  private walkInGrass() {
+    const save = this.save!;
+    const p = this.player.position;
+    const patch = this.tallGrass.patchAt(p.x, p.z);
+    if (!patch) {
+      this.grassStep.copy(p);
+      return false;
+    }
+    if (Math.hypot(p.x - this.grassStep.x, p.z - this.grassStep.z) < 1.15) return false;
+    this.grassStep.copy(p);
+    this.audio.play("grass");
+    if (!save.team.length) {
+      if (!this.grassWarned) toast("Im hohen Gras lauern wilde Pokemuns. Hol dir zuerst dein Starter-Pokemun bei Professorin Ume!", "info", 7000);
+      this.grassWarned = true;
+      return false;
+    }
+    if (this.wildlife.immunity > 0 || !save.team.some((c) => c.hp > 0) || Math.random() > GRASS_ENCOUNTER) return false;
+    const yaw = this.player.character.root.rotation.y;
+    const wild = this.wildlife.fromGrass(patch.biome, p.x + Math.sin(yaw) * 2.6, p.z + Math.cos(yaw) * 2.6, this.spawnContext());
+    if (!wild) return false;
+    void this.startBattle(wild, null);
+    return true;
+  }
+
   private handleInput(dt: number) {
     const input = this.input;
     this.interactCooldown -= dt;
@@ -478,11 +513,12 @@ export class Engine {
     const pos = this.player.position;
     const moving = Math.hypot(move.x, move.y) > 0.1;
 
-    const encounter = this.wildlife.update(dt, pos, moving, this.spawnContext(), this.camYaw);
+    const encounter = this.wildlife.update(dt, pos, moving, this.spawnContext());
     if (encounter && this.save.team.some((c) => c.hp > 0)) {
       void this.startBattle(encounter, null);
       return;
     }
+    if (this.walkInGrass()) return;
 
     for (const p of this.pickups) {
       if (!p.mesh.visible) continue;
@@ -784,7 +820,7 @@ export class Engine {
     const s = this.save;
     if (!s) return "";
     if (!s.flags.starter) return "Sprich mit Professorin Ume (gelber Marker).";
-    if (s.caught.length < 2) return "Fange dein erstes wildes Pocketling!";
+    if (s.caught.length < 2) return "Lauf durchs hohe Gras und fange dein erstes wildes Pocketling!";
     if (!s.visited.includes("moewenkap")) return "Besuche den Leuchtturm am Möwenkap (Süden).";
     if (!s.flags.ignaron && s.badges.length >= 3) return "Wecke den Wächter am Glutschrein.";
     if (s.badges.length < 4) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
@@ -916,7 +952,7 @@ export class Engine {
     this.snapCamera = true;
     this.mode = "explore";
     this.busy = false;
-    this.wildlife.populate(this.player.position, this.spawnContext());
+    this.wildlife.clear();
     this.wildlife.immunity = 3;
     this.trainerCooldown = 3;
     for (const p of this.pickups) p.mesh.visible = !s.collected.includes(p.def.id);
@@ -1100,7 +1136,7 @@ export class Engine {
     this.mode = "title";
     this.save = null;
     this.snapCamera = true;
-    this.wildlife.populate(new Vector3(0, 7, 62), this.spawnContext());
+    this.wildlife.clear();
     for (const p of this.pickups) p.mesh.visible = true;
     store.set({ phase: "title", overlay: null, dialog: null, battle: null });
     await this.refreshSaves();
@@ -1356,7 +1392,7 @@ export class Engine {
     this.openDialog(professor.def.name, [
       `${SPECIES[species].name}! Eine ausgezeichnete Wahl. Ihr werdet ein tolles Team!`,
       "Hier sind 10 Fangkugeln, 5 Heiltränke und Heilkraut. Drücke T für dein Team, I für den Beutel und M für die Karte.",
-      "Wilde Pocketlings streifen überall umher – berühre sie, um zu kämpfen. Und vier Siegel-Trainer warten auf dich!",
+      "Wilde Pocketlings verstecken sich im hohen Gras – lauf hindurch, dann springen sie hervor. Und vier Siegel-Trainer warten auf dich!",
     ], { focus: professor.position, onDone: () => void this.saveGame(false) });
     this.wildlife.immunity = 4;
   }
@@ -1468,7 +1504,7 @@ export class Engine {
     this.player.teleport(point[0], point[1], this.world.hf, this.camYaw);
     this.snapCamera = true;
     this.mode = "explore";
-    this.wildlife.populate(this.player.position, this.spawnContext());
+    this.wildlife.clear();
     this.wildlife.immunity = 3;
     this.trainerCooldown = 3;
     this.world.terrain.update(point[0], point[1], true);
@@ -1711,7 +1747,7 @@ export class Engine {
     this.session = null;
     store.set({ battle: null });
     this.wildlife.group.visible = true;
-    if (wild && (result === "win" || result === "caught" || (wild.legendary && result !== "fled"))) this.wildlife.remove(wild);
+    if (wild && (wild.grass || result === "win" || result === "caught" || (wild.legendary && result !== "fled"))) this.wildlife.remove(wild);
     else if (wild) {
       wild.data.status = null;
       wild.obj.root.visible = true;
@@ -1734,7 +1770,7 @@ export class Engine {
       s.money = Math.floor(s.money * 0.9);
       this.player.teleport(s.respawn.x, s.respawn.z, this.world.hf, Math.PI);
       this.camYaw = Math.PI;
-      this.wildlife.populate(this.player.position, this.spawnContext());
+      this.wildlife.clear();
     }
     this.publishAll();
     store.set({ fade: false });

@@ -42,7 +42,7 @@ const TREE_COLORS: Record<string, string> = {
 };
 
 /** Painted overview map generated from the terrain data, with hillshading, trees and buildings. */
-export function renderWorldMap(hf: Heightfield, buildings: Footprint[] = [], trees: MapTree[] = [], size = 768): string {
+export function renderWorldMap(hf: Heightfield, buildings: Footprint[] = [], trees: MapTree[] = [], grass: { x: number; z: number; r: number }[] = [], size = 768): string {
   const canvas = document.createElement("canvas");
   canvas.width = canvas.height = size;
   const ctx = canvas.getContext("2d")!;
@@ -127,6 +127,11 @@ export function renderWorldMap(hf: Heightfield, buildings: Footprint[] = [], tre
     ctx.arc(x, y, r, 0, Math.PI * 2);
     ctx.fill();
   };
+  // Tall grass: where wild Pokemuns hide.
+  for (const g of grass) {
+    circle(px(g.x), px(g.z), Math.max(2.6, g.r * scale * 1.5), "#1f7a1f");
+    circle(px(g.x) - 0.8, px(g.z) - 0.8, Math.max(1.4, g.r * scale * 0.8), "#7ed957");
+  }
   // Trees as little domes with a shadow.
   for (const t of trees) {
     const color = TREE_COLORS[t.type];

@@ -100,6 +100,8 @@ export class Environment {
   private envTarget: RenderTarget | null = null;
   private envTimer = 0;
   private envSignature = "";
+  /** Thicker fog hides the shorter view distance of the performance mode. */
+  fogScale = 1;
 
   constructor(private scene: Scene) {
     scene.add(this.sun, this.sun.target, this.hemi);
@@ -246,7 +248,7 @@ export class Environment {
     (U.fogSunColor.value as Color).copy(sunColor).multiplyScalar(1.05);
     const morningMist = smoothstep(4.6, 6, this.time) * (1 - smoothstep(7.4, 9.6, this.time));
     U.mist.value = clamp(morningMist * 0.85 + p.fog + p.rain * 0.25, 0, 1.2);
-    U.fogDensity.value = 0.00052 + p.fog * 0.0075 + p.rain * 0.0017 + morningMist * 0.0006 + night * 0.00025;
+    U.fogDensity.value = (0.00052 + p.fog * 0.0075 + p.rain * 0.0017 + morningMist * 0.0006 + night * 0.00025) * this.fogScale;
     this.scene.environmentIntensity = 0.36 + p.dark * 0.16;
 
     // Sky phenomena: golden hour tint, rainbow after rain, northern lights.

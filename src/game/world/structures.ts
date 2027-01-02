@@ -101,7 +101,8 @@ function cylinder(rTop: number, rBottom: number, h: number, segments = 12, open 
 
 /** Collects geometry per material and merges it into as few draw calls as possible. */
 export class Builder {
-  private parts = new Map<Material, BufferGeometry[]>();
+  /** Keyed by material and map block, so that far-away blocks can be skipped. */
+  private parts = new Map<string, { mat: Material; geos: BufferGeometry[] }>();
   frame = new Matrix4();
 
   at(x: number, y: number, z: number, ry = 0) {
@@ -113,13 +114,16 @@ export class Builder {
     const g = geo.index ? geo.toNonIndexed() : geo.clone();
     g.applyMatrix4(m).applyMatrix4(this.frame);
     for (const name of Object.keys(g.attributes)) if (!["position", "normal", "uv"].includes(name)) g.deleteAttribute(name);
-    let list = this.parts.get(mat);
-    if (!list) this.parts.set(mat, (list = []));
-    list.push(g);
+    g.computeBoundingBox();
+    const box = g.boundingBox!;
+    const key = `${mat.uuid}:${Math.round((box.min.x + box.max.x) / 280)}:${Math.round((box.min.z + box.max.z) / 280)}`;
+    let entry = this.parts.get(key);
+    if (!entry) this.parts.set(key, (entry = { mat, geos: [] }));
+    entry.geos.push(g);
   }
 
   build(group: Group, shadows = true) {
-    for (const [mat, geos] of this.parts) {
+    for (const { mat, geos } of this.parts.values()) {
       const merged = mergeGeometries(geos);
       if (!merged) continue;
       merged.computeBoundingSphere();

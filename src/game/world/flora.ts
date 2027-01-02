@@ -55,6 +55,7 @@ import { HALF, LAKE, RIVER, biomeAt, pathDistance } from "./layout";
 import { fbm, mulberry32, simplex2 } from "./noise";
 import type { PropTextures, TerrainTextures } from "./textures";
 import { U } from "./uniforms";
+import { inView, type View, viewChanged } from "./view-cull";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type N = any;
@@ -282,6 +283,7 @@ export class Flora {
   private lastX = Infinity;
   private lastZ = Infinity;
   distanceScale = 1;
+  private view: View | null = null;
   readonly instances: FloraInstance[] = [];
 
   constructor(
@@ -792,8 +794,9 @@ export class Flora {
     }
   }
 
-  update(x: number, z: number, force = false) {
-    if (!force && Math.hypot(x - this.lastX, z - this.lastZ) < 7) return;
+  update(x: number, z: number, force = false, view: View | null = null) {
+    if (!force && !viewChanged(this.view, view) && Math.hypot(x - this.lastX, z - this.lastZ) < 7) return;
+    this.view = view;
     this.lastX = x;
     this.lastZ = z;
     for (const [type, layer] of this.layers) {
@@ -807,6 +810,8 @@ export class Flora {
         const dz = layer.xz[i * 2 + 1] - z;
         const d2 = dx * dx + dz * dz;
         if (d2 > far2) continue;
+        // Trees right around the player stay for their shadows; the rest only if visible.
+        if (view && d2 > 26 * 26 && !inView(view, layer.xz[i * 2], layer.xz[i * 2 + 1])) continue;
         const isNear = d2 < near2;
         const slot = isNear ? n++ : f++;
         const tint = layer.tints[i];
@@ -826,8 +831,15 @@ export class Flora {
         for (const mesh of meshes) {
           mesh.count = count;
           mesh.visible = count > 0;
-          mesh.instanceMatrix.needsUpdate = true;
-          mesh.instanceColor!.needsUpdate = true;
+          // Upload only the part of the buffer that is in use.
+          for (const [attr, size] of [
+            [mesh.instanceMatrix, 16],
+            [mesh.instanceColor!, 3],
+          ] as const) {
+            attr.clearUpdateRanges();
+            if (count) attr.addUpdateRange(0, count * size);
+            attr.needsUpdate = true;
+          }
         }
       }
     }

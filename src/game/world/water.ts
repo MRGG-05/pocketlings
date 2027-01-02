@@ -45,6 +45,7 @@ import {
   RedFormat,
   Vector3,
 } from "three/webgpu";
+import type { Camera } from "three/webgpu";
 import { RES, type Heightfield } from "./heightfield";
 import { HALF, LAKE, RIVER_HALF_WIDTH, RIVER_POINTS, VOLCANO } from "./layout";
 import { skyGradient } from "./sky";
@@ -297,6 +298,11 @@ export class Water {
   private seaMaterials: MeshBasicNodeMaterial[] = [];
   private reflectionNode: N = null;
   readonly reflectionTarget: Object3D | null = null;
+  /** Switched off by the graphics settings without rebuilding the material. */
+  reflectionOn = true;
+  private seaNear = true;
+  private ticks = 0;
+  private hf: Heightfield;
   readonly waterfallBase = new Vector3(-71.6, 20.4, -296);
 
   constructor(
@@ -306,6 +312,7 @@ export class Water {
     planarReflection: boolean,
     reflectionScale: number,
   ) {
+    this.hf = hf;
     const seaGeo = new PlaneGeometry(1, 1, 200, 200);
     seaGeo.rotateX(-Math.PI / 2);
     // Concentrate vertices near the camera while still reaching the horizon.
@@ -325,6 +332,15 @@ export class Water {
       target.rotateX(-Math.PI / 2);
       this.group.add(target);
       this.reflectionTarget = target;
+      // The mirror re-renders the scene: skip that whenever no sea is around.
+      const base = this.reflectionNode.reflector;
+      const original = base.updateBefore.bind(base);
+      let drawn = false;
+      base.updateBefore = (frame: N) => {
+        if (drawn && !(this.reflectionOn && this.seaNear)) return;
+        drawn = true;
+        return original(frame);
+      };
     }
     const seaMaterial = createWaterMaterial({ heightTex, detail, waves: true, reflection: this.reflectionNode ?? undefined });
     this.seaMaterials.push(seaMaterial);
@@ -401,8 +417,24 @@ export class Water {
     }
   }
 
+  /** Leaves grass, small props and particles (layer 1) out of the mirror image. */
+  excludeFromReflection(camera: Camera) {
+    this.reflectionNode?.reflector.getVirtualCamera(camera).layers.set(0);
+  }
+
   update(camX: number, camZ: number) {
     this.sea.position.set(Math.round(camX / 8) * 8, 0, Math.round(camZ / 8) * 8);
+    if (this.ticks++ % 20 === 0) this.seaNear = this.hasSeaNear(camX, camZ);
+  }
+
+  private hasSeaNear(x: number, z: number): boolean {
+    for (const r of [0, 25, 55, 100, 160, 230]) {
+      for (let k = 0; k < 14; k++) {
+        const a = (k / 14) * Math.PI * 2;
+        if (this.hf.heightAt(x + Math.cos(a) * r, z + Math.sin(a) * r) < -0.2) return true;
+      }
+    }
+    return false;
   }
 
   dispose() {

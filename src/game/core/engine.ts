@@ -36,7 +36,8 @@ import {
   writeBackup,
 } from "./saves";
 import { parseSaveData } from "@/lib/save-validation";
-import { autoPreset, applyPreset, loadSettings, saveSettings, type GameSettings } from "./settings";
+import { autoPreset, applyPreset, loadSettings, saveSettings, type GameSettings, effectiveGraphics } from "./settings";
+import { makeView } from "../world/view-cull";
 import { store, toast, type MenuTab, type Overlay } from "./store";
 import { creatureView } from "./views";
 import { buildWorld, type World } from "./world-scene";
@@ -135,6 +136,13 @@ export class Engine {
   private autosaveTimer = 0;
   private playTimer = 0;
   private fps = 60;
+  /** Automatic resolution factor (1 = as configured). */
+  private resScale = 1;
+  private adaptTimer = 0;
+  private slowTime = 0;
+  private slowHinted = false;
+  private frameNo = 0;
+  private viewDir = new Vector3();
   private interactCooldown = 0;
   private trainerCooldown = 2;
   private disposed = false;
@@ -230,9 +238,13 @@ export class Engine {
     (window as unknown as { __pocketlings?: Engine }).__pocketlings = this;
   }
 
+  private get gfx() {
+    return effectiveGraphics(this.settings.graphics);
+  }
+
   private applyResolution() {
-    const g = this.settings.graphics;
-    const ratio = Math.min(window.devicePixelRatio || 1, g.maxPixelRatio) * g.renderScale;
+    const g = this.gfx;
+    const ratio = Math.min(window.devicePixelRatio || 1, g.maxPixelRatio) * g.renderScale * this.resScale;
     this.renderer.setPixelRatio(Math.max(0.4, ratio));
     this.renderer.setSize(window.innerWidth, window.innerHeight, false);
   }
@@ -246,8 +258,30 @@ export class Engine {
     this.world.csm?.updateFrustums();
   }
 
+  /** Keeps the game fluid: resolution follows the frame rate, with a one-time hint. */
+  private adaptQuality(seconds: number) {
+    if (document.hidden) return;
+    this.adaptTimer += seconds;
+    if (this.adaptTimer < 1.5) return;
+    this.adaptTimer = 0;
+    const g = this.gfx;
+    const before = this.resScale;
+    if (!g.autoResolution) this.resScale = 1;
+    else if (this.fps < 40) this.resScale = Math.max(0.6, this.resScale - 0.1);
+    else if (this.fps > 56) this.resScale = Math.min(1, this.resScale + 0.1);
+    if (before !== this.resScale) this.applyResolution();
+    this.slowTime = this.fps < 28 && this.mode === "explore" ? this.slowTime + 1.5 : 0;
+    if (this.slowTime >= 6 && !g.performanceMode && !this.slowHinted) {
+      this.slowHinted = true;
+      toast("Ruckelt es? Schalte unter ⚙️ Grafik den Performance-Modus ein.", "info", 9000);
+    }
+  }
+
   private applyWorldSettings() {
-    const g = this.settings.graphics;
+    const g = this.gfx;
+    this.world.env.sun.castShadow = this.renderer.shadowMap.enabled && g.shadows !== "off";
+    this.world.env.fogScale = g.performanceMode ? 1.9 : 1;
+    this.world.water.reflectionOn = g.planarReflections;
     setOutlines(g.outlines);
     this.world.vegetation.setDensity(g.grassDensity);
     this.world.terrain.lodBias = g.detailDistance;
@@ -264,7 +298,7 @@ export class Engine {
     this.postfx?.dispose();
     this.postfx = null;
     try {
-      this.postfx = new PostFx(this.renderer, this.world.scene, this.world.camera, this.settings.graphics, this.world.detail, this.webgpu);
+      this.postfx = new PostFx(this.renderer, this.world.scene, this.world.camera, this.gfx, this.world.detail, this.webgpu);
     } catch (error) {
       console.error("Post processing unavailable", error);
     }
@@ -276,9 +310,10 @@ export class Engine {
     saveSettings(next);
     store.set({ settings: next });
     this.audio.setVolumes(next.music, next.sfx);
-    const a = prev.graphics;
-    const g = next.graphics;
-    if (a === g) return;
+    if (prev.graphics === next.graphics) return;
+    const a = effectiveGraphics(prev.graphics);
+    const g = effectiveGraphics(next.graphics);
+    this.resScale = 1;
     this.applyResolution();
     this.world.csm?.updateFrustums();
     this.applyWorldSettings();
@@ -311,10 +346,12 @@ export class Engine {
   private frame() {
     if (this.disposed) return;
     const now = performance.now();
-    const dt = Math.min(0.05, Math.max(0.001, (now - this.last) / 1000));
+    const seconds = Math.min(1, (now - this.last) / 1000);
+    const dt = Math.min(0.05, Math.max(0.001, seconds));
     this.last = now;
     this.fps += (1 / dt - this.fps) * 0.05;
     U.time.value += dt;
+    this.adaptQuality(seconds);
 
     this.handleInput(dt);
     this.updateTweens(dt);
@@ -354,9 +391,11 @@ export class Engine {
     else U.playerPos.value.copy(player.position);
 
     terrain.update(camera.position.x, camera.position.z);
-    flora.update(U.playerPos.value.x, U.playerPos.value.z);
+    camera.getWorldDirection(this.viewDir);
+    const view = makeView(camera.position.x, camera.position.z, this.viewDir.x, this.viewDir.z, camera.fov, camera.aspect);
+    flora.update(U.playerPos.value.x, U.playerPos.value.z, false, view);
     flora.setSeason(env.season, false, dt);
-    this.world.decor.update(U.playerPos.value.x, U.playerPos.value.z);
+    this.world.decor.update(U.playerPos.value.x, U.playerPos.value.z, view);
     this.world.ambient.update(U.time.value);
     water.update(camera.position.x, camera.position.z);
     structures.update(dt);
@@ -369,6 +408,12 @@ export class Engine {
 
     this.renderer.toneMappingExposure = env.exposure * this.settings.graphics.exposure;
     this.renderer.info.reset();
+    // Redraw the shadow map every other frame (cascaded shadows manage themselves).
+    const shadow = env.sun.shadow;
+    if (!this.world.csm && env.sun.castShadow) {
+      shadow.autoUpdate = false;
+      if ((this.frameNo++ & 1) === 0) shadow.needsUpdate = true;
+    }
     if (this.postfx) {
       this.postfx.update(camera.position.distanceTo(this.camLook));
       this.postfx.render();

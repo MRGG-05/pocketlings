@@ -28,6 +28,7 @@ import { HALF, LAKE, RIVER, pathDistance } from "./layout";
 import { fbm, mulberry32, simplex2 } from "./noise";
 import { PICKUPS } from "./structures";
 import { U } from "./uniforms";
+import { inView, type View, viewChanged } from "./view-cull";
 
 type N = any;
 type Rnd = () => number;
@@ -430,6 +431,7 @@ export class Props {
   private lastX = Infinity;
   private lastZ = Infinity;
   private scale = 1;
+  private view: View | null = null;
   readonly total: number;
 
   constructor(
@@ -606,8 +608,9 @@ export class Props {
     this.lastX = Infinity;
   }
 
-  update(x: number, z: number) {
-    if (Math.hypot(x - this.lastX, z - this.lastZ) < 8) return;
+  update(x: number, z: number, view: View | null = null) {
+    if (!viewChanged(this.view, view) && Math.hypot(x - this.lastX, z - this.lastZ) < 8) return;
+    this.view = view;
     this.lastX = x;
     this.lastZ = z;
     for (const f of this.fields) {
@@ -617,12 +620,16 @@ export class Props {
       for (let i = 0; i < f.xz.length / 2; i++) {
         const dx = f.xz[i * 2] - x;
         const dz = f.xz[i * 2 + 1] - z;
-        if (dx * dx + dz * dz > r2) continue;
+        const d2 = dx * dx + dz * dz;
+        if (d2 > r2) continue;
+        if (view && d2 > 10 * 10 && !inView(view, f.xz[i * 2], f.xz[i * 2 + 1])) continue;
         target.set(f.matrices.subarray(i * 16, i * 16 + 16), n * 16);
         n++;
       }
       f.mesh.count = n;
       f.mesh.visible = n > 0;
+      f.mesh.instanceMatrix.clearUpdateRanges();
+      if (n) f.mesh.instanceMatrix.addUpdateRange(0, n * 16);
       f.mesh.instanceMatrix.needsUpdate = true;
     }
   }

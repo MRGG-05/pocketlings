@@ -121,7 +121,7 @@ export async function buildWorld(
 
   onProgress(0.77, "Lasse Flüsse, Seen und das Meer fluten …");
   await nextFrame();
-  const water = new Water(hf, heightTex, detail, settings.planarReflections, 0.5);
+  const water = new Water(hf, heightTex, detail, settings.planarReflections, 0.4);
   scene.add(water.group);
 
   onProgress(0.82, "Pflanze Wälder und Kirschbäume …");
@@ -170,6 +170,11 @@ export async function buildWorld(
     settings.particles,
   );
   scene.add(particles.group);
+
+  // Layer 1 = small things the water mirror does not need to draw again.
+  for (const group of [vegetation.group, decor.group, particles.group, ambient.group]) group.traverse((o) => o.layers.set(1));
+  camera.layers.enable(1);
+  water.excludeFromReflection(camera);
 
   return {
     scene,

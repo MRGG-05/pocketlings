@@ -55,20 +55,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 2H
+**Step:** 3A
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3.
+3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung. Prüfungen folgen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-3A: Performance messen und verbessern (Issues #11, #13).
+Prüfungen für 3A ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/world/view-cull.ts, flora.ts, props.ts, structures.ts, water.ts, environment.ts` (3A): Weniger zeichnen.
+- `src/game/core/engine.ts, settings.ts, world-scene.ts, src/components/ui/settings.tsx` (3A): Performance-Modus, automatische Auflösung.
 - **`README.md, HANDOFF.md, docs/screenshots/`** (2H): Stand und Bilder.
 - **`src/app/globals.css`** (2I): Tailwind durchsucht nur `src/`.
 - **`play/pocketlings.html`** (2I): Spielbare Einzeldatei (Issue #3).
@@ -105,6 +107,7 @@ Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 00:03 | 3A | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
 | 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm run build` + `cmp` mit `play/pocketlings.html` | PASS | Identisch. |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm test`, `npm run typecheck`, `npm run lint` | PASS | 7 von 7 Tests; 4 Fehler, 12 Warnungen. |
@@ -155,7 +158,8 @@ Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3.
 
 ## COMMITS
 
-- **`THIS`:** Beleg 2H (nur `STATE.md`).
+- **`THIS`:** 3A: Performance: Culling, Spiegelung, Blöcke, Performance-Modus
+- **`0e7ab25`:** Beleg 2H (nur `STATE.md`).
 - **`b0935e2`:** 2H: Doku und Screenshots.
 - **`a6b6211`:** Beleg 2I (nur `STATE.md`).
 - **`a6e5f12`:** 2I: Korrektur, reproduzierbarer Bau.

@@ -91,6 +91,10 @@ export function GraphicsPanel() {
           </button>
         ))}
       </div>
+      <div className="card">
+        <Toggle label="⚡ Performance-Modus" hint="Deutlich mehr FPS: weniger Effekte, Sichtweite und Auflösung" value={g.performanceMode} onChange={(performanceMode) => engine?.applySettings({ ...settings, graphics: { ...g, performanceMode } })} />
+        <Toggle label="Auflösung automatisch anpassen" hint="Senkt die Auflösung kurz, wenn es ruckelt" value={g.autoResolution} onChange={(autoResolution) => engine?.applySettings({ ...settings, graphics: { ...g, autoResolution } })} />
+      </div>
       {needsReload && (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-[3px] border-amber-500 bg-amber-100 p-3">
           <p className="text-sm font-extrabold text-indigo-950">Einige Änderungen werden erst nach dem Neuladen wirksam.</p>

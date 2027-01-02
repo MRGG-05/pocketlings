@@ -31,6 +31,12 @@ export interface GraphicsSettings {
   saturation: number;
   showFps: boolean;
   forceWebGL: boolean;
+  /** One switch for weak hardware; overrides the values below while active. */
+  performanceMode: boolean;
+  /** Lowers the render resolution automatically while the frame rate is low. */
+  autoResolution: boolean;
+  contrast: number;
+  sharpness: number;
 }
 
 export interface GameSettings {
@@ -68,7 +74,35 @@ const base: GraphicsSettings = {
   saturation: 1.14,
   showFps: false,
   forceWebGL: false,
+  performanceMode: false,
+  autoResolution: true,
+  contrast: 1.1,
+  sharpness: 0.35,
 };
+
+const PERFORMANCE: Partial<GraphicsSettings> = {
+  renderScale: 0.75,
+  maxPixelRatio: 1,
+  shadows: "off",
+  contactShadows: true,
+  ambientOcclusion: false,
+  ssr: false,
+  gi: false,
+  bloom: false,
+  godRays: false,
+  volumetricFog: false,
+  depthOfField: false,
+  inkLines: false,
+  antialiasing: "off",
+  grassDensity: 0.3,
+  detailDistance: 0.6,
+  planarReflections: false,
+};
+
+/** The settings the renderer actually uses. */
+export function effectiveGraphics(g: GraphicsSettings): GraphicsSettings {
+  return g.performanceMode ? { ...g, ...PERFORMANCE } : g;
+}
 
 export const PRESETS: Record<Exclude<PresetId, "custom">, Partial<GraphicsSettings>> = {
   low: {

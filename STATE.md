@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `b474818`
+**Last Successful Commit:** `d212adc`
 
 **Remote:** `origin`
 
@@ -64,7 +64,7 @@ Part of the Skill: arena-wa-state
 6. [ ] *Part 6: Issue #16*
    - [x] *6A: Auftrag aufnehmen, Plan in #16 posten, #18 schließen*
    - [x] *6B: Skills von mattpocock/skills installieren*
-   - [ ] *6C: Karten-Ansicht im Kachel-Stil neu zeichnen, mit Zoom*
+   - [x] *6C: Karten-Ansicht im Kachel-Stil neu zeichnen, mit Zoom*
    - [ ] *6D: Version 2.2.0, Spieldatei, Doku, Bericht*
 
 ## DETAILS
@@ -73,13 +73,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 6C
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Neue Karte in Menü und Minimap. Browser-Sichttest ok (Desktop, Handy-Breite, Ziehen ohne Schnellreise). Offen: Prüfungen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-Tests, Typprüfung, Lint und Build in frischem Klon, dann 6D.
+6D: Version 2.2.0, Neuigkeiten mit Kartenbild, Doku, `play/pokemuns.html`, Bericht in Issues.
 
 ### LAST CHANGES
 
@@ -136,6 +136,7 @@ Tests, Typprüfung, Lint und Build in frischem Klon, dann 6D.
 
 #### COMPLETED STEPS
 
+- 6C: Frischer Klon: 16/16 Tests, Typprüfung, Lint ohne Meldungen, Build grün. Browser: Karte in Menü, Minimap, Handy-Breite; Ziehen ohne Schnellreise, Klick reist. (`d212adc`)
 - 6B: 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). (`b474818`)
 - 6A: Plan als Kommentar in #16, #18 beantwortet und geschlossen. (`f7756e1`)
 - 5A: Issues, Labels und Kommentare geprüft; `.git` wiederhergestellt; alle Prüfungen grün. (`db48a47`)
@@ -166,7 +167,7 @@ Tests, Typprüfung, Lint und Build in frischem Klon, dann 6D.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 05:41 | 6C | `THIS` | Frischer Klon: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` | PENDING | Nach dem Push ausführen. |
+| 2027-01-02 05:42 | 6C | `d212adc` | Frischer Klon: `npm test`, `npm run typecheck`, `npm run lint`, `npm run build` | PASS | Frischer Klon: 16/16 Tests, Typprüfung, Lint ohne Meldungen, Build grün. Browser: Karte in Menü, Minimap, Handy-Breite; Ziehen ohne Schnellreise, Klick reist. |
 | 2027-01-02 05:18 | 6B | `b474818` | Frischer Klon: 27 Skill-Ordner gleich `mattpocock/skills@558baad`, keine Riskobefehle | PASS | 27 von 27 Skill-Ordnern gleich der Quelle (frischer Klon). |
 | 2027-01-02 05:20 | 6A | `f7756e1` | GitHub API: Auftrag #16 geprüft (Autor `MRGG-05`, Labels, Kommentar), Plan gepostet, #18 geschlossen | PASS | HTTP 201 für beide Kommentare. |
 | 2027-01-02 04:46 | 5A | `db48a47` | `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `cmp dist/index.html play/pokemuns.html` | PASS | 14 von 14 Tests, Lint ohne Fehler, Spieldatei identisch mit frischem Build. |
@@ -241,7 +242,8 @@ Tests, Typprüfung, Lint und Build in frischem Klon, dann 6D.
 
 ## COMMITS
 
-- **`THIS`:** 6C: Karten-Ansicht im Kachel-Stil mit Zoom (Issue #16)
+- **`THIS`:** Beleg 6C (nur `STATE.md`).
+- **`d212adc`:** 6C: Karten-Ansicht im Kachel-Stil mit Zoom (Issue #16)
 - **`9211860`:** Beleg 6B (nur `STATE.md`).
 - **`b474818`:** 6B: Skills von mattpocock/skills installiert
 - **`c8e0b0f`:** 6A: Auftrag #16 aufgenommen (nur `STATE.md`).

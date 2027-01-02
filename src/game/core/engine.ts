@@ -336,7 +336,8 @@ export class Engine {
     const effects: (keyof typeof g)[] = [
       "ambientOcclusion", "ssr", "gi", "bloom", "godRays", "volumetricFog", "depthOfField", "inkLines", "antialiasing", "toneMapping", "saturation",
     ];
-    if (effects.some((k) => a[k] !== g[k])) this.buildPostFx();
+    if (effects.some((k) => a[k] !== g[k]) || a.sharpness > 0 !== g.sharpness > 0) this.buildPostFx();
+    else this.postfx?.setGrading(g.contrast, g.sharpness);
   }
 
   // ---------------------------------------------------------------------------

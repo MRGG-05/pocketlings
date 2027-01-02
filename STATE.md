@@ -55,20 +55,21 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3A
+**Step:** 3B
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung.
+3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik. Prüfungen folgen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-3B: Mehr Kontrast und Schärfe.
+Prüfungen für 3B ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/game/core/postfx.ts, engine.ts, settings.ts, src/components/ui/settings.tsx` (3B): Kontrast und Schärfe.
 - `src/game/world/view-cull.ts, flora.ts, props.ts, structures.ts, water.ts, environment.ts` (3A): Weniger zeichnen.
 - `src/game/core/engine.ts, settings.ts, world-scene.ts, src/components/ui/settings.tsx` (3A): Performance-Modus, automatische Auflösung.
 - **`README.md, HANDOFF.md, docs/screenshots/`** (2H): Stand und Bilder.
@@ -108,6 +109,7 @@ Part of the Skill: arena-wa-state
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 00:06 | 3B | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
 | 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
 | 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm run build` + `cmp` mit `play/pocketlings.html` | PASS | Identisch. |
@@ -159,7 +161,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** Beleg 3A (nur `STATE.md`).
+- **`THIS`:** 3B: Mehr Kontrast und Schärfe, mit Reglern
+- **`7e8582f`:** Beleg 3A (nur `STATE.md`).
 - **`a875b09`:** 3A: Performance: Culling, Spiegelung, Blöcke, Performance-Modus
 - **`0e7ab25`:** Beleg 2H (nur `STATE.md`).
 - **`b0935e2`:** 2H: Doku und Screenshots.

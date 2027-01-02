@@ -2,6 +2,7 @@ import {
   Fn,
   Loop,
   abs,
+  clamp,
   diffuseColor,
   dot,
   exp,
@@ -12,6 +13,7 @@ import {
   length,
   max,
   metalness,
+  min,
   mix,
   mrt,
   normalView,
@@ -26,6 +28,7 @@ import {
   sample,
   saturate,
   screenCoordinate,
+  screenSize,
   screenUV,
   smoothstep,
   step,
@@ -77,6 +80,8 @@ export class PostFx {
   private sunVisible = uniform(0);
   private focus = uniform(8);
   private saturation = uniform(1.1);
+  private contrast = uniform(1.1);
+  private sharpness = uniform(0.35);
   private camWorld = uniform(new Matrix4());
   private camProjInv = uniform(new Matrix4());
   private camPos = uniform(new Vector3());
@@ -94,6 +99,7 @@ export class PostFx {
   ) {
     renderer.toneMapping = TONE[settings.toneMapping] as typeof renderer.toneMapping;
     this.saturation.value = settings.saturation;
+    this.setGrading(settings.contrast, settings.sharpness);
     this.pipeline = new RenderPipeline(renderer);
 
     const scenePass: N = pass(scene, camera, { samples: 0 });
@@ -287,7 +293,31 @@ export class PostFx {
       out = smaa(out);
       this.disposables.push(out);
     }
-    this.pipeline.outputNode = out;
+    if (settings.sharpness > 0) {
+      // Sharpen against the four neighbours, limited to their range (no halos).
+      const src: N = rtt(out);
+      this.disposables.push(src);
+      const px: N = vec2(1).div(screenSize);
+      const c: N = src.sample(screenUV).rgb;
+      const n: N = src.sample(screenUV.add(vec2(0, px.y))).rgb;
+      const s: N = src.sample(screenUV.sub(vec2(0, px.y))).rgb;
+      const e: N = src.sample(screenUV.add(vec2(px.x, 0))).rgb;
+      const w: N = src.sample(screenUV.sub(vec2(px.x, 0))).rgb;
+      const lo: N = min(c, min(min(n, s), min(e, w)));
+      const hi: N = max(c, max(max(n, s), max(e, w)));
+      const detail: N = c.mul(4).sub(n).sub(s).sub(e).sub(w);
+      out = vec4(vec3(clamp(c.add(detail.mul(this.sharpness)), lo, hi)), 1);
+    }
+    // Contrast as a soft S-curve: darker shadows and brighter lights without clipping.
+    const base: N = saturate(out.rgb);
+    const curve: N = base.mul(base).mul(vec3(3).sub(base.mul(2)));
+    this.pipeline.outputNode = vec4(vec3(mix(base, curve, this.contrast.sub(1).mul(3))), 1);
+  }
+
+  /** Live values; only switching sharpening on or off needs a rebuild. */
+  setGrading(contrast: number, sharpness: number) {
+    this.contrast.value = contrast;
+    this.sharpness.value = sharpness * 0.55;
   }
 
   /** Update camera dependent uniforms; call right before rendering. */

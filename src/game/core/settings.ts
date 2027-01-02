@@ -76,8 +76,8 @@ const base: GraphicsSettings = {
   forceWebGL: false,
   performanceMode: false,
   autoResolution: true,
-  contrast: 1.1,
-  sharpness: 0.35,
+  contrast: 1.14,
+  sharpness: 0.4,
 };
 
 const PERFORMANCE: Partial<GraphicsSettings> = {
@@ -94,6 +94,7 @@ const PERFORMANCE: Partial<GraphicsSettings> = {
   depthOfField: false,
   inkLines: false,
   antialiasing: "off",
+  sharpness: 0,
   grassDensity: 0.3,
   detailDistance: 0.6,
   planarReflections: false,

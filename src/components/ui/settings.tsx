@@ -136,6 +136,8 @@ export function GraphicsPanel() {
           <Toggle label="God Rays (Lichtstrahlen)" value={g.godRays} onChange={(godRays) => set({ godRays })} />
 
           <h3 className="section-title">Post-Processing & Stil</h3>
+          <Slider label="Kontrast" value={g.contrast} min={1} max={1.3} step={0.02} format={percent} onChange={(contrast) => set({ contrast })} />
+          <Slider label="Schärfe" value={g.sharpness} min={0} max={1} step={0.05} format={percent} onChange={(sharpness) => set({ sharpness })} />
           <Toggle label="Bloom" value={g.bloom} onChange={(bloom) => set({ bloom })} />
           <Toggle label="Tiefenschärfe" value={g.depthOfField} onChange={(depthOfField) => set({ depthOfField })} />
           <Toggle label="Konturen an Figuren" value={g.outlines} onChange={(outlines) => set({ outlines })} />

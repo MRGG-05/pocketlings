@@ -17,7 +17,7 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 6
+**Session Number:** 7
 
 **Goal:** Issue #15 „ff“: Wilde Pokemuns nur im hohen Gras, Umbenennung in „Pokemuns“, klarere Grafik, mehr Pokemuns im Stil näher am Original. (Issue #3 gilt dauerhaft.)
 
@@ -71,7 +71,7 @@ Issue #15 umgesetzt; Bericht und offene Frage (Legenden sichtbar?) in Issue #17.
 
 ### NEXT STEP
 
-GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in #17) und den nächsten Auftrag als neuen Teil 5 aufnehmen. Dauerregel aus Issue #3: am Ende jeder Runde `npm run build:play`.
+GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in #17 und #18) und den nächsten Auftrag als neuen Teil 5 aufnehmen. #16 („skills“) hat keine Labels: nicht bearbeiten, Rückfrage dazu läuft in #18. Dauerregel aus Issue #3: am Ende jeder Runde `npm run build:play`.
 
 ### LAST CHANGES
 
@@ -217,7 +217,8 @@ GitHub-Issues prüfen (Label `AN:AGENT 05`, Autor `MRGG-05`, auch Kommentare in 
 
 ## COMMITS
 
-- **`THIS`:** Abschlussstand: Bericht in Issue #17 (nur `STATE.md`).
+- **`THIS`:** Session 7: Issues geprüft, Rückfrage zu #16 in #18 (nur `STATE.md`).
+- **`364b5c4`:** Abschlussstand: Bericht in Issue #17 (nur `STATE.md`).
 - **`0a19a62`:** Beleg 4F (nur `STATE.md`).
 - **`eeb9c99`:** 4F: Spieldatei pokemuns.html, Neuigkeiten 2.1.0, Doku
 - **`7764b8c`:** 4E fehlgeschlagen (nur `STATE.md`).

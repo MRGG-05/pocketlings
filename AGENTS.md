@@ -7,3 +7,11 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Agent skills
+
+Skills von Matt Pocock liegen in `skills/mattpocock/` (siehe dortige `README.md`). Arbeitsstand: `STATE.md`, Skill `skills/arena-wa-state`.
+
+### Issue tracker
+
+GitHub-Issues mit `VON`/`AN`-Labels. Siehe `docs/agents/issue-tracker.md`.

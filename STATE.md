@@ -73,18 +73,19 @@ Part of the Skill: arena-wa-state
 
 **Step:** 6B
 
-**Status:** `IN_PROGRESS`
+**Status:** `PENDING_CHECKS`
 
-Plan steht in #16. Auslegung: „Karte“ = Karten-Ansicht (Menü und Minimap), „Map“ = 3D-Welt, bleibt unverändert. Nutzerbild ist nur Stilvorlage.
+27 Skills liegen in `skills/mattpocock/`. Offen: Vergleich des gepushten Stands mit der Quelle.
 
 ### NEXT STEP
 
-Skills nach `skills/mattpocock/` kopieren (Commit `558baad`), prüfen, committen.
+Veröffentlichten Stand mit Commit `558baad` vergleichen, dann 6C.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `skills/mattpocock/**, docs/agents/issue-tracker.md, AGENTS.md` (6B): Skills mit Lizenz und Quelle, Issue-Regeln.
 - `STATE.md` (6A): Auftrag #16 und Plan.
 - `STATE.md` (5A): Issue-Regel und Prüfstand. Kein Spielcode geändert.
 - `play/pokemuns.html` (4F): Neue Spieldatei (ersetzt `play/pocketlings.html`).
@@ -161,6 +162,7 @@ Skills nach `skills/mattpocock/` kopieren (Commit `558baad`), prüfen, committen
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 05:18 | 6B | `THIS` | Frischer Klon: 27 Skill-Ordner gleich `mattpocock/skills@558baad`, keine Riskobefehle | PENDING | Nach dem Push ausführen. |
 | 2027-01-02 05:20 | 6A | `f7756e1` | GitHub API: Auftrag #16 geprüft (Autor `MRGG-05`, Labels, Kommentar), Plan gepostet, #18 geschlossen | PASS | HTTP 201 für beide Kommentare. |
 | 2027-01-02 04:46 | 5A | `db48a47` | `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `cmp dist/index.html play/pokemuns.html` | PASS | 14 von 14 Tests, Lint ohne Fehler, Spieldatei identisch mit frischem Build. |
 | 2027-01-02 04:44 | 5A | `db48a47` | GitHub API: Issues, Labels, Kommentare; Token-Suche in Issues und Git-Verlauf | PASS | 18 Issues, kein neuer Auftrag, keine fremden Autoren, kein Token veröffentlicht. |
@@ -234,7 +236,8 @@ Skills nach `skills/mattpocock/` kopieren (Commit `558baad`), prüfen, committen
 
 ## COMMITS
 
-- **`THIS`:** 6A: Auftrag #16 aufgenommen (nur `STATE.md`).
+- **`THIS`:** 6B: Skills von mattpocock/skills installiert
+- **`c8e0b0f`:** 6A: Auftrag #16 aufgenommen (nur `STATE.md`).
 - **`f7756e1`:** 5A: Kommunikation über Issues übernommen, Stand nach Reset geprüft (nur `STATE.md`).
 - **`db48a47`:** Session 7: Issues geprüft, Rückfrage zu #16 in #18 (nur `STATE.md`).
 - **`364b5c4`:** Abschlussstand: Bericht in Issue #17 (nur `STATE.md`).

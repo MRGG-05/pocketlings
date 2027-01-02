@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `028c218`
+**Last Successful Commit:** `d7f9a1a`
 
 **Remote:** `origin`
 
@@ -43,13 +43,13 @@ Part of the Skill: arena-wa-state
    - [x] *2I: Spielbare Einzeldatei `play/pocketlings.html` (Issue #3), am Ende der Runde*
    - [x] *2J: Spiel verbessern: dringende Speicher-Fehler beheben (`HANDOFF.md` Funde 2–4)*
 
-3. [ ] *Part 3: Issues #11 und #13*
+3. [x] *Part 3: Issues #11 und #13*
    - [x] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
    - [x] *3B: Mehr Kontrast und Schärfe*
    - [x] *3C: Spielstände als Datei sichern/laden, update-fest*
    - [x] *3D: Fehler suchen und beheben*
    - [x] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
-   - [ ] *3F: Spieldatei, Doku, Antworten in #11/#13*
+   - [x] *3F: Spieldatei, Doku, Antworten in #11/#13*
 
 ## DETAILS
 
@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3F
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt. Prüfungen folgen auf dem gepushten Stand.
+3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt.
 
 ### NEXT STEP
 
-Prüfungen für 3F ausführen.
+Ergebnis in die Issues schreiben.
 
 ### LAST CHANGES
 
@@ -100,6 +100,7 @@ Prüfungen für 3F ausführen.
 
 #### COMPLETED STEPS
 
+- 3F: 3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt. (`d7f9a1a`)
 - 3E: 3E: Fenster einmal pro Version mit 5 Bildkarten; Ladebild ersetzt die fehlende keyart.jpg. (`028c218`)
 - 3D: 3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen. (`221adfa`)
 - 3C: 3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei. (`78349e3`)
@@ -121,7 +122,7 @@ Prüfungen für 3F ausführen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 00:35 | 3F | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
+| 2027-01-02 00:35 | 3F | `d7f9a1a` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Spieldatei per file://: neues Spiel, Starter, Speichern, Neuladen, Weiterspielen ohne Konsolenfehler. |
 | 2027-01-02 00:33 | 3E | `028c218` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Echtes Browser-Profil: Fenster einmal nach Update, nach Neustart nicht mehr, bei älterer Version wieder; Spielstand überlebt Neustart und neue Datei unter anderem Namen. |
 | 2027-01-02 00:21 | 3D | `221adfa` | typecheck, test, build, lint | PASS | typecheck, test (pass 12 fail 0 ), build grün; lint 0 Fehler, 0 Warnungen. Headless-Durchlauf (2 Kämpfe, 7 Menü-Reiter, Shop, Teleport, Nacht/Sturm) ohne Skriptfehler; Überschreib-Rückfrage und Escape geprüft. Lint 0/0. |
 | 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
@@ -178,7 +179,8 @@ Prüfungen für 3F ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3F: Spieldatei 2.0.0 und Doku
+- **`THIS`:** Beleg 3F (nur `STATE.md`).
+- **`d7f9a1a`:** 3F: Spieldatei 2.0.0 und Doku
 - **`2341e1e`:** Beleg 3E (nur `STATE.md`).
 - **`028c218`:** 3E: Neu-im-Spiel-Fenster mit Bildern, Ladebild
 - **`ead95fa`:** Beleg 3D (nur `STATE.md`).

@@ -44,7 +44,7 @@ function Minimap() {
       ctx.beginPath();
       ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
       ctx.clip();
-      ctx.fillStyle = "#4aa7d8";
+      ctx.fillStyle = "#3da6c0";
       ctx.fillRect(0, 0, size, size);
       ctx.imageSmoothingQuality = "high";
       ctx.drawImage(img, px(-HALF), pz(-HALF), WORLD_SIZE * scale, WORLD_SIZE * scale);

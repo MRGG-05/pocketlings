@@ -6,8 +6,9 @@ import { ITEMS } from "@/game/data/items";
 import { MOVES } from "@/game/data/moves";
 import { BADGES } from "@/game/data/npcs";
 import { DEX_ORDER, SPECIES } from "@/game/data/species";
-import { LOCATIONS, HALF, WORLD_SIZE } from "@/game/world/layout";
+import { LOCATIONS } from "@/game/world/layout";
 import { HpBar, Modal, Portrait, StatusBadge, TypeBadge, useEngine, XpBar } from "./common";
+import { MapTab } from "./map-tab";
 import { GameSettingsPanel, GraphicsPanel } from "./settings";
 
 const TABS: [MenuTab, string][] = [
@@ -219,53 +220,6 @@ function BagTab() {
           </div>
         </div>
       )}
-    </div>
-  );
-}
-
-function MapTab() {
-  const engine = useEngine();
-  const visited = useUI((s) => s.visited);
-  const state = engine?.getMapState();
-  const [hover, setHover] = useState<string | null>(null);
-  if (!state) return null;
-  const pos = (x: number, z: number) => ({ left: `${((x + HALF) / WORLD_SIZE) * 100}%`, top: `${((z + HALF) / WORLD_SIZE) * 100}%` });
-  return (
-    <div className="flex flex-col gap-3 lg:flex-row">
-      <div className="relative mx-auto aspect-square w-full max-w-[560px] overflow-hidden rounded-3xl border-4 border-indigo-950 bg-sky-500">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={state.image} alt="Karte der Region Hanami" className="h-full w-full" />
-        {LOCATIONS.filter((l) => l.id !== "glutschrein").map((l) => {
-          const known = visited.includes(l.id);
-          return (
-            <button
-              key={l.id}
-              type="button"
-              style={pos(l.x, l.z)}
-              disabled={!known}
-              onMouseEnter={() => setHover(l.id)}
-              onMouseLeave={() => setHover(null)}
-              onClick={() => void engine?.fastTravel(l.id)}
-              className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full border-2 border-indigo-950 px-2 py-0.5 text-[11px] font-black shadow transition-transform hover:scale-110 ${
-                known ? "bg-white text-indigo-950" : "bg-slate-500/80 text-white"
-              } ${hover === l.id ? "ring-4 ring-amber-300" : ""}`}
-            >
-              {known ? l.name : "???"}
-            </button>
-          );
-        })}
-        <span style={pos(state.x, state.z)} className="absolute h-4 w-4 -translate-x-1/2 -translate-y-1/2 animate-pulse rounded-full border-[3px] border-white bg-rose-600" />
-      </div>
-      <div className="lg:w-56">
-        <p className="mb-2 text-sm font-black text-indigo-950">Schnellreise zu entdeckten Orten:</p>
-        <div className="flex flex-wrap gap-2 lg:flex-col">
-          {LOCATIONS.filter((l) => visited.includes(l.id)).map((l) => (
-            <button key={l.id} type="button" className="btn btn-small" onMouseEnter={() => setHover(l.id)} onClick={() => void engine?.fastTravel(l.id)}>
-              🧭 {l.name}
-            </button>
-          ))}
-        </div>
-      </div>
     </div>
   );
 }

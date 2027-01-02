@@ -31,12 +31,12 @@ export const NPCS: NpcDef[] = [
   {
     id: "professor", name: "Professorin Ume", role: "professor", x: -13, z: 49, facing: 0.6,
     look: { hair: "#8a5a9e", jacket: "#f7f7fb", cap: "#8a5a9e", skin }, headwear: "none",
-    lines: ["Willkommen in der Region Hanami! Hier leben Menschen und Pocketlings Seite an Seite."],
+    lines: ["Willkommen in der Region Hanami! Hier leben Menschen und Pokemuns Seite an Seite."],
   },
   {
     id: "healer_village", name: "Heilerin Hana", role: "healer", x: 15, z: 50.5, facing: 0,
     look: { hair: "#e86f9a", jacket: "#ffb3c7", cap: "#ffffff", skin }, headwear: "hood",
-    lines: ["Ruh dich aus! Ich päpple deine Pocketlings wieder auf."],
+    lines: ["Ruh dich aus! Ich päpple deine Pokemuns wieder auf."],
   },
   {
     id: "shop_village", name: "Händler Kenji", role: "shop", x: 20.5, z: 66, facing: -1.4,
@@ -47,9 +47,9 @@ export const NPCS: NpcDef[] = [
     id: "villager_lio", name: "Lio", role: "talk", x: -6, z: 72, facing: 2.6,
     look: { hair: "#c9792f", jacket: "#34c178", cap: "#34c178", skin }, headwear: "straw",
     lines: [
-      "Pocketlings verstecken sich im hohen Gras. Lauf hindurch – dort kann dich jederzeit eines überraschen!",
-      "Schwäche ein wildes Pocketling, bevor du eine Fangkugel wirfst. Schlaf und Paralyse helfen auch!",
-      "Nachts kommen geheimnisvolle Pocketlings heraus …",
+      "Pokemuns verstecken sich im hohen Gras. Lauf hindurch – dort kann dich jederzeit eines überraschen!",
+      "Schwäche ein wildes Pokemun, bevor du eine Fangkugel wirfst. Schlaf und Paralyse helfen auch!",
+      "Nachts kommen geheimnisvolle Pokemuns heraus …",
     ],
   },
   {
@@ -105,7 +105,7 @@ export const NPCS: NpcDef[] = [
   {
     id: "healer_town", name: "Heiler Jun", role: "healer", x: -82, z: 384, facing: 0.4,
     look: { hair: "#4b5563", jacket: "#ffb3c7", cap: "#ffffff", skin }, headwear: "hood",
-    lines: ["Die Meeresluft tut gut – und deinen Pocketlings auch!"],
+    lines: ["Die Meeresluft tut gut – und deinen Pokemuns auch!"],
   },
   {
     id: "shop_town", name: "Händlerin Nami", role: "shop", x: -40, z: 381, facing: -0.5,

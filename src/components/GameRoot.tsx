@@ -27,7 +27,7 @@ export default function GameRoot() {
     // A fresh canvas per engine keeps graphics contexts clean.
     const canvas = document.createElement("canvas");
     canvas.className = "game-canvas";
-    canvas.setAttribute("aria-label", "Pocketlings 3D-Spielwelt");
+    canvas.setAttribute("aria-label", "Pokemuns 3D-Spielwelt");
     hostRef.current?.appendChild(canvas);
     store.set({ phase: "loading", error: null });
     void import("@/game/core/engine")

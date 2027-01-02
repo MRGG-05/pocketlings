@@ -12,7 +12,7 @@ import { GameSettingsPanel, GraphicsPanel } from "./settings";
 
 const TABS: [MenuTab, string][] = [
   ["team", "🐾 Team"],
-  ["dex", "📖 Pocketdex"],
+  ["dex", "📖 Pokemundex"],
   ["bag", "🎒 Beutel"],
   ["map", "🗺️ Karte"],
   ["quests", "🎯 Aufgaben"],
@@ -86,7 +86,7 @@ function TeamTab() {
   const engine = useEngine();
   const team = useUI((s) => s.team);
   const box = useUI((s) => s.box);
-  if (!team.length) return <p className="font-bold text-slate-600">Du hast noch keine Pocketlings. Besuche Professorin Ume!</p>;
+  if (!team.length) return <p className="font-bold text-slate-600">Du hast noch keine Pokemuns. Besuche Professorin Ume!</p>;
   return (
     <div className="flex flex-col gap-4">
       <ul className="grid gap-3 md:grid-cols-2">
@@ -158,7 +158,7 @@ function DexTab() {
                 ))}
               </div>
             )}
-            <p className="text-sm font-bold text-slate-700">{owned ? spec.description : "Fange dieses Pocketling, um mehr zu erfahren."}</p>
+            <p className="text-sm font-bold text-slate-700">{owned ? spec.description : "Fange dieses Pokemun, um mehr zu erfahren."}</p>
             <p className="mt-2 text-xs font-extrabold text-indigo-900">📍 {spec.habitat}</p>
             {owned && (
               <p className="text-xs font-bold text-slate-500">
@@ -277,12 +277,12 @@ function QuestTab() {
   const flags = useUI((s) => s.flags);
   const quests: [string, boolean, string][] = [
     ["Der erste Partner", !!flags.starter, "Sprich mit Professorin Ume in Sakurahain."],
-    ["Neue Freunde", caught.length >= 2, "Fange ein wildes Pocketling."],
+    ["Neue Freunde", caught.length >= 2, "Fange ein wildes Pokemun."],
     ["Licht am Meer", visited.includes("moewenkap"), "Besuche den Leuchtturm am Möwenkap."],
     ["Die vier Siegel", badges.length >= 4, `Besiege Taro (Wald), Mika (Hafen), Ravi (Wüste) und Yuki (Gebirge). ${badges.length}/4`],
     ["Wächter des Glutbergs", !!flags.ignaron, "Mit drei Siegeln kannst du den Glutschrein wecken."],
     ["Wolkendrache", !!flags.nimbara, "Ein Geheimnis am Möwenkap bei Regen (ab zwei Siegeln)."],
-    ["Pocketdex-Forscher", caught.length >= 15, `Fange 15 Arten. ${Math.min(caught.length, 15)}/15`],
+    ["Pokemundex-Forscher", caught.length >= 15, `Fange 15 Arten. ${Math.min(caught.length, 15)}/15`],
     ["Weltentdecker", visited.length >= LOCATIONS.length, `Entdecke alle Orte. ${Math.min(visited.length, LOCATIONS.length)}/${LOCATIONS.length}`],
   ];
   return (

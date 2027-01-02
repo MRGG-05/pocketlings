@@ -1,4 +1,4 @@
-/* Only scan src/: scanning play/pocketlings.html or docs would bloat the CSS on every build. */
+/* Only scan src/: scanning play/pokemuns.html or docs would bloat the CSS on every build. */
 @import "tailwindcss" source("..");
 
 @theme {

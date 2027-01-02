@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pocketlings – Die Abenteuer in Hanami",
+  title: "Pokemuns – Die Abenteuer in Hanami",
   description: "Ein gemütliches 3D-Monstersammel-Abenteuer im Anime-Stil mit WebGPU-Grafik.",
 };
 

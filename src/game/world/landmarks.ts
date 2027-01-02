@@ -343,7 +343,7 @@ export function buildLandmarks(kit: BuildKit) {
     colliders.addBox(x, z, 7.6, 7.6, ry);
     kit.footprint({ x, z, w: 8, d: 8, ry, color: "#2fa89a", kind: "pagoda" });
     kit.lanterns.push(V(x, y + 3.5, z));
-    kit.signpost(-43, 10, "Sakura-Pagode", "Drei Dächer für Himmel, Erde und\nalle Pocketlings.", 0.5);
+    kit.signpost(-43, 10, "Sakura-Pagode", "Drei Dächer für Himmel, Erde und\nalle Pokemuns.", 0.5);
   }
 
   // --- Arenas around the badge trainers ----------------------------------

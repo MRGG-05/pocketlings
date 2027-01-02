@@ -693,7 +693,7 @@ export class Structures {
       [44, 76],
     ]);
     this.signpost(b, 7, 33, "Wegweiser", "↑ Nebelgipfel · Glutberg ↗\n← Flüsterwald · Spiegelsee ↖\n→ Goldsand-Wüste\n↓ Azurhafen", 0);
-    this.signpost(b, -12, 80, "Sakurahain", "Das Dorf der tausend Blüten.\nSei freundlich zu allen Pocketlings!", 0.6);
+    this.signpost(b, -12, 80, "Sakurahain", "Das Dorf der tausend Blüten.\nSei freundlich zu allen Pokemuns!", 0.6);
     this.signpost(b, -55, 62, "Kirschbrücke", "Westwärts liegt der Flüsterwald.", 0.2);
     b.build(this.group);
   }
@@ -1019,7 +1019,7 @@ export class Structures {
       this.stoneLantern(b, x + 2.6, z);
     }
     this.signpost(b, 205, -130, "Glutschrein", "Nur wer drei Siegel trägt,\ndarf den Wächter wecken.", -0.5);
-    this.signpost(b, -286, 20, "Flüsterwald", "Lausche den Blättern.\nManche Pocketlings zeigen sich nur nachts.", 0.3);
+    this.signpost(b, -286, 20, "Flüsterwald", "Lausche den Blättern.\nManche Pokemuns zeigen sich nur nachts.", 0.3);
     this.signpost(b, 392, 46, "Goldsand-Wüste", "Trink genug Wasser!\nDie Oase liegt südwestlich der Ruinen.", -0.2);
     this.signpost(b, -92, -104, "Spiegelsee", "Ruhe, bitte – hier spiegelt sich der Himmel.", 0.8);
     b.build(this.group);

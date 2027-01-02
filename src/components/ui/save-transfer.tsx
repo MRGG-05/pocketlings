@@ -17,7 +17,7 @@ export function SaveTransfer({ canImport }: { canImport: boolean }) {
     if (!text) return setMessage("Es gibt noch keinen Spielstand zum Sichern.");
     const link = document.createElement("a");
     link.href = URL.createObjectURL(new Blob([text], { type: "application/json" }));
-    link.download = `pocketlings-spielstaende-${new Date().toISOString().slice(0, 10)}.json`;
+    link.download = `pokemuns-spielstaende-${new Date().toISOString().slice(0, 10)}.json`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
     setMessage("Datei heruntergeladen. Bewahre sie gut auf.");
@@ -27,7 +27,7 @@ export function SaveTransfer({ canImport }: { canImport: boolean }) {
     if (!file) return;
     const next = file.size < 2_000_000 ? ((await engine?.previewImport(await file.text())) ?? null) : null;
     setPlan(next);
-    setMessage(next ? "" : "Das ist keine Spielstandsdatei von Pocketlings.");
+    setMessage(next ? "" : "Das ist keine Spielstandsdatei von Pokemuns.");
   };
 
   const apply = async () => {

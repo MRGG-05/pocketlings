@@ -192,7 +192,7 @@ export function Hud() {
         <div className="absolute bottom-3 right-3 hud-card text-right text-[11px] font-extrabold leading-5 text-indigo-950 max-md:hidden">
           <p>WASD / Pfeile: Laufen · Klick auf den Boden: hinlaufen · Shift: Rennen</p>
           <p>Leertaste: Springen · Maus ziehen: Kamera · Mausrad: Zoom · E: Interagieren</p>
-          <p>T: Team · I: Beutel · P: Pocketdex · M: Karte · G: Grafik</p>
+          <p>T: Team · I: Beutel · P: Pokemundex · M: Karte · G: Grafik</p>
         </div>
       )}
     </div>

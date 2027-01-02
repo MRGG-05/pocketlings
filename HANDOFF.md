@@ -1,4 +1,4 @@
-# Handoff – Pocketlings (Next.js)
+# Handoff – Pokemuns (Next.js)
 
 > **Stand Session 5 (Claude_05, Version 2.0.0):** Die Audit-Funde 2–19 aus Abschnitt 5 sind behoben
 > (16 weitgehend: Welt wird nur noch bei geänderter Sichtweite neu aufgebaut). Fund 1: Datenbank wird erst
@@ -15,7 +15,7 @@ Es wurde **kein** Fehler aus dem Audit repariert – der Code ist der Stand, der
   Jede Issue braucht `VON: …` und `AN: …` (meine: `VON: AGENT 05`, `AN:AGENT 05`). Vor jedem Schritt prüfen.
 - **Issue #3 (Dauerregel):** Am Ende jeder Runde `npm run build:play` und `play/pocketlings.html` committen.
 - **Issue #2 erledigt:** mehr Welt-Details, Bauwerke (Windmühle, Pagode, Hof …), 3D-Karte,
-  überarbeitete und 12 neue Pocketlings (38 Arten), Himmel/Wasser-Effekte.
+  überarbeitete und 12 neue Pokemuns (38 Arten), Himmel/Wasser-Effekte.
 - **Audit-Funde:** 2, 3 und 4 behoben (`npm test`). Fund 1: Build braucht keine Datenbank mehr,
   Server-Speichern mit PostgreSQL getestet. Fund 11 teilweise (Liste bleibt ohne Server erhalten).
   Fund 8: noch 4 Lint-Fehler. Die übrigen Funde sind offen.
@@ -25,8 +25,8 @@ Es wurde **kein** Fehler aus dem Audit repariert – der Code ist der Stand, der
 
 ## 1. Worum es geht
 
-Ein 3D-Pocketlings-Spiel im Browser (Next.js, three.js). Man läuft in einer offenen Welt
-herum, fängt Kreaturen, kämpft gegen Trainer und wilde Pocketlings und sammelt vier Siegel.
+Ein 3D-Pokemuns-Spiel im Browser (Next.js, three.js). Man läuft in einer offenen Welt
+herum, fängt Kreaturen, kämpft gegen Trainer und wilde Pokemuns und sammelt vier Siegel.
 Spielstände werden über `/api/saves` in PostgreSQL abgelegt. Klappt das nicht, sichert der
 Browser zusätzlich lokal (`localStorage`).
 
@@ -73,7 +73,7 @@ npm run build      # wurde nicht geprüft
 | `src/game/core/world-scene.ts`, `postfx.ts`, `map.ts`, `portraits.ts` | Weltaufbau, Nachbearbeitung, Karte, Porträts |
 | `src/game/logic/battle.ts`, `creatures.ts` | Kampfregeln, Erfahrung, Entwicklung, Werte |
 | `src/game/data/` | Arten, Attacken, Items, NPCs/Trainer/Siegel, Typentabelle |
-| `src/game/entities/` | Spieler, Charakter, wilde Pocketlings, NPCs, Pickups |
+| `src/game/entities/` | Spieler, Charakter, wilde Pokemuns, NPCs, Pickups |
 | `src/game/world/` | Gelände, Flora, Wasser, Himmel, Wetter, Bauten, Kollisionen, Texturen |
 | `src/game/creatures/` | 3D-Modelle, Rig, Animation |
 | `src/game/battle/` | Kampf-Regie (Bühne, Kamera, Ablauf) und Effekte |
@@ -141,7 +141,7 @@ Jeder Fund: Datei/Zeile, Problem, Lösung, Risiko wenn offen.
 **5. Spielstands-Prüfung zu locker** – `src/lib/save-validation.ts:13-45`
 - Problem: Nicht geprüft werden: Attacken-IDs in `moves` (nur Array ≤ 4), negative oder
   riesige Werte bei `hp`/`xp`/`money`/`inventory`, Level bis 100 statt `MAX_LEVEL = 60`
-  (`logic/creatures.ts:5`), doppelte Einträge in `caught`/`seen` (Pocketdex zählt
+  (`logic/creatures.ts:5`), doppelte Einträge in `caught`/`seen` (Pokemundex zählt
   `caught.length` in `api/saves/route.ts:53` → kann „27/26“ zeigen), Position/Zeit/Flags/
   Appearance/Respawn ohne Grenzen/Inhalt, `uid` nicht geprüft.
 - Lösung: Attacken gegen `MOVES` prüfen, Zahlen begrenzen, Level ≤ 60, doppelte Arten nicht

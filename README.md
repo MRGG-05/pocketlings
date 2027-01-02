@@ -1,7 +1,7 @@
-# Pocketlings – Die Abenteuer in Hanami
+# Pokemuns – Die Abenteuer in Hanami
 
 Ein gemütliches 3D-Monstersammel-Abenteuer im Anime-Stil für den Browser.
-Man erkundet eine offene Welt mit Jahreszeiten und Wetter, fängt 38 Pocketlings-Arten, kämpft
+Man erkundet eine offene Welt mit Jahreszeiten und Wetter, fängt 38 Pokemuns-Arten, kämpft
 gegen wilde Kreaturen und vier Siegel-Trainer und weckt den Wächter am Glutschrein.
 
 ![Regenbogen über dem Dorf](docs/screenshots/regenbogen.jpg)
@@ -61,7 +61,7 @@ Die Tabellen legt die App beim ersten Zugriff selbst an. Ohne `DATABASE_URL` ant
 | `Leertaste` | Springen (im Kampf: Text überspringen) |
 | `E` / `Enter` | Reden, Aufheben, Bestätigen |
 | `Esc` / `Tab` | Menü öffnen/schließen |
-| `M` / `I` oder `B` / `T` / `P` / `G` | Karte / Beutel / Team / Pocketdex / Grafik öffnen |
+| `M` / `I` oder `B` / `T` / `P` / `G` | Karte / Beutel / Team / Pokemundex / Grafik öffnen |
 | Touch | Joystick links, Knöpfe rechts |
 
 ## Dokumentation

@@ -377,7 +377,7 @@ export class Battle {
     if (!item) return false;
     if (item.kind === "ball") {
       if (this.isTrainer) {
-        ev.push({ t: "message", text: "Du kannst die Pocketlings anderer Trainer nicht fangen!" });
+        ev.push({ t: "message", text: "Du kannst die Pokemuns anderer Trainer nicht fangen!" });
         return false;
       }
       this.throwOrb(itemId, item.value, ev);

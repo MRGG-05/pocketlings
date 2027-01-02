@@ -40,7 +40,7 @@ export function StarterOverlay() {
         })}
       </div>
       <button type="button" className="btn btn-primary btn-big mt-4 w-full" disabled={!selected} onClick={() => selected && engine?.chooseStarter(selected)}>
-        {selected ? `${SPECIES[selected].name}, ich wähle dich!` : "Tippe auf ein Pocketling"}
+        {selected ? `${SPECIES[selected].name}, ich wähle dich!` : "Tippe auf ein Pokemun"}
       </button>
     </Modal>
   );

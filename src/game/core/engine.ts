@@ -214,7 +214,7 @@ export class Engine {
     this.world = await buildWorld(renderer, this.settings.graphics, progress);
     const { scene, hf, colliders, structures } = this.world;
 
-    progress(0.94, "Erwecke die Pocketlings …");
+    progress(0.94, "Erwecke die Pokemuns …");
     await new Promise((r) => setTimeout(r, 0));
     this.player = new Player(DEFAULT_LOOK);
     this.player.teleport(3, 73, hf, Math.PI);
@@ -820,11 +820,11 @@ export class Engine {
     const s = this.save;
     if (!s) return "";
     if (!s.flags.starter) return "Sprich mit Professorin Ume (gelber Marker).";
-    if (s.caught.length < 2) return "Lauf durchs hohe Gras und fange dein erstes wildes Pocketling!";
+    if (s.caught.length < 2) return "Lauf durchs hohe Gras und fange dein erstes wildes Pokemun!";
     if (!s.visited.includes("moewenkap")) return "Besuche den Leuchtturm am Möwenkap (Süden).";
     if (!s.flags.ignaron && s.badges.length >= 3) return "Wecke den Wächter am Glutschrein.";
     if (s.badges.length < 4) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
-    if (s.caught.length < 15) return `Fülle deinen Pocketdex (${s.caught.length}/${DEX_ORDER.length}).`;
+    if (s.caught.length < 15) return `Fülle deinen Pokemundex (${s.caught.length}/${DEX_ORDER.length}).`;
     return "Du bist Meister von Hanami! Erkunde frei die Welt.";
   }
 
@@ -1285,7 +1285,7 @@ export class Engine {
             [
               `Hallo, ${s.playerName}! Ich bin Professorin Ume.`,
               ...def.lines,
-              "Ich erforsche die Pocketlings – und ich brauche deine Hilfe, um den Pocketdex zu füllen.",
+              "Ich erforsche die Pokemuns – und ich brauche deine Hilfe, um den Pokemundex zu füllen.",
               "Allein solltest du aber nicht losziehen. Wähle einen Partner!",
             ],
             () => {
@@ -1304,7 +1304,7 @@ export class Engine {
         if (reward) {
           const [flag, n, items] = reward;
           say(
-            [`Wunderbar! Schon ${s.caught.length} Arten im Pocketdex.`, `Für ${n} Arten habe ich eine Belohnung für dich.`],
+            [`Wunderbar! Schon ${s.caught.length} Arten im Pokemundex.`, `Für ${n} Arten habe ich eine Belohnung für dich.`],
             () => {
               s.flags[flag] = true;
               for (const [item, count] of Object.entries(items)) this.addItem(item, count);
@@ -1316,7 +1316,7 @@ export class Engine {
         }
         say([
           `Du hast ${s.caught.length} von ${DEX_ORDER.length} Arten erfasst.`,
-          "Manche Pocketlings zeigen sich nur nachts, andere nur bei Regen. Schau dich in allen Landschaften um!",
+          "Manche Pokemuns zeigen sich nur nachts, andere nur bei Regen. Schau dich in allen Landschaften um!",
         ]);
         return;
       }
@@ -1336,7 +1336,7 @@ export class Engine {
         return;
       case "trainer":
         if (s.defeated.includes(def.id)) say([def.winLine ?? "Das war ein toller Kampf!"]);
-        else if (!s.team.some((c) => c.hp > 0)) say(["Ohne fittes Pocketling kannst du nicht kämpfen."]);
+        else if (!s.team.some((c) => c.hp > 0)) say(["Ohne fittes Pokemun kannst du nicht kämpfen."]);
         else this.challenge(npc);
         return;
       case "shrine": {
@@ -1392,7 +1392,7 @@ export class Engine {
     this.openDialog(professor.def.name, [
       `${SPECIES[species].name}! Eine ausgezeichnete Wahl. Ihr werdet ein tolles Team!`,
       "Hier sind 10 Fangkugeln, 5 Heiltränke und Heilkraut. Drücke T für dein Team, I für den Beutel und M für die Karte.",
-      "Wilde Pocketlings verstecken sich im hohen Gras – lauf hindurch, dann springen sie hervor. Und vier Siegel-Trainer warten auf dich!",
+      "Wilde Pokemuns verstecken sich im hohen Gras – lauf hindurch, dann springen sie hervor. Und vier Siegel-Trainer warten auf dich!",
     ], { focus: professor.position, onDone: () => void this.saveGame(false) });
     this.wildlife.immunity = 4;
   }
@@ -1471,7 +1471,7 @@ export class Engine {
     const c = s.team.find((x) => x.uid === uid);
     if (!c) return;
     if (!s.team.some((x) => x.uid !== uid && x.hp > 0)) {
-      toast("Mindestens ein kampffähiges Pocketling muss im Team bleiben.", "warn");
+      toast("Mindestens ein kampffähiges Pokemun muss im Team bleiben.", "warn");
       return;
     }
     s.team = s.team.filter((x) => x !== c);
@@ -1486,7 +1486,7 @@ export class Engine {
     const c = s.box.find((x) => x.uid === uid);
     if (!c) return;
     if (s.team.length >= 6) {
-      toast("Dein Team ist voll (6 Pocketlings).", "warn");
+      toast("Dein Team ist voll (6 Pokemuns).", "warn");
       return;
     }
     s.box = s.box.filter((x) => x !== c);
@@ -1634,7 +1634,7 @@ export class Engine {
       const item = ITEMS[action.itemId];
       if (!item || !(s.inventory[action.itemId] > 0)) return;
       if (item.kind === "ball" && b.npc) {
-        b.message = "Die Pocketlings anderer Trainer kann man nicht fangen!";
+        b.message = "Die Pokemuns anderer Trainer kann man nicht fangen!";
         this.publishBattle();
         return;
       }
@@ -1691,7 +1691,7 @@ export class Engine {
     }
     if (battle.needsSwitch) {
       b.mode = "switch";
-      b.message = "Welches Pocketling soll weiterkämpfen?";
+      b.message = "Welches Pokemun soll weiterkämpfen?";
     } else {
       b.mode = "action";
       b.message = `Was soll ${SPECIES[battle.active.species].name} tun?`;
@@ -1725,7 +1725,7 @@ export class Engine {
       const creature = wild.data;
       if (!s.caught.includes(creature.species)) {
         s.caught.push(creature.species);
-        toast(`📖 ${SPECIES[creature.species].name} wurde im Pocketdex erfasst!`, "good");
+        toast(`📖 ${SPECIES[creature.species].name} wurde im Pokemundex erfasst!`, "good");
       }
       if (s.team.length < 6) s.team.push(creature);
       else {
@@ -1779,7 +1779,7 @@ export class Engine {
     if (result === "lose") {
       this.openDialog("…", [
         "Dir wurde schwarz vor Augen …",
-        "Jemand hat dich und deine Pocketlings ins Pflegehaus gebracht. Alle sind wieder fit!",
+        "Jemand hat dich und deine Pokemuns ins Pflegehaus gebracht. Alle sind wieder fit!",
       ]);
     } else if (lines.length) {
       this.openDialog(npc?.def.name ?? "Glutschrein", lines, {

@@ -213,7 +213,7 @@ export function buildSaveFile(slots: SlotSave[]): string {
   return JSON.stringify({ app: "pocketlings", format: 1, exportedAt: new Date().toISOString(), slots });
 }
 
-/** The valid slots of an exported file, or null if it is not a Pocketlings save file. */
+/** The valid slots of an exported file, or null if it is not a Pokemuns save file. */
 export function parseSaveFile(text: string): SlotSave[] | null {
   try {
     const value = JSON.parse(text) as { app?: unknown; format?: unknown; slots?: unknown };

@@ -9,10 +9,10 @@ import { WhatsNew } from "./whats-new";
 import { NEWS_IMAGES } from "@/game/data/news-images";
 
 const TIPS = [
-  "Manche Pocketlings zeigen sich nur nachts …",
+  "Manche Pokemuns zeigen sich nur nachts …",
   "Bei Regen lockt das Möwenkap ein besonderes Geheimnis.",
-  "Schwäche wilde Pocketlings, bevor du eine Fangkugel wirfst.",
-  "Wilde Pocketlings verstecken sich im hohen Gras.",
+  "Schwäche wilde Pokemuns, bevor du eine Fangkugel wirfst.",
+  "Wilde Pokemuns verstecken sich im hohen Gras.",
   "Die Jahreszeiten wechseln – im Frühling blüht Sakurahain.",
   "Vier Siegel-Trainer warten in Wald, Hafen, Wüste und Gebirge.",
 ];
@@ -30,7 +30,7 @@ export function LoadingScreen() {
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={NEWS_IMAGES.abend} alt="" className="loading-art absolute inset-0 h-full w-full object-cover" />
       <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/85 via-indigo-950/10 to-transparent" />
-      <h1 className="logo absolute top-[5vh] text-[clamp(3rem,11vw,7.5rem)]">Pocketlings</h1>
+      <h1 className="logo absolute top-[5vh] text-[clamp(3rem,11vw,7.5rem)]">Pokemuns</h1>
       <div className="relative z-10 mb-[6vh] w-[min(560px,90vw)] text-center">
         {error ? (
           <div className="panel p-5 text-indigo-950">
@@ -69,7 +69,7 @@ export function TitleScreen() {
       <div className="title-shade absolute inset-0 -z-10" />
       {!overlay && <WhatsNew />}
       <div className="text-center">
-        <h1 className="logo float text-[clamp(3.4rem,12vw,8.5rem)]">Pocketlings</h1>
+        <h1 className="logo float text-[clamp(3.4rem,12vw,8.5rem)]">Pokemuns</h1>
         <p className="subtitle -mt-1 text-[clamp(1rem,2.6vw,1.6rem)]">Die Abenteuer in der Region Hanami</p>
       </div>
       {!overlay && (

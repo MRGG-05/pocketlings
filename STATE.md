@@ -63,20 +63,21 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 4B
+**Step:** 4C
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-Erster Probelauf scheiterte am Prüfskript (offener Dialog), Spielcode unverändert.
+Alle sichtbaren Namen auf Pokemuns umgestellt.
 
 ### NEXT STEP
 
-4C: Spiel in „Pokemuns“ umbenennen.
+Prüfungen für 4C ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/**, preview/index.html, README.md, HANDOFF.md` (4C): Name „Pokemuns“, „Pokemundex“; Speicher-Schlüssel unverändert.
 - `src/game/world/tall-grass.ts` (4B): Neu: hohes Gras entlang der Wege und in jeder Landschaft.
 - `src/game/entities/wildlife.ts, src/game/core/engine.ts` (4B): Keine streunenden Pocketlings mehr, Begegnung beim Gehen im Gras.
 - `src/game/core/map.ts, audio.ts, data/npcs.ts, ui/screens.tsx` (4B): Gras auf der Karte, Rascheln, Texte.
@@ -135,6 +136,7 @@ Erster Probelauf scheiterte am Prüfskript (offener Dialog), Spielcode unveränd
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 02:59 | 4C | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PENDING | Nach Push ausführen. |
 | 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:54 | 4B | `505da51` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:45 | 4A | `1658172` | GitHub API: Plan-Kommentar in #15 | PASS | GitHub API: Plan-Kommentar in #15: ohne Fehler |
@@ -195,7 +197,8 @@ Erster Probelauf scheiterte am Prüfskript (offener Dialog), Spielcode unveränd
 
 ## COMMITS
 
-- **`THIS`:** Beleg 4B (nur `STATE.md`).
+- **`THIS`:** 4C: Spiel heisst jetzt Pokemuns
+- **`818c6cf`:** Beleg 4B (nur `STATE.md`).
 - **`b7ff9ab`:** 4B: Browser-Probe wiederholen (nur STATE.md)
 - **`644761f`:** 4B fehlgeschlagen (nur `STATE.md`).
 - **`505da51`:** 4B: Wilde Pokemuns verstecken sich im hohen Gras

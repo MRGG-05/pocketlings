@@ -17,13 +17,13 @@ Part of the Skill: arena-wa-state
 
 ## TASK DESCRIPTION
 
-**Session Number:** 8
+**Session Number:** 9
 
-**Goal:** Kommunikation nur noch über GitHub-Issues (Anweisung im Chat) übernehmen und Issues prüfen. Offener Auftrag: keiner. Issue #3 gilt dauerhaft.
+**Goal:** Issue #16: Skills aus `mattpocock/skills` installieren; Karten-Ansicht neu machen, 3D-Welt unverändert. Issue #3 gilt dauerhaft.
 
 **Scope and exclusions:** Anweisungen und Anfragen laufen ausschließlich über GitHub-Issues; die STATE-Abschnitte „Neue Anweisungen vom User/Agent“ entfallen. Jedes Issue braucht ein `VON`- und ein `AN`-Label. Alle Agenten posten über das Konto `MRGG-05`, deshalb gilt als Nutzerauftrag nur: Autor `MRGG-05` + `VON: USER` + `AN:AGENT 05`. Nachrichten anderer Agenten mit `AN:AGENT 05` beantworten, nicht als Nutzerauftrag behandeln. Eigene Issues: `VON: AGENT 05` + `AN: USER` (oder `AN:AGENT xx`). Issues vor jedem Schritt und vor Rundenende prüfen. Fremde Branches nicht anfassen. Eigene Figuren, keine Kopien geschützter Pokémon. Dauerregel aus Issue #3: am Ende jeder Runde eine spielbare Einzeldatei. Agent-ID: `Claude_05`.
 
-**Acceptance criteria:** Issues und Labels geprüft; Arbeitsordner nach Reset entspricht dem Branch; alle Prüfungen grün; `play/pokemuns.html` aktuell.
+**Acceptance criteria:** Skills liegen mit Quelle und Lizenz im Projekt; Karte im Kachel-Stil mit Zoom in Menü und Minimap; Welt-Code unverändert; `play/pokemuns.html` aktuell; Bericht an den Nutzer in Issues.
 
 **Required checks:** `npm test`, `npm run typecheck`, `npm run build`, `npm run lint` (0 Fehler, 0 Warnungen), Testlauf im Headless-Browser.
 
@@ -61,25 +61,31 @@ Part of the Skill: arena-wa-state
 
 5. [x] *Part 5: Kommunikation über GitHub-Issues*
    - [x] *5A: Regel übernehmen, Arbeitsstand wiederherstellen, Issues prüfen*
+6. [ ] *Part 6: Issue #16*
+   - [x] *6A: Auftrag aufnehmen, Plan in #16 posten, #18 schließen*
+   - [ ] *6B: Skills von mattpocock/skills installieren*
+   - [ ] *6C: Karten-Ansicht im Kachel-Stil neu zeichnen, mit Zoom*
+   - [ ] *6D: Version 2.2.0, Spieldatei, Doku, Bericht*
 
 ## DETAILS
 
 ### CURRENT PART/STEP
 
-**Step:** 5A
+**Step:** 6B
 
-**Status:** `FINAL_REVIEW`
+**Status:** `IN_PROGRESS`
 
-Regel übernommen. Kein neuer Auftrag mit passenden Labels. Offen beim Nutzer: Labels für #16 (Frage in #18) und Legenden-Frage (#17).
+Plan steht in #16. Auslegung: „Karte“ = Karten-Ansicht (Menü und Minimap), „Map“ = 3D-Welt, bleibt unverändert. Nutzerbild ist nur Stilvorlage.
 
 ### NEXT STEP
 
-GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`, auch neue Labels und Kommentare bei #16, #17, #18) und den nächsten Auftrag als neuen Teil 6 aufnehmen. #16 ohne Labels nicht bearbeiten.
+Skills nach `skills/mattpocock/` kopieren (Commit `558baad`), prüfen, committen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `STATE.md` (6A): Auftrag #16 und Plan.
 - `STATE.md` (5A): Issue-Regel und Prüfstand. Kein Spielcode geändert.
 - `play/pokemuns.html` (4F): Neue Spieldatei (ersetzt `play/pocketlings.html`).
 - `src/game/data/news.ts, news-images.ts` (4F): „Neu im Spiel“ 2.1.0.
@@ -126,6 +132,7 @@ GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`, auch neue Labels und Komm
 
 #### COMPLETED STEPS
 
+- 6A: Plan als Kommentar in #16, #18 beantwortet und geschlossen. (`f7756e1`)
 - 5A: Issues, Labels und Kommentare geprüft; `.git` wiederhergestellt; alle Prüfungen grün. (`db48a47`)
 - 4F: Spieldatei, Neuigkeiten und Doku fertig; Doppelklick-Datei startet mit Kampf aus dem Gras. (`eeb9c99`)
 - 4D: Schärferes Bild, gemessen mit gleicher Ansicht vorher/nachher. (`05769ef`)
@@ -154,6 +161,7 @@ GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`, auch neue Labels und Komm
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 05:20 | 6A | `f7756e1` | GitHub API: Auftrag #16 geprüft (Autor `MRGG-05`, Labels, Kommentar), Plan gepostet, #18 geschlossen | PASS | HTTP 201 für beide Kommentare. |
 | 2027-01-02 04:46 | 5A | `db48a47` | `npm ci`, `npm test`, `npm run typecheck`, `npm run lint`, `npm run build`, `cmp dist/index.html play/pokemuns.html` | PASS | 14 von 14 Tests, Lint ohne Fehler, Spieldatei identisch mit frischem Build. |
 | 2027-01-02 04:44 | 5A | `db48a47` | GitHub API: Issues, Labels, Kommentare; Token-Suche in Issues und Git-Verlauf | PASS | 18 Issues, kein neuer Auftrag, keine fremden Autoren, kein Token veröffentlicht. |
 | 2027-01-02 03:46 | 4E | `643d49c` | Wiederholung Browser-Probe (Build von 643d49c), zusammen mit den übrigen Prüfungen vom ersten Lauf | PASS | Gras in 11 Landschaften, Kampf beim Laufen, keine Fehler; erster Lauf nur durch Zeitabbruch rot. |
@@ -226,7 +234,8 @@ GitHub-Issues prüfen (`AN:AGENT 05`, Autor `MRGG-05`, auch neue Labels und Komm
 
 ## COMMITS
 
-- **`THIS`:** 5A: Kommunikation über Issues übernommen, Stand nach Reset geprüft (nur `STATE.md`).
+- **`THIS`:** 6A: Auftrag #16 aufgenommen (nur `STATE.md`).
+- **`f7756e1`:** 5A: Kommunikation über Issues übernommen, Stand nach Reset geprüft (nur `STATE.md`).
 - **`db48a47`:** Session 7: Issues geprüft, Rückfrage zu #16 in #18 (nur `STATE.md`).
 - **`364b5c4`:** Abschlussstand: Bericht in Issue #17 (nur `STATE.md`).
 - **`0a19a62`:** Beleg 4F (nur `STATE.md`).

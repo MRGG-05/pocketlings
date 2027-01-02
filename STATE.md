@@ -55,20 +55,22 @@ Part of the Skill: arena-wa-state
 
 ### CURRENT PART/STEP
 
-**Step:** 3C
+**Step:** 3D
 
-**Status:** `VERIFIED`
+**Status:** `PENDING_CHECKS`
 
-3C: Export/Import mit Vorschau (neuer Stand gewinnt, ersetzter bleibt als Kopie), 💾-Knopf, keine Server-Aufrufe in der Spieldatei.
+3D: Werte beim Laden begrenzt, keepalive, Platz-Rückfrage, Kampf (Gegner-PP, Flucht, Ton), Joystick, Quest-Texte, Marker, Escape, Audio, API, Entwicklung nach dem Laden; Lint ohne Fehler und Warnungen. Prüfungen folgen auf dem gepushten Stand.
 
 ### NEXT STEP
 
-3D: Fehler suchen und beheben (HANDOFF.md Funde 5–19).
+Prüfungen für 3D ausführen.
 
 ### LAST CHANGES
 
 #### FILES
 
+- `src/**` (3D): siehe Commit.
+- `tests/battle.test.ts, package.json` (3D): 2 Kampf-Tests, `npm test` nimmt alle Testdateien.
 - `src/game/core/saves.ts, engine.ts` (3C): Datei-Export/-Import, offline ohne Server.
 - `src/components/ui/save-transfer.tsx, screens.tsx, settings.tsx, hud.tsx` (3C): Bedienung.
 - `tests/saves.test.ts` (3C): 3 neue Tests.
@@ -114,6 +116,7 @@ Part of the Skill: arena-wa-state
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
+| 2027-01-02 00:20 | 3D | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
 | 2027-01-02 00:10 | 3C | `78349e3` | typecheck, test, build, lint | PASS | typecheck, test (pass 10 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Headless-Browser: Export, Speicher geleert, Import, Weiterspielen mit gleichem Stand. |
 | 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
 | 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
@@ -158,7 +161,8 @@ Part of the Skill: arena-wa-state
 - Vorschau `dist/index.html` hat keine Server-API: Spielstände bleiben dort nur im Browser.
 - Tailwind durchsucht nur `src/` (`src/app/globals.css`).
 - Ist der Server beim Start nicht erreichbar, entfernt Löschen nur die Gerätekopie; der Server-Stand erscheint später wieder.
-- `npm run lint` ist rot: 4 Fehler `react-hooks/set-state-in-effect`, 12 Warnungen (`HANDOFF.md` Fund 8).
+- `npm run lint` ist seit 3D grün (0 Fehler, 0 Warnungen).
+- `DELETE /api/saves/[id]` meldet jetzt 404 für unbekannte Stände; ohne Datenbank in dieser Session nicht live getestet.
 - `next build` ändert `next-env.d.ts`. Vor dem Commit zurücksetzen: `git checkout -- next-env.d.ts`.
 - Umgebung kann zwischen Antworten zurückgesetzt werden: `.git`, Token und Ordner außerhalb des Projekts gehen verloren. Wiederherstellen: Branch nach `/tmp` klonen, vergleichen, `.git` kopieren, dann nur vorspulen (`git merge --ff-only`). In Session 3 so durchgeführt.
 - Software-Grafik im Headless-Browser: ca. 20 s pro Bild bei hoher Qualität; für Prüfungen niedriges Profil nutzen.
@@ -167,7 +171,8 @@ Part of the Skill: arena-wa-state
 
 ## COMMITS
 
-- **`THIS`:** Beleg 3C (nur `STATE.md`).
+- **`THIS`:** 3D: Fehlersuche: Audit-Funde 5-10 und 12-18 behoben, Lint grün
+- **`967ab13`:** Beleg 3C (nur `STATE.md`).
 - **`78349e3`:** 3C: Spielstände als Datei sichern und laden, Speichern-Knopf in der Anzeige
 - **`efc03ac`:** Beleg 3B (nur `STATE.md`).
 - **`d2f15c1`:** 3B: Mehr Kontrast und Schärfe, mit Reglern

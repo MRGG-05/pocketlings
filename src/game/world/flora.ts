@@ -57,7 +57,7 @@ import type { PropTextures, TerrainTextures } from "./textures";
 import { U } from "./uniforms";
 import { inView, type View, viewChanged } from "./view-cull";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 type N = any;
 type Rnd = () => number;
 

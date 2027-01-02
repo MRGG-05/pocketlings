@@ -1,5 +1,6 @@
 import { MOVES } from "@/game/data/moves";
 import { SPECIES } from "@/game/data/species";
+import { MAX_LEVEL } from "@/game/logic/creatures";
 import type { CreatureInstance, SaveData } from "@/game/types";
 
 export const isOwnerToken = (value: unknown): value is string => typeof value === "string" && /^[A-Za-z0-9-]{8,64}$/.test(value);
@@ -22,7 +23,7 @@ function isCreature(v: unknown): v is CreatureInstance {
     Object.hasOwn(SPECIES, v.species) &&
     isFiniteNumber(v.level) &&
     (v.level as number) >= 1 &&
-    (v.level as number) <= 100 &&
+    (v.level as number) <= 100 && // clamped to MAX_LEVEL afterwards
     isFiniteNumber(v.hp) &&
     isFiniteNumber(v.xp) &&
     Array.isArray(v.moves) &&
@@ -48,5 +49,31 @@ export function parseSaveData(value: unknown): SaveData | null {
     if (!isStringList(value[key])) return null;
   }
   if (!isObject(value.flags) || !isObject(value.appearance) || !isObject(value.respawn)) return null;
-  return value as unknown as SaveData;
+  return sanitize(value as unknown as SaveData);
+}
+
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+const unique = (list: string[]) => [...new Set(list)];
+
+/** Out-of-range numbers are corrected, never a reason to drop a whole save. */
+function sanitize(data: SaveData): SaveData {
+  const creature = (c: CreatureInstance): CreatureInstance => ({
+    ...c,
+    level: clamp(Math.round(c.level), 1, MAX_LEVEL),
+    hp: clamp(c.hp, 0, 9999),
+    xp: clamp(c.xp, 0, 1e8),
+    moves: c.moves.map((m) => ({ ...m, pp: clamp(m.pp, 0, 99) })),
+  });
+  return {
+    ...data,
+    team: data.team.map(creature),
+    box: data.box.map(creature),
+    money: clamp(data.money, 0, 999_999_999),
+    playSeconds: clamp(data.playSeconds, 0, 1e9),
+    inventory: Object.fromEntries(Object.entries(data.inventory).map(([k, v]) => [k, clamp(Math.round(v), 0, 9999)])),
+    position: { ...data.position, x: clamp(data.position.x, -2000, 2000), z: clamp(data.position.z, -2000, 2000) },
+    seen: unique(data.seen),
+    caught: unique(data.caught),
+    badges: unique(data.badges),
+  };
 }

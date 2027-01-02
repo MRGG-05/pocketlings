@@ -184,7 +184,7 @@ export class Engine {
     });
     await renderer.init();
     this.renderer = renderer;
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+
     const backend = renderer.backend as any;
     this.webgpu = !!backend.isWebGPUBackend;
     let gpu = "";
@@ -284,7 +284,7 @@ export class Engine {
     }
   }
 
-  private applyWorldSettings() {
+  private applyWorldSettings(rebuild = true) {
     const g = this.gfx;
     this.world.env.sun.castShadow = this.renderer.shadowMap.enabled && g.shadows !== "off";
     this.world.env.fogScale = g.performanceMode ? 1.9 : 1;
@@ -297,6 +297,7 @@ export class Engine {
     this.world.decor.setDistanceScale(g.detailDistance);
     this.wildlife.maxCount = g.preset === "low" ? 10 : 16;
     this.contact.mesh.visible = g.contactShadows;
+    if (!rebuild) return;
     this.world.terrain.update(this.camPos.x, this.camPos.z, true);
     this.world.flora.update(this.player.position.x, this.player.position.z, true);
   }
@@ -323,7 +324,7 @@ export class Engine {
     this.resScale = 1;
     this.applyResolution();
     this.world.csm?.updateFrustums();
-    this.applyWorldSettings();
+    this.applyWorldSettings(a.detailDistance !== g.detailDistance);
     if (a.anisotropy !== g.anisotropy) {
       const value = Math.min(g.anisotropy, this.renderer.getMaxAnisotropy() || 1);
       for (const t of this.world.textures) {
@@ -624,6 +625,7 @@ export class Engine {
         const defeated = this.save?.defeated.includes(npc.def.id);
         const show =
           this.mode !== "battle" &&
+          this.mode !== "title" &&
           !(npc.def.role === "trainer" && defeated) &&
           !(npc.def.role === "professor" && this.save?.flags.starter);
         npc.marker.visible = show && d < 70;
@@ -784,8 +786,8 @@ export class Engine {
     if (!s.flags.starter) return "Sprich mit Professorin Ume (gelber Marker).";
     if (s.caught.length < 2) return "Fange dein erstes wildes Pocketling!";
     if (!s.visited.includes("moewenkap")) return "Besuche den Leuchtturm am Möwenkap (Süden).";
+    if (!s.flags.ignaron && s.badges.length >= 3) return "Wecke den Wächter am Glutschrein.";
     if (s.badges.length < 4) return `Fordere Siegel-Trainer heraus (${s.badges.length}/4).`;
-    if (!s.flags.ignaron) return "Wecke den Wächter am Glutschrein.";
     if (s.caught.length < 15) return `Fülle deinen Pocketdex (${s.caught.length}/${DEX_ORDER.length}).`;
     return "Du bist Meister von Hanami! Erkunde frei die Welt.";
   }
@@ -880,6 +882,7 @@ export class Engine {
       // Server unreachable: keep the previous list; local saves stay available.
     }
     store.set({ saves: mergeSaves(this.serverSaves, readBackups().backups) });
+    store.set({ savesReady: true });
   }
 
   openOverlay(overlay: Overlay) {
@@ -986,6 +989,7 @@ export class Engine {
     this.startPlaying();
     await this.fade(false);
     toast(`Willkommen zurück, ${data.playerName}!`, "good");
+    void this.checkEvolutions();
   }
 
   /** Removes a slot on the server and on this device. */
@@ -1744,10 +1748,7 @@ export class Engine {
     } else if (lines.length) {
       this.openDialog(npc?.def.name ?? "Glutschrein", lines, {
         focus: npc?.position,
-        onDone: () => {
-          if (npc?.def.badge) this.audio.play("badge");
-          void this.checkEvolutions();
-        },
+        onDone: () => void this.checkEvolutions(),
       });
       if (npc?.def.badge) this.audio.play("badge");
     } else await this.checkEvolutions();

@@ -23,7 +23,7 @@ import { BackSide, Mesh, MeshBasicNodeMaterial, Scene, SphereGeometry, Texture }
 import { skyPhenomena } from "./sky-effects";
 import { U } from "./uniforms";
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+
 type N = any;
 
 /** Sky radiance without clouds or sun disk. Used for the dome, water and lighting. */

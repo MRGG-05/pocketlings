@@ -176,7 +176,7 @@ export class Audio {
     gain.gain.setValueAtTime(vol, at);
     gain.gain.exponentialRampToValueAtTime(0.0001, at + dur);
     src.connect(filter).connect(gain).connect(bus);
-    src.start(at, Math.random() * 2);
+    src.start(at, Math.random() * Math.max(0, 2.9 - dur));
     src.stop(at + dur + 0.05);
   }
 
@@ -234,7 +234,12 @@ export class Audio {
 
   play(name: Sfx) {
     const ctx = this.ctx;
-    if (!ctx || ctx.state !== "running") return;
+    if (!ctx) return;
+    if (ctx.state !== "running") {
+      // Right after the first click the context may still be waking up.
+      if (ctx.state === "suspended") void ctx.resume().then(() => ctx.state === "running" && this.play(name));
+      return;
+    }
     const t = ctx.currentTime;
     const bus = this.sfxBus;
     const notes = (list: number[], gap: number, dur: number, type: OscillatorType = "triangle", vol = 0.22) =>

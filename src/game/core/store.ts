@@ -95,6 +95,7 @@ export interface UIState {
   toasts: { id: number; text: string; tone: "info" | "good" | "warn" }[];
   settings: GameSettings | null;
   saves: SaveSummary[];
+  savesReady: boolean;
   saveStatus: string;
   fade: boolean;
   evolution: { from: string; to: string } | null;
@@ -140,6 +141,7 @@ let state: UIState = {
   toasts: [],
   settings: null,
   saves: [],
+  savesReady: false,
   saveStatus: "",
   fade: false,
   evolution: null,

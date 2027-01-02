@@ -131,8 +131,15 @@ export function NewGameOverlay() {
   const saves = useUI((s) => s.saves);
   const [name, setName] = useState("Aki");
   const [look, setLook] = useState<Appearance>({ hair: HAIR[1], jacket: OUTFIT[1], cap: OUTFIT[0], skin: SKIN[0] });
-  const free = [1, 2, 3].find((n) => !saves.some((s) => s.slot === n)) ?? 1;
-  const [slot, setSlot] = useState(free);
+  const ready = useUI((s) => s.savesReady);
+  // Until the player picks one, follow the first free slot (also once saves arrive).
+  const [picked, setPicked] = useState<number | null>(null);
+  const [sure, setSure] = useState(false);
+  const slot = picked ?? [1, 2, 3].find((n) => !saves.some((s) => s.slot === n)) ?? 1;
+  const setSlot = (n: number) => {
+    setPicked(n);
+    setSure(false);
+  };
   const occupied = saves.find((s) => s.slot === slot);
   return (
     <Modal title="Wer bist du?" onClose={() => engine?.closeOverlay()}>
@@ -140,6 +147,7 @@ export function NewGameOverlay() {
         className="flex flex-col gap-4"
         onSubmit={(e) => {
           e.preventDefault();
+          if (occupied && !sure) return setSure(true);
           void engine?.newGame(name, look, slot);
         }}
       >
@@ -162,8 +170,8 @@ export function NewGameOverlay() {
           </div>
           {occupied && <p className="mt-1.5 text-xs font-bold text-rose-600">⚠ Der Spielstand auf Platz {slot} wird überschrieben.</p>}
         </div>
-        <button type="submit" className="btn btn-primary btn-big">
-          Abenteuer beginnen
+        <button type="submit" disabled={!ready} className={`btn btn-big ${sure && occupied ? "btn-danger" : "btn-primary"}`}>
+          {!ready ? "Lade Spielstände …" : sure && occupied ? `Wirklich Platz ${slot} überschreiben?` : "Abenteuer beginnen"}
         </button>
       </form>
     </Modal>

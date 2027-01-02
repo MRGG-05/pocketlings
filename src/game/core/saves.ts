@@ -9,6 +9,8 @@ export const SLOTS = [1, 2, 3] as const;
 
 const slotKey = (slot: number) => `${BACKUP_KEY}.${slot}`;
 
+let sessionToken: string | null = null;
+
 /** Anonymous device identity used to group save slots on the server. */
 export function ownerToken(): string {
   try {
@@ -21,7 +23,8 @@ export function ownerToken(): string {
     }
     return token;
   } catch {
-    return "anonymous-session-0000";
+    // No storage: a random identity for this visit instead of one shared by everybody.
+    return (sessionToken ??= `session-${Math.random().toString(36).slice(2, 12)}-${Date.now().toString(36)}`);
   }
 }
 
@@ -159,7 +162,7 @@ const requireServer = () => {
 
 export async function listSaves(): Promise<SaveSummary[]> {
   requireServer();
-  const res = await fetch(`/api/saves?owner=${encodeURIComponent(ownerToken())}`, { cache: "no-store" });
+  const res = await fetch(`/api/saves?owner=${encodeURIComponent(ownerToken())}`, { cache: "no-store", signal: AbortSignal.timeout(8_000) });
   if (!res.ok) throw new Error("Spielstände konnten nicht geladen werden.");
   const body = (await res.json()) as { saves: SaveSummary[] };
   return body.saves;
@@ -167,18 +170,21 @@ export async function listSaves(): Promise<SaveSummary[]> {
 
 export async function fetchSave(id: string): Promise<{ slot: number; data: SaveData }> {
   requireServer();
-  const res = await fetch(`/api/saves/${id}?owner=${encodeURIComponent(ownerToken())}`, { cache: "no-store" });
+  const res = await fetch(`/api/saves/${id}?owner=${encodeURIComponent(ownerToken())}`, { cache: "no-store", signal: AbortSignal.timeout(8_000) });
   if (!res.ok) throw new Error("Spielstand nicht gefunden.");
   return (await res.json()) as { slot: number; data: SaveData };
 }
 
 export async function putSave(slot: number, data: SaveData): Promise<void> {
   requireServer();
+  const body = JSON.stringify({ owner: ownerToken(), slot, data });
   const res = await fetch("/api/saves", {
     method: "PUT",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ owner: ownerToken(), slot, data }),
-    keepalive: true,
+    body,
+    // Browsers reject keepalive requests above 64 KB.
+    keepalive: body.length < 30_000,
+    signal: AbortSignal.timeout(10_000),
   });
   if (!res.ok) throw new Error("Speichern fehlgeschlagen.");
 }
@@ -186,7 +192,7 @@ export async function putSave(slot: number, data: SaveData): Promise<void> {
 export async function removeSave(id: string): Promise<void> {
   requireServer();
   const res = await fetch(`/api/saves/${id}?owner=${encodeURIComponent(ownerToken())}`, { method: "DELETE" });
-  if (!res.ok) throw new Error("Löschen fehlgeschlagen.");
+  if (!res.ok && res.status !== 404) throw new Error("Löschen fehlgeschlagen.");
 }
 
 // --- Transfer as a file -----------------------------------------------------

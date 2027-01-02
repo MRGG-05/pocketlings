@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { Engine } from "@/game/core/engine";
 import { ELEMENTS, STATUS_INFO } from "@/game/data/elements";
 import type { ElementType, StatusId } from "@/game/types";
+import { useUI } from "@/game/core/store";
 
 export const EngineContext = createContext<Engine | null>(null);
 
@@ -67,13 +68,14 @@ export function Portrait({
   silhouette?: boolean;
 }) {
   const engine = useEngine();
-  const [url, setUrl] = useState<string | null>(null);
+  const key = `${species}:${shiny ? 1 : 0}`;
+  const [shown, setShown] = useState<{ key: string; url: string | null } | null>(null);
+  const url = shown?.key === key ? shown.url : null;
   useEffect(() => {
     let alive = true;
-    setUrl(null);
     engine
       ?.portrait(species, shiny)
-      .then((u) => alive && setUrl(u))
+      .then((u) => alive && setShown({ key: `${species}:${shiny ? 1 : 0}`, url: u }))
       .catch(() => undefined);
     return () => {
       alive = false;
@@ -111,9 +113,16 @@ export function Modal({
   onClose?: () => void;
   wide?: boolean;
 }) {
+  const phase = useUI((s) => s.phase);
+  useEffect(() => {
+    if (!onClose || phase !== "title") return;
+    const onKey = (e: KeyboardEvent) => e.code === "Escape" && onClose();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose, phase]);
   return (
     <div className="pointer-events-auto absolute inset-0 z-30 flex items-center justify-center bg-slate-900/45 p-3 backdrop-blur-[3px]">
-      <div className={`panel pop-in flex max-h-full w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
+      <div role="dialog" aria-modal="true" aria-label={title} className={`panel pop-in flex max-h-full w-full flex-col ${wide ? "max-w-5xl" : "max-w-xl"}`}>
         <div className="flex items-center justify-between gap-3 px-5 pt-4">
           <h2 className="font-display text-2xl font-bold text-indigo-950">{title}</h2>
           {onClose && (

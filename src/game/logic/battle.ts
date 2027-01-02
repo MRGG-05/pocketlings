@@ -86,7 +86,8 @@ export class Battle {
         return ev;
       }
       this.runAttempts += 1;
-      const chance = 0.55 + (statValue(this.active, "spd") - statValue(this.foe, "spd")) / 100 + this.runAttempts * 0.2;
+      const speed = (statValue(this.active, "spd") - statValue(this.foe, "spd")) / 100;
+      const chance = Math.min(0.95, Math.max(0.25, 0.55 + speed + this.runAttempts * 0.2));
       if (Math.random() < chance) {
         ev.push({ t: "message", text: "Du bist entkommen!" });
         this.finish("fled", ev);
@@ -145,6 +146,7 @@ export class Battle {
       if (side === "player" && this.activeIndex !== startActive) continue;
       if (this.creature(side).hp <= 0) continue;
       if (side === "player" && slot.pp > 0 && move.id === slot.id) slot.pp -= 1;
+      if (side === "foe") this.spendFoePp(move);
       this.performMove(side, move, ev);
     }
     this.endOfTurn(ev);
@@ -175,6 +177,11 @@ export class Battle {
     return s;
   }
 
+  private spendFoePp(move: Move) {
+    const slot = this.foe.moves.find((m) => MOVES[m.id] === move && m.pp > 0);
+    if (slot) slot.pp -= 1;
+  }
+
   private chooseFoeMove(): Move {
     const usable = this.foe.moves.filter((m) => m.pp > 0).map((m) => MOVES[m.id]);
     if (usable.length === 0) return MOVES.rempler;
@@ -202,7 +209,9 @@ export class Battle {
 
   private foeAct(ev: BattleEvent[]) {
     if (this.result || this.foe.hp <= 0 || this.needsSwitch) return;
-    this.performMove("foe", this.chooseFoeMove(), ev);
+    const move = this.chooseFoeMove();
+    this.spendFoePp(move);
+    this.performMove("foe", move, ev);
   }
 
   private performMove(side: Side, move: Move, ev: BattleEvent[]) {

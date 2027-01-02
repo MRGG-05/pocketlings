@@ -34,7 +34,8 @@ export async function DELETE(request: Request, context: { params: Promise<{ id: 
   if (!where) return fail("Ungültige Anfrage.", 400);
   try {
     await ensureSchema();
-    await db.delete(saveGames).where(where);
+    const removed = await db.delete(saveGames).where(where).returning({ id: saveGames.id });
+    if (!removed.length) return fail("Spielstand nicht gefunden.", 404);
     return Response.json({ ok: true });
   } catch (error) {
     console.error("Deleting save failed", error);

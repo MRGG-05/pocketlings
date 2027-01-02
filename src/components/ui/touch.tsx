@@ -1,19 +1,26 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { useEngine } from "./common";
+
+const pointer = () => window.matchMedia("(pointer: coarse)");
+const isCoarse = () => pointer().matches;
+const subscribePointer = (changed: () => void) => {
+  const query = pointer();
+  query.addEventListener("change", changed);
+  return () => query.removeEventListener("change", changed);
+};
 
 /** Virtual joystick and buttons for touch devices. */
 export function TouchControls() {
   const engine = useEngine();
-  const [touch, setTouch] = useState(false);
+  const touch = useSyncExternalStore(subscribePointer, isCoarse, () => false);
   const [run, setRun] = useState(false);
   const [knob, setKnob] = useState({ x: 0, y: 0 });
   const origin = useRef<{ id: number; x: number; y: number } | null>(null);
 
-  useEffect(() => {
-    setTouch(window.matchMedia("(pointer: coarse)").matches);
-  }, []);
+  // 10: let go of the joystick when the controls disappear (menu, battle, dialog).
+  useEffect(() => () => engine?.touchMove(0, 0, false), [engine]);
 
   if (!touch) return null;
 

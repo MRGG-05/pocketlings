@@ -66,13 +66,14 @@ export function BattleScreen() {
   const battle = useUI((s) => s.battle);
   const team = useUI((s) => s.team);
   const inventory = useUI((s) => s.inventory);
-  const [panel, setPanel] = useState<Panel>("root");
   const mode = battle?.mode ?? "wait";
-
-  useEffect(() => {
-    if (mode !== "action") setPanel(mode === "switch" ? "team" : "root");
-    else setPanel("root");
-  }, [mode]);
+  const [panel, setPanel] = useState<Panel>(mode === "switch" ? "team" : "root");
+  // Reset the panel whenever the battle mode changes (adjusted while rendering).
+  const [shownMode, setShownMode] = useState(mode);
+  if (shownMode !== mode) {
+    setShownMode(mode);
+    setPanel(mode === "switch" ? "team" : "root");
+  }
 
   useEffect(() => {
     if (!battle || mode !== "action") return;

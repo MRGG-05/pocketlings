@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `b7ff9ab`
+**Last Successful Commit:** `d607ca3`
 
 **Remote:** `origin`
 
@@ -54,7 +54,7 @@ Part of the Skill: arena-wa-state
 4. [ ] *Part 4: Issue #15*
    - [x] *4A: Auftrag aufnehmen, Plan in #15 posten*
    - [x] *4B: Wilde Pokemuns verstecken sich im hohen Gras*
-   - [ ] *4C: Spiel in „Pokemuns“ umbenennen*
+   - [x] *4C: Spiel in „Pokemuns“ umbenennen*
    - [ ] *4D: Klarere Grafik*
    - [ ] *4E: 12 neue Pokemuns und Stil näher am Original*
    - [ ] *4F: Spieldatei, Neuigkeiten, Doku, Bericht in #15*
@@ -65,13 +65,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 4C
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
 Alle sichtbaren Namen auf Pokemuns umgestellt.
 
 ### NEXT STEP
 
-Prüfungen für 4C ausführen: `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten.
+4D: Klarere Grafik (Schärfe, Dunst, Auflösung).
 
 ### LAST CHANGES
 
@@ -112,6 +112,7 @@ Prüfungen für 4C ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 #### COMPLETED STEPS
 
+- 4C: Titel und Texte heißen Pokemuns; alte Spielstände laden weiter (Schlüssel und Format unverändert). (`d607ca3`)
 - 4B: Gras in allen 11 Landschaften (277 Flächen), Kampf beim Laufen im Gras, keine sichtbaren Wildwesen. (`b7ff9ab`)
 - 4A: Plan als Kommentar in Issue #15. (`1658172`)
 - 3F: 3F: play/pocketlings.html neu gebaut, README und HANDOFF ergänzt. (`d7f9a1a`)
@@ -136,7 +137,7 @@ Prüfungen für 4C ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 02:59 | 4C | `THIS` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PENDING | Nach Push ausführen. |
+| 2027-01-02 03:00 | 4C | `d607ca3` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Kein alter Name mehr in sichtbaren Texten | PASS | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Kein alter Name mehr in sichtbaren Texten: ohne Fehler |
 | 2027-01-02 02:59 | 4B | `b7ff9ab` | `npm run typecheck`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | PASS | npm run typecheck: ohne Fehler; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:54 | 4B | `505da51` | `npm run typecheck`, `npm test`, `npm run build`, `npm run lint`, Browser-Probe: Gras je Landschaft, Kampf beim Laufen | FAIL | npm run typecheck: ohne Fehler; npm test: pass 12, fail 0; npm run build: ohne Fehler; npm run lint: 0 Fehler, 0 Warnungen; Browser-Probe: Gras je Landschaft, Kampf beim Laufen: ohne Fehler |
 | 2027-01-02 02:45 | 4A | `1658172` | GitHub API: Plan-Kommentar in #15 | PASS | GitHub API: Plan-Kommentar in #15: ohne Fehler |
@@ -197,7 +198,8 @@ Prüfungen für 4C ausführen: `npm run typecheck`, `npm test`, `npm run build`,
 
 ## COMMITS
 
-- **`THIS`:** 4C: Spiel heisst jetzt Pokemuns
+- **`THIS`:** Beleg 4C (nur `STATE.md`).
+- **`d607ca3`:** 4C: Spiel heisst jetzt Pokemuns
 - **`818c6cf`:** Beleg 4B (nur `STATE.md`).
 - **`b7ff9ab`:** 4B: Browser-Probe wiederholen (nur STATE.md)
 - **`644761f`:** 4B fehlgeschlagen (nur `STATE.md`).

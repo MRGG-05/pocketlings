@@ -9,7 +9,7 @@ Part of the Skill: arena-wa-state
 
 **Session Branch:** `arena_dev_Claude_05`
 
-**Last Successful Commit:** `a875b09`
+**Last Successful Commit:** `d2f15c1`
 
 **Remote:** `origin`
 
@@ -45,7 +45,7 @@ Part of the Skill: arena-wa-state
 
 3. [ ] *Part 3: Issues #11 und #13*
    - [x] *3A: Performance (Culling, Blöcke, Schatten, Auflösung, Performance-Modus)*
-   - [ ] *3B: Mehr Kontrast und Schärfe*
+   - [x] *3B: Mehr Kontrast und Schärfe*
    - [ ] *3C: Spielstände als Datei sichern/laden, update-fest*
    - [ ] *3D: Fehler suchen und beheben*
    - [ ] *3E: „Neu im Spiel“-Fenster mit Bildern, einmal pro Version*
@@ -57,13 +57,13 @@ Part of the Skill: arena-wa-state
 
 **Step:** 3B
 
-**Status:** `PENDING_CHECKS`
+**Status:** `VERIFIED`
 
-3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik. Prüfungen folgen auf dem gepushten Stand.
+3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik.
 
 ### NEXT STEP
 
-Prüfungen für 3B ausführen.
+3C: Spielstände als Datei sichern und laden.
 
 ### LAST CHANGES
 
@@ -92,6 +92,7 @@ Prüfungen für 3B ausführen.
 
 #### COMPLETED STEPS
 
+- 3B: 3B: Nachschärfung ohne Säume und Kontrastkurve, Regler unter Grafik. (`d2f15c1`)
 - 3A: 3A: Nur Sichtbares wird gezeichnet, Spiegelung nur bei Meeresnähe und ohne Kleinteile, Gebäude in Blöcken, Schatten jedes zweite Bild, Performance-Modus und automatische Auflösung. (`a875b09`)
 - 2H: Doku, Screenshots, Spieldatei geprüft, Antworten in #2 und #3. (`b0935e2`)
 - 1A: Geklont von `arena_dev` (`d8a166c`), Branch `arena_dev_Claude_05` angelegt.
@@ -109,7 +110,7 @@ Prüfungen für 3B ausführen.
 
 | UTC | Step | Commit | Command or procedure | Result | Evidence |
 |---|---|---|---|---|---|
-| 2027-01-02 00:06 | 3B | `THIS` | typecheck, test, build, lint | PENDING | Nach dem Push. |
+| 2027-01-02 00:07 | 3B | `d2f15c1` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Bildvergleich im Headless-Browser: schärfere Kanten, mehr Helligkeitsunterschied. |
 | 2027-01-02 00:04 | 3A | `a875b09` | typecheck, test, build, lint | PASS | typecheck, test (pass 7 fail 0 ), build grün; lint 4 Fehler, 12 Warnungen. Dorf 4,34→2,07 Mio. Dreiecke (Performance-Modus 0,88), Wald 3,26→1,43, Hafen 2,50→1,31; Screenshots ohne Fehler. |
 | 2027-01-01 23:53 | 2H | `b0935e2` | Spieldatei über `file://`; Antworten in Issue #2 und #3 | PASS | Spieldatei per file://: neues Spiel, Starter, Laufen, Speichern, Neuladen, Weiterspielen. Antworten in Issue #2 und #3 (HTTP 201). |
 | 2026-12-31 07:12 | 2I | `a6e5f12` | `npm run build` + `cmp` mit `play/pocketlings.html` | PASS | Identisch. |
@@ -161,7 +162,8 @@ Prüfungen für 3B ausführen.
 
 ## COMMITS
 
-- **`THIS`:** 3B: Mehr Kontrast und Schärfe, mit Reglern
+- **`THIS`:** Beleg 3B (nur `STATE.md`).
+- **`d2f15c1`:** 3B: Mehr Kontrast und Schärfe, mit Reglern
 - **`7e8582f`:** Beleg 3A (nur `STATE.md`).
 - **`a875b09`:** 3A: Performance: Culling, Spiegelung, Blöcke, Performance-Modus
 - **`0e7ab25`:** Beleg 2H (nur `STATE.md`).
